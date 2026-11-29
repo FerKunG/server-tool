@@ -20,11 +20,11 @@
       plan: 'pro_lifetime',
       name: 'Server Tool Pro — Lifetime',
       kind: 'One-time licence',
-      badge: 'LAUNCH PRICE',
+      badge: 'ONE-TIME',
       icon: 'i-shield',
       accent: 'violet',
+      art: 'assets/shop/pro.webp?v=2.0.0',
       fallbackSatang: 28900,
-      compareAtSatang: 39900,
       summary:
         'Every Pro feature unlocked, unlimited servers, offline activation. Pay once and keep using the licence.',
       highlights: [
@@ -63,6 +63,7 @@
       badge: 'PLANNED',
       icon: 'i-clock',
       accent: 'slate',
+      art: 'assets/gallery/mountain-lake.svg',
       planned: true,
       summary:
         'Monthly access to every Pro feature, renewed by card. Not on sale yet: it switches on when a real recurring price exists.',
@@ -90,6 +91,7 @@
       version: 'v1.1.0',
       icon: 'i-tree',
       accent: 'green',
+      art: 'assets/gallery/cherry-grove.svg',
       file: 'downloads/plugins/ultratreefeller-1.1.0.jar',
       fileName: 'ultratreefeller-1.1.0.jar',
       demo: 'assets/plugins/ultratreefeller.mp4',
@@ -120,6 +122,7 @@
       version: 'v1.3.0',
       icon: 'i-layers',
       accent: 'blue',
+      art: 'assets/gallery/village-night.svg',
       file: 'downloads/plugins/ferkungstacker-1.3.0.jar',
       fileName: 'ferkungstacker-1.3.0.jar',
       demo: 'assets/plugins/ferkungstacker.mp4',
@@ -150,6 +153,7 @@
       version: 'v1.1.0',
       icon: 'i-refresh',
       accent: 'amber',
+      art: 'assets/gallery/sunset-plains.svg',
       file: 'downloads/plugins/autorefill-1.1.0.jar',
       fileName: 'autorefill-1.1.0.jar',
       demo: 'assets/plugins/autorefill.mp4',
@@ -180,6 +184,7 @@
       version: 'v1.0.0',
       icon: 'i-box',
       accent: 'slate',
+      art: 'assets/gallery/castle-dusk.svg',
       file: 'downloads/plugins/FerNode-Plugins-1.0.0.zip',
       fileName: 'FerNode-Plugins-1.0.0.zip',
       tags: ['3 JARs', 'Install notes'],
@@ -215,6 +220,7 @@
       return new Intl.NumberFormat('en-US', {
         style: 'currency',
         currency: code,
+        currencyDisplay: 'narrowSymbol',
         maximumFractionDigits: amount % 1 === 0 ? 0 : 2
       }).format(amount);
     } catch (error) {
@@ -332,6 +338,7 @@
   /* ----------------------------------------------------------- plans */
 
   var planCache = null;
+  var sessionPromise = null;
 
   function loadPlans() {
     if (planCache) return Promise.resolve(planCache);
@@ -392,13 +399,16 @@
 
   function currentSession() {
     if (!apiEnabled()) return Promise.resolve(null);
-    return request('/api/auth/me')
-      .then(function (data) {
-        return data.account || null;
-      })
-      .catch(function () {
-        return null;
-      });
+    if (!sessionPromise) {
+      sessionPromise = request('/api/auth/me')
+        .then(function (data) {
+          return data.account || null;
+        })
+        .catch(function () {
+          return null;
+        });
+    }
+    return sessionPromise;
   }
 
   function buyWithCredit(slug) {
@@ -443,29 +453,52 @@
     return node;
   }
 
+  function priceFor(item, state) {
+    var price = el('div', 'shop-price');
+    if (item.type === 'licence' && state.priceSatang) {
+      price.appendChild(el('strong', null, formatMoney(state.priceSatang)));
+    } else if (item.type === 'licence') {
+      price.appendChild(el('strong', 'shop-price-planned', item.planned ? 'Planned' : 'Not priced'));
+    } else {
+      price.appendChild(el('strong', 'shop-price-free', 'Free'));
+    }
+    return price;
+  }
+
   function productCard(item, store) {
     var state = planState(item, store);
+    var href = 'product.html?p=' + encodeURIComponent(item.slug);
     var card = el('article', 'shop-card');
     card.setAttribute('data-product', item.slug);
 
-    var media = el('a', 'shop-card-media accent-' + (item.accent || 'slate'));
-    media.href = 'product.html?p=' + encodeURIComponent(item.slug);
+    var media = el('a', 'shop-card-media');
+    media.href = href;
     media.setAttribute('aria-label', item.name);
-    media.appendChild(icon(item.icon, 'shop-card-icon'));
-    if (item.demo) {
-      var video = document.createElement('video');
-      video.className = 'shop-card-video';
-      video.src = item.demo;
-      video.muted = true;
-      video.loop = true;
-      video.playsInline = true;
-      video.preload = 'metadata';
-      media.appendChild(video);
+    if (item.art) {
+      var art = document.createElement('img');
+      art.className = 'shop-card-art';
+      art.src = item.art;
+      art.alt = '';
+      art.width = 600;
+      art.height = 600;
+      art.loading = 'lazy';
+      art.decoding = 'async';
+      media.appendChild(art);
+    } else {
+      media.appendChild(icon(item.icon, 'shop-card-icon'));
     }
     if (item.badge) {
-      var badge = el('span', 'shop-badge badge-' + (item.badge === 'FREE' ? 'free' : item.badge === 'PLANNED' ? 'planned' : 'launch'), item.badge);
+      var badge = el(
+        'span',
+        'shop-badge badge-' +
+          (item.badge === 'FREE' ? 'free' : item.badge === 'PLANNED' ? 'planned' : 'launch'),
+        item.badge
+      );
       media.appendChild(badge);
     }
+    var quick = el('span', 'shop-card-quick');
+    quick.appendChild(icon(item.type === 'plugin' ? 'i-download' : 'i-arrow'));
+    media.appendChild(quick);
     card.appendChild(media);
 
     var body = el('div', 'shop-card-body');
@@ -476,28 +509,18 @@
 
     var title = el('h3', 'shop-card-title');
     var link = el('a', null, item.name);
-    link.href = 'product.html?p=' + encodeURIComponent(item.slug);
+    link.href = href;
     title.appendChild(link);
     body.appendChild(title);
     body.appendChild(el('p', 'shop-card-summary', item.summary));
 
     var foot = el('div', 'shop-card-foot');
-    var price = el('div', 'shop-price');
-    if (item.type === 'licence' && state.priceSatang) {
-      price.appendChild(el('strong', null, formatMoney(state.priceSatang)));
-      if (item.compareAtSatang && item.compareAtSatang > state.priceSatang) {
-        price.appendChild(el('s', 'shop-price-was', formatMoney(item.compareAtSatang)));
-      }
-    } else if (item.type === 'licence') {
-      price.appendChild(el('strong', 'shop-price-planned', item.planned ? 'Planned' : 'Not priced'));
-    } else {
-      price.appendChild(el('strong', 'shop-price-free', 'Free'));
-    }
-    foot.appendChild(price);
+    foot.appendChild(priceFor(item, state));
 
-    var action = el('a', 'shop-card-action', item.type === 'licence' ? 'View licence' : 'Download');
-    action.href =
-      item.type === 'licence' ? 'product.html?p=' + encodeURIComponent(item.slug) : item.file;
+    var action = el('a', 'shop-card-action');
+    action.href = item.type === 'licence' ? href : item.file;
+    action.appendChild(icon(item.type === 'plugin' ? 'i-download' : 'i-arrow'));
+    action.appendChild(el('span', null, item.type === 'licence' ? 'View' : 'Get'));
     if (item.type === 'plugin') action.setAttribute('download', item.fileName);
     foot.appendChild(action);
 
@@ -506,9 +529,162 @@
     return card;
   }
 
+  /* ------------------------------------------------------------ search */
+
+  function priceLabel(item) {
+    if (item.type === 'plugin') return 'Free';
+    if (item.planned) return 'Planned';
+    var plan = planCache && planCache.plans && planCache.plans[item.plan];
+    var satang =
+      plan && typeof plan.amountSatang === 'number' ? plan.amountSatang : item.fallbackSatang;
+    return satang ? formatMoney(satang) : '—';
+  }
+
+  function initSearch() {
+    var triggers = document.querySelectorAll('[data-search-open]');
+    if (!triggers.length) return;
+
+    var dialog = document.createElement('dialog');
+    dialog.className = 'shop-search-dialog';
+    dialog.setAttribute('aria-label', 'Search the shop');
+
+    var form = el('form', 'shop-search-form');
+    form.method = 'dialog';
+    form.appendChild(icon('i-search'));
+    var input = document.createElement('input');
+    input.type = 'search';
+    input.placeholder = 'Search products, plugins, licences';
+    input.setAttribute('aria-label', 'Search products');
+    input.autocomplete = 'off';
+    form.appendChild(input);
+    var close = el('button', 'shop-search-close');
+    close.type = 'submit';
+    close.setAttribute('aria-label', 'Close search');
+    close.appendChild(icon('i-x'));
+    form.appendChild(close);
+
+    var results = el('div', 'shop-search-results');
+    results.id = 'shop-search-results';
+    var foot = el('p', 'shop-search-foot', 'Instant search · Ctrl K from any page');
+
+    dialog.appendChild(form);
+    dialog.appendChild(results);
+    dialog.appendChild(foot);
+    document.body.appendChild(dialog);
+
+    function renderResults() {
+      var query = input.value.trim().toLowerCase();
+      var items = CATALOG.filter(function (item) {
+        if (!query) return true;
+        var haystack = (
+          item.name +
+          ' ' +
+          item.kind +
+          ' ' +
+          item.summary +
+          ' ' +
+          (item.tags || []).join(' ')
+        ).toLowerCase();
+        return haystack.indexOf(query) !== -1;
+      }).slice(0, 7);
+
+      results.replaceChildren();
+      if (!items.length) {
+        results.appendChild(
+          el('p', 'shop-search-empty', 'No products match “' + input.value.trim() + '”.')
+        );
+        return;
+      }
+
+      items.forEach(function (item) {
+        var row = el('a', 'shop-search-result');
+        row.href = 'product.html?p=' + encodeURIComponent(item.slug);
+        var thumb = el('span', 'shop-search-thumb');
+        if (item.art) {
+          var image = document.createElement('img');
+          image.src = item.art;
+          image.alt = '';
+          image.width = 44;
+          image.height = 44;
+          image.loading = 'lazy';
+          thumb.appendChild(image);
+        } else {
+          thumb.appendChild(icon(item.icon));
+        }
+        var copy = el('span', 'shop-search-copy');
+        copy.appendChild(el('strong', null, item.name));
+        copy.appendChild(
+          el('small', null, item.kind + (item.version ? ' · ' + item.version : ''))
+        );
+        row.appendChild(thumb);
+        row.appendChild(copy);
+        row.appendChild(el('span', 'shop-search-price', priceLabel(item)));
+        row.addEventListener('click', function () {
+          dialog.close();
+        });
+        results.appendChild(row);
+      });
+    }
+
+    function openSearch() {
+      if (typeof dialog.showModal !== 'function') {
+        window.location.href = 'products.html#catalog';
+        return;
+      }
+      if (!dialog.open) dialog.showModal();
+      input.value = '';
+      renderResults();
+      window.setTimeout(function () {
+        input.focus();
+      }, 0);
+    }
+
+    Array.prototype.forEach.call(triggers, function (trigger) {
+      trigger.addEventListener('click', function (event) {
+        event.preventDefault();
+        openSearch();
+      });
+    });
+
+    input.addEventListener('input', renderResults);
+
+    document.addEventListener('keydown', function (event) {
+      if ((event.ctrlKey || event.metaKey) && String(event.key).toLowerCase() === 'k') {
+        event.preventDefault();
+        openSearch();
+      }
+    });
+
+    dialog.addEventListener('click', function (event) {
+      if (event.target !== dialog) return;
+      var rect = dialog.getBoundingClientRect();
+      if (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      ) {
+        dialog.close();
+      }
+    });
+  }
+
+  function initAuthLink() {
+    var links = document.querySelectorAll('[data-auth-link]');
+    if (!links.length || !apiEnabled()) return;
+    currentSession().then(function (account) {
+      if (!account) return;
+      Array.prototype.forEach.call(links, function (link) {
+        link.textContent = 'My account';
+        link.classList.add('is-signed-in');
+      });
+    });
+  }
+
   function updateCartLink(link) {
     if (!link) return;
     var count = readCart().length;
+    link.setAttribute('aria-label', count ? 'Cart, ' + count + ' item' + (count === 1 ? '' : 's') : 'Cart');
     var label = link.querySelector('[data-cart-label]');
     if (label) {
       label.textContent = count ? 'Cart (' + count + ')' : 'Cart';
@@ -522,6 +698,8 @@
   document.addEventListener('DOMContentLoaded', function () {
     updateCartBadges();
     Array.prototype.forEach.call(document.querySelectorAll('[data-cart-link]'), updateCartLink);
+    initSearch();
+    initAuthLink();
   });
 
   window.FerShop = {
@@ -545,6 +723,8 @@
     updateCartBadges: updateCartBadges,
     updateCartLink: updateCartLink,
     productCard: productCard,
+    initSearch: initSearch,
+    initAuthLink: initAuthLink,
     icon: icon,
     el: el
   };
