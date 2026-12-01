@@ -1987,7 +1987,8 @@
   margin-bottom: 24px;
 }
 
-.shop-page .section-heading h1 {
+.shop-page .section-heading h1,
+.shop-page .section-heading h2 {
   margin: 7px 0 0;
   font-family: var(--font-display);
   font-size: clamp(30px, 4vw, 40px);
@@ -2091,6 +2092,306 @@
 
 .shop-page .price-list .icon {
   color: var(--green);
+}
+
+/* ---------------------------------------------------------------- top-ups */
+
+.shop-page .topup-form {
+  display: grid;
+  gap: 16px;
+  margin: 14px 0 6px;
+}
+
+.shop-page .topup-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.shop-page .topup-fieldset > .field-label {
+  padding: 0;
+}
+
+.shop-page .topup-amounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.shop-page .topup-amount {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #0a0820;
+  color: var(--muted-strong);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease, color .18s ease;
+}
+
+.shop-page .topup-amount:hover {
+  border-color: rgba(139, 92, 246, .55);
+  color: var(--shop-ink);
+}
+
+.shop-page .topup-amount.is-active {
+  border-color: transparent;
+  background: var(--shop-accent);
+  color: #fff;
+}
+
+.shop-page .topup-methods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.shop-page .topup-method {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0a0820;
+  color: var(--muted-strong);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease;
+}
+
+.shop-page .topup-method:hover {
+  border-color: rgba(139, 92, 246, .55);
+}
+
+.shop-page .topup-method:has(input:checked) {
+  border-color: rgba(139, 92, 246, .7);
+  background: rgba(109, 59, 224, .14);
+  color: var(--shop-ink);
+}
+
+.shop-page .topup-method input {
+  accent-color: var(--shop-accent);
+  margin: 0;
+}
+
+.shop-page .topup-pay {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  background: #0a0820;
+}
+
+.shop-page .topup-pay[hidden] {
+  display: none;
+}
+
+.shop-page .topup-pay-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.shop-page .topup-pay-head strong {
+  color: #d8ccff;
+  font-size: 13px;
+}
+
+.shop-page .topup-qr {
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  padding: 8px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.shop-page .topup-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.shop-page .topup-detail span {
+  color: var(--shop-muted);
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.shop-page .topup-value {
+  color: var(--shop-ink);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: .02em;
+}
+
+.shop-page .topup-copy {
+  justify-self: start;
+}
+
+.shop-page .topup-file {
+  padding: 9px 12px;
+  cursor: pointer;
+}
+
+.shop-page .topup-file::file-selector-button {
+  margin-right: 12px;
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted-strong);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.shop-page .topup-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0a0820;
+}
+
+.shop-page .topup-preview[hidden] {
+  display: none;
+}
+
+.shop-page .topup-preview img {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #fff;
+}
+
+.shop-page .topup-preview p {
+  margin: 0;
+  color: var(--shop-muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.shop-page .topup-preview strong {
+  display: block;
+  color: var(--shop-ink);
+  font-size: 12.5px;
+  word-break: break-all;
+}
+
+.shop-page .topup-badge {
+  display: inline-flex;
+  padding: 5px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.shop-page .topup-badge-pending {
+  border-color: var(--warn-line);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+
+.shop-page .topup-badge-approved {
+  border-color: rgba(157, 228, 178, .4);
+  background: rgba(157, 228, 178, .12);
+  color: var(--green);
+}
+
+.shop-page .topup-badge-rejected {
+  border-color: rgba(255, 130, 130, .35);
+  background: rgba(255, 130, 130, .1);
+  color: #ffb3b3;
+}
+
+.shop-page .topup-badge-cancelled {
+  border-color: var(--line-strong);
+  background: rgba(255, 255, 255, .04);
+  color: var(--shop-muted);
+}
+
+.shop-page .topup-history {
+  margin-top: 12px;
+}
+
+.shop-page .pay-section {
+  padding-top: 0;
+}
+
+.shop-page .pay-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.shop-page .pay-card {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--shop-card);
+}
+
+.shop-page .pay-card h3 {
+  margin: 0;
+  color: var(--shop-ink);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.shop-page .pay-card p {
+  margin: 0;
+  color: var(--shop-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.shop-page .pay-card .topup-value {
+  font-size: 16px;
+}
+
+.shop-page .pay-qr {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  padding: 8px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.shop-page .pay-card .copy-button {
+  justify-self: start;
+}
+
+@media (max-width: 860px) {
+  .shop-page .pay-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .shop-page .topup-methods {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ----------------------------------------------------------------- footer */

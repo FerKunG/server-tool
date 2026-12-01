@@ -8,6 +8,8 @@
 (function () {
   var API = (window.FERNODE_PAYMENTS_API || '').replace(/\/+$/, '');
   var CART_KEY = 'fernnode-cart-v1';
+  /* Pages inside /guides/ need ../ to reach shop files and artwork. */
+  var BASE = /\/guides\//.test(window.location.pathname) ? '../' : '';
 
   /* ---------------------------------------------------------- catalog
      One entry per product. Licence prices come from the payments API at
@@ -467,7 +469,7 @@
 
   function productCard(item, store) {
     var state = planState(item, store);
-    var href = 'product.html?p=' + encodeURIComponent(item.slug);
+    var href = BASE + 'product.html?p=' + encodeURIComponent(item.slug);
     var card = el('article', 'shop-card');
     card.setAttribute('data-product', item.slug);
 
@@ -477,7 +479,7 @@
     if (item.art) {
       var art = document.createElement('img');
       art.className = 'shop-card-art';
-      art.src = item.art;
+      art.src = BASE + item.art;
       art.alt = '';
       art.width = 600;
       art.height = 600;
@@ -518,7 +520,7 @@
     foot.appendChild(priceFor(item, state));
 
     var action = el('a', 'shop-card-action');
-    action.href = item.type === 'licence' ? href : item.file;
+    action.href = item.type === 'licence' ? href : BASE + item.file;
     action.appendChild(icon(item.type === 'plugin' ? 'i-download' : 'i-arrow'));
     action.appendChild(el('span', null, item.type === 'licence' ? 'View' : 'Get'));
     if (item.type === 'plugin') action.setAttribute('download', item.fileName);
@@ -598,11 +600,11 @@
 
       items.forEach(function (item) {
         var row = el('a', 'shop-search-result');
-        row.href = 'product.html?p=' + encodeURIComponent(item.slug);
+        row.href = BASE + 'product.html?p=' + encodeURIComponent(item.slug);
         var thumb = el('span', 'shop-search-thumb');
         if (item.art) {
           var image = document.createElement('img');
-          image.src = item.art;
+          image.src = BASE + item.art;
           image.alt = '';
           image.width = 44;
           image.height = 44;
@@ -628,7 +630,7 @@
 
     function openSearch() {
       if (typeof dialog.showModal !== 'function') {
-        window.location.href = 'products.html#catalog';
+        window.location.href = BASE + 'products.html#catalog';
         return;
       }
       if (!dialog.open) dialog.showModal();

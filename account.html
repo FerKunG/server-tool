@@ -23,9 +23,10 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Mitr:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=1.3.0-dark">
 <link rel="stylesheet" href="pro.css?v=1.1.3">
-<link rel="stylesheet" href="shop.css?v=2.0.0">
+<link rel="stylesheet" href="shop.css?v=2.1.0">
 
 <script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="site.css?v=1.0.0">
 </head>
 <body class="shop-page">
 
@@ -37,9 +38,17 @@
   <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="1"/><path d="M16 8V5H5v11h3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3-9 5 9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.8 8.1 7 10 4.2-1.9 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M18.5 9A7 7 0 0 0 6 6.5L4 9M5.5 15A7 7 0 0 0 18 17.5l2-2.5"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.8 8.1 7 10 4.2-1.9 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-5"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3 6 11h3l-4 6h14l-4-6h3L12 3Z"/><path d="M12 17v4"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
 </svg>
 
@@ -70,7 +79,7 @@
       <span class="shop-cart-badge" data-cart-count hidden>0</span>
       <span class="sr-only" data-cart-label>Cart</span>
     </a>
-    <a class="shop-signin-btn" href="account.html" data-auth-link aria-current="page">Sign in</a>
+    <a class="shop-signin-btn" href="account.html" data-auth-link>Sign in</a>
     <button class="shop-menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
       <svg class="icon shop-menu-open" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg>
       <svg class="icon shop-menu-close" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>
@@ -162,8 +171,116 @@
         <div class="account-orders" id="account-orders" aria-live="polite"></div>
         <p class="status-note" id="account-error" hidden></p>
 
+        <h2 class="account-orders-title" id="topup-title">Top up credit</h2>
+        <p class="track-note">Pay with PromptPay, TrueMoney or a bank transfer, then upload the slip. Credit is added only after the seller checks the slip — the request stays pending until then.</p>
+
+        <form class="topup-form" id="topup-form" novalidate>
+          <fieldset class="topup-fieldset">
+            <legend class="field-label">Amount (THB)</legend>
+            <div class="topup-amounts" id="topup-amounts">
+              <button class="topup-amount" type="button" data-amount="100">฿100</button>
+              <button class="topup-amount" type="button" data-amount="300">฿300</button>
+              <button class="topup-amount" type="button" data-amount="500">฿500</button>
+              <button class="topup-amount" type="button" data-amount="1000">฿1,000</button>
+            </div>
+            <label class="field-label" for="topup-amount">Amount in baht</label>
+            <input class="field" id="topup-amount" name="amount" type="number" min="10" max="100000" step="0.01" inputmode="decimal" placeholder="10 – 100,000" required>
+          </fieldset>
+
+          <fieldset class="topup-fieldset">
+            <legend class="field-label">Payment method</legend>
+            <div class="topup-methods">
+              <label class="topup-method"><input type="radio" name="topup-method" value="promptpay" checked> PromptPay</label>
+              <label class="topup-method"><input type="radio" name="topup-method" value="truemoney"> TrueMoney</label>
+              <label class="topup-method"><input type="radio" name="topup-method" value="bank"> Bank transfer</label>
+            </div>
+          </fieldset>
+
+          <div class="topup-pay" id="topup-pay-promptpay" data-method="promptpay">
+            <div class="topup-pay-head">
+              <strong>Scan with any Thai banking app</strong>
+              <span class="field-label">PromptPay</span>
+            </div>
+            <img class="topup-qr" src="assets/pay/promptpay-qr.png" alt="PromptPay QR code for 061-080-9002" width="210" height="210">
+            <div class="topup-detail">
+              <span>PromptPay number</span>
+              <code class="topup-value">061-080-9002</code>
+            </div>
+            <div class="topup-detail">
+              <span>Account name</span>
+              <strong class="topup-value">ณัฐพงษ์ ดวงรัตน์</strong>
+            </div>
+            <button class="copy-button topup-copy" type="button" data-copy="0610809002">Copy number</button>
+            <p class="field-help">The QR is static, so enter the amount in your banking app before confirming.</p>
+          </div>
+
+          <div class="topup-pay" id="topup-pay-truemoney" data-method="truemoney" hidden>
+            <div class="topup-pay-head">
+              <strong>Send with the TrueMoney Wallet app</strong>
+              <span class="field-label">TrueMoney</span>
+            </div>
+            <div class="topup-detail">
+              <span>Wallet number</span>
+              <code class="topup-value">061-080-9002</code>
+            </div>
+            <div class="topup-detail">
+              <span>Account name</span>
+              <strong class="topup-value">ณัฐพงษ์ ดวงรัตน์</strong>
+            </div>
+            <button class="copy-button topup-copy" type="button" data-copy="0610809002">Copy number</button>
+            <p class="field-help">Check the name shown in the app matches before sending.</p>
+          </div>
+
+          <div class="topup-pay" id="topup-pay-bank" data-method="bank" hidden>
+            <div class="topup-pay-head">
+              <strong>Transfer with K PLUS</strong>
+              <span class="field-label">Bank transfer</span>
+            </div>
+            <div class="topup-detail">
+              <span>Bank</span>
+              <strong class="topup-value">Kasikornbank (K PLUS)</strong>
+            </div>
+            <div class="topup-detail">
+              <span>Account number</span>
+              <code class="topup-value">149-8-98686-9</code>
+            </div>
+            <div class="topup-detail">
+              <span>Account name</span>
+              <strong class="topup-value">ณัฐพงษ์ ดวงรัตน์</strong>
+            </div>
+            <button class="copy-button topup-copy" type="button" data-copy="1498986869">Copy account number</button>
+            <p class="field-help">Check the name shown in K PLUS matches before confirming.</p>
+          </div>
+
+          <div>
+            <label class="field-label" for="topup-slip">Payment slip</label>
+            <input class="field topup-file" id="topup-slip" name="slip" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required>
+            <p class="field-help">JPG, PNG, WebP or PDF, up to 5 MB. Only the seller can open the slip.</p>
+          </div>
+
+          <div class="topup-preview" id="topup-preview" hidden>
+            <img id="topup-preview-image" alt="" width="64" height="64" hidden>
+            <p><strong id="topup-preview-name">—</strong><span id="topup-preview-size">—</span></p>
+          </div>
+
+          <div>
+            <label class="field-label" for="topup-note">Note (optional)</label>
+            <input class="field" id="topup-note" name="note" type="text" maxlength="300" placeholder="Anything the seller should know">
+          </div>
+
+          <button class="primary-cta" id="topup-submit" type="submit">
+            <span id="topup-submit-label">Send top-up request</span>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg>
+          </button>
+          <p class="status-note" id="topup-status" hidden></p>
+        </form>
+
+        <h3 class="account-orders-title">Top-up requests</h3>
+        <p class="track-note" id="topup-empty" hidden>No top-up requests yet.</p>
+        <div class="account-orders topup-history" id="topup-list" aria-live="polite"></div>
+
         <h2 class="account-orders-title">Buy with credit</h2>
-        <p class="track-note">Credit is added by the seller after a bank transfer or PromptPay payment is confirmed. It is not a cash balance and cannot be withdrawn. To add credit, contact the seller with your account email.</p>
+        <p class="track-note">Use your credit for one-time licences. Credit is not a cash balance and cannot be withdrawn or moved to another account.</p>
         <div class="account-buy" id="credit-plans"></div>
         <p class="track-note" id="credit-monthly-note" hidden>Monthly plans cannot be paid with credit yet — they renew by card.</p>
 
@@ -182,6 +299,47 @@
     </div>
   </section>
 
+  <section class="account-section pay-section" aria-labelledby="pay-title">
+    <div class="section-heading reveal">
+      <div>
+        <span class="section-index">Payment</span>
+        <h2 id="pay-title">Pay the seller.</h2>
+      </div>
+      <p>Credit top-ups use PromptPay, TrueMoney or a bank transfer. Send the amount, keep the slip, then sign in and upload it — credit is added only after the seller checks it.</p>
+    </div>
+
+    <div class="pay-grid">
+      <article class="pay-card reveal">
+        <span class="field-label">PromptPay</span>
+        <h3>Scan and pay</h3>
+        <img class="pay-qr" src="assets/pay/promptpay-qr.png" alt="PromptPay QR code for 061-080-9002" width="200" height="200">
+        <p class="topup-value">061-080-9002</p>
+        <p>ณัฐพงษ์ ดวงรัตน์</p>
+        <button class="copy-button" type="button" data-copy="0610809002">Copy number</button>
+      </article>
+
+      <article class="pay-card reveal">
+        <span class="field-label">TrueMoney Wallet</span>
+        <h3>Send from the app</h3>
+        <p class="topup-value">061-080-9002</p>
+        <p>ณัฐพงษ์ ดวงรัตน์</p>
+        <button class="copy-button" type="button" data-copy="0610809002">Copy number</button>
+        <p>Check the name shown in TrueMoney before confirming.</p>
+      </article>
+
+      <article class="pay-card reveal">
+        <span class="field-label">Bank transfer</span>
+        <h3>K PLUS / Kasikornbank</h3>
+        <p class="topup-value">149-8-98686-9</p>
+        <p>ณัฐพงษ์ ดวงรัตน์</p>
+        <button class="copy-button" type="button" data-copy="1498986869">Copy account number</button>
+        <p>Check the name shown in K PLUS before confirming.</p>
+      </article>
+    </div>
+
+    <p class="track-note">The PromptPay QR is static: enter the amount in your banking app. Payments are reviewed by hand, so credit is never added automatically. Accounts are not open yet — until sign-in is switched on, keep the slip and contact the seller.</p>
+  </section>
+
 </main>
 
 <footer class="site-footer">
@@ -195,15 +353,14 @@
     </div>
     <nav class="footer-links" aria-label="Footer">
       <a href="products.html">Shop</a>
-      <a href="index.html#plugins">Plugins</a>
-      <a href="index.html#server-tool">Server tool</a>
       <a href="pro.html">Pro</a>
-      <a href="account.html">Account</a>
-      <a href="cart.html">Cart</a>
-      <a href="track.html">Track order</a>
       <a href="guides/index.html">Guides</a>
+      <a href="account.html">Account</a>
+      <a href="track.html">Track order</a>
       <a href="terms.html">License terms</a>
+      <a href="about.html">About</a>
       <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/FerKunG/server-tool/issues" target="_blank" rel="noopener noreferrer">Support</a>
       <a href="https://www.youtube.com/@FerKunGsXD" target="_blank" rel="noopener noreferrer">YouTube</a>
     </nav>
   </div>
@@ -220,7 +377,7 @@
 
 <script src="script.js?v=1.3.1"></script>
 <script src="config.js"></script>
-<script src="shop.js?v=2.0.0"></script>
+<script src="shop.js?v=2.1.0"></script>
 <script>
   (function () {
     var API = (window.FERNODE_PAYMENTS_API || '').replace(/\/+$/, '');
@@ -247,9 +404,64 @@
     var creditEntriesBox = document.getElementById('credit-entries');
     var creditEmpty = document.getElementById('credit-empty');
     var creditMonthlyNote = document.getElementById('credit-monthly-note');
+    var topupForm = document.getElementById('topup-form');
+    var topupAmount = document.getElementById('topup-amount');
+    var topupAmountButtons = document.querySelectorAll('.topup-amount');
+    var topupMethodInputs = document.querySelectorAll('input[name="topup-method"]');
+    var topupPayPanels = document.querySelectorAll('.topup-pay[data-method]');
+    var topupSlip = document.getElementById('topup-slip');
+    var topupNote = document.getElementById('topup-note');
+    var topupSubmit = document.getElementById('topup-submit');
+    var topupSubmitLabel = document.getElementById('topup-submit-label');
+    var topupStatus = document.getElementById('topup-status');
+    var topupList = document.getElementById('topup-list');
+    var topupEmpty = document.getElementById('topup-empty');
+    var topupPreview = document.getElementById('topup-preview');
+    var topupPreviewImage = document.getElementById('topup-preview-image');
+    var topupPreviewName = document.getElementById('topup-preview-name');
+    var topupPreviewSize = document.getElementById('topup-preview-size');
+    var previewUrl = null;
     var plans = [];
     var creditSatang = 0;
     var mode = 'login';
+
+    function copyText(value) {
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(value);
+      return new Promise(function (resolve, reject) {
+        var area = document.createElement('textarea');
+        area.value = value;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (error) {
+          ok = false;
+        }
+        document.body.removeChild(area);
+        if (ok) resolve();
+        else reject(new Error('Copy failed'));
+      });
+    }
+
+    document.addEventListener('click', function (event) {
+      var button = event.target.closest ? event.target.closest('[data-copy]') : null;
+      if (!button) return;
+      var value = button.getAttribute('data-copy');
+      if (!value) return;
+      copyText(value)
+        .then(function () {
+          var original = button.textContent;
+          button.textContent = 'Copied';
+          window.setTimeout(function () { button.textContent = original; }, 1400);
+        })
+        .catch(function () {
+          if (typeof window.toast === 'function') window.toast('Copy failed — select the number manually.');
+        });
+    });
 
     if (!API) {
       offline.hidden = false;
@@ -307,6 +519,34 @@
       return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
     }
 
+    function handleResponse(response) {
+      return response.json().catch(function () { return {}; }).then(function (body) {
+        if (!response.ok) {
+          var message = body && body.error && body.error.message;
+          var code = body && body.error && body.error.code;
+          if (code === 'INVALID_CREDENTIALS') message = 'Email or password is incorrect.';
+          if (code === 'EMAIL_TAKEN') message = 'An account with this email already exists. Sign in instead.';
+          if (code === 'WEAK_PASSWORD') message = 'Use a password with at least 10 characters.';
+          if (code === 'INVALID_EMAIL') message = 'Enter a valid email address.';
+          if (code === 'RATE_LIMITED') message = 'Too many attempts. Wait a minute and try again.';
+          if (code === 'INSUFFICIENT_CREDIT') message = 'Not enough credit for this plan. Ask the seller to add credit.';
+          if (code === 'CREDIT_SUBSCRIPTION_UNSUPPORTED') message = 'Credit can only buy one-time licences.';
+          if (code === 'INVALID_AMOUNT') message = 'Enter an amount between ฿10 and ฿100,000.';
+          if (code === 'INVALID_METHOD') message = 'Choose PromptPay, TrueMoney or a bank transfer.';
+          if (code === 'INVALID_SLIP_TYPE') message = 'Upload a JPG, PNG, WebP image or a PDF slip.';
+          if (code === 'MISSING_SLIP') message = 'Upload the payment slip before sending.';
+          if (code === 'SLIP_TOO_LARGE' || code === 'BODY_TOO_LARGE') message = 'The slip must be 5 MB or smaller.';
+          if (code === 'INVALID_NOTE') message = 'The note is too long. Keep it under 300 characters.';
+          if (response.status === 401) message = message || 'Sign in again to continue.';
+          var error = new Error(message || 'Request failed (' + response.status + ').');
+          error.status = response.status;
+          error.code = code;
+          throw error;
+        }
+        return body;
+      });
+    }
+
     function request(path, options) {
       var config = options || {};
       var headers = { accept: 'application/json' };
@@ -317,27 +557,19 @@
         credentials: 'include',
         headers: headers,
         body: config.body ? JSON.stringify(config.body) : undefined
-      }).then(function (response) {
-        return response.json().catch(function () { return {}; }).then(function (body) {
-          if (!response.ok) {
-            var message = body && body.error && body.error.message;
-            var code = body && body.error && body.error.code;
-            if (code === 'INVALID_CREDENTIALS') message = 'Email or password is incorrect.';
-            if (code === 'EMAIL_TAKEN') message = 'An account with this email already exists. Sign in instead.';
-            if (code === 'WEAK_PASSWORD') message = 'Use a password with at least 10 characters.';
-            if (code === 'INVALID_EMAIL') message = 'Enter a valid email address.';
-            if (code === 'RATE_LIMITED') message = 'Too many attempts. Wait a minute and try again.';
-            if (code === 'INSUFFICIENT_CREDIT') message = 'Not enough credit for this plan. Ask the seller to add credit.';
-            if (code === 'CREDIT_SUBSCRIPTION_UNSUPPORTED') message = 'Credit can only buy one-time licences.';
-            if (response.status === 401) message = message || 'Sign in again to continue.';
-            var error = new Error(message || 'Request failed (' + response.status + ').');
-            error.status = response.status;
-            error.code = code;
-            throw error;
-          }
-          return body;
-        });
-      });
+      }).then(handleResponse);
+    }
+
+    function uploadTopup(data) {
+      return fetch(API + '/api/account/topups', {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+          accept: 'application/json',
+          'idempotency-key': idempotencyKey()
+        },
+        body: data
+      }).then(handleResponse);
     }
 
     function renderSignedOut() {
@@ -467,6 +699,118 @@
       });
     }
 
+    var TOPUP_METHODS = { promptpay: 'PromptPay', truemoney: 'TrueMoney', bank: 'Bank transfer' };
+
+    function formatBytes(bytes) {
+      if (!bytes) return '0 KB';
+      if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+
+    function clearSlipPreview() {
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+      }
+      topupPreview.hidden = true;
+      topupPreviewImage.hidden = true;
+      topupPreviewImage.removeAttribute('src');
+      topupPreviewName.textContent = '—';
+      topupPreviewSize.textContent = '—';
+    }
+
+    function showSlipPreview(file) {
+      clearSlipPreview();
+      topupPreview.hidden = false;
+      topupPreviewName.textContent = file.name;
+      topupPreviewSize.textContent = formatBytes(file.size) + ' · ready to upload';
+      if (file.type.indexOf('image/') === 0) {
+        previewUrl = URL.createObjectURL(file);
+        topupPreviewImage.src = previewUrl;
+        topupPreviewImage.alt = 'Preview of ' + file.name;
+        topupPreviewImage.hidden = false;
+      }
+    }
+
+    function syncAmountButtons() {
+      var value = String(topupAmount.value || '');
+      Array.prototype.forEach.call(topupAmountButtons, function (button) {
+        button.classList.toggle('is-active', button.getAttribute('data-amount') === value);
+      });
+    }
+
+    function setTopupMethod(method) {
+      Array.prototype.forEach.call(topupMethodInputs, function (input) {
+        input.checked = input.value === method;
+      });
+      Array.prototype.forEach.call(topupPayPanels, function (panel) {
+        panel.hidden = panel.getAttribute('data-method') !== method;
+      });
+    }
+
+    function showTopupStatus(message, warn) {
+      topupStatus.textContent = message;
+      topupStatus.hidden = false;
+      topupStatus.classList.toggle('is-warn', Boolean(warn));
+    }
+
+    function renderTopups(topups) {
+      topupList.replaceChildren();
+      topupEmpty.hidden = topups.length > 0;
+
+      topups.forEach(function (topup) {
+        var card = document.createElement('div');
+        card.className = 'account-order';
+
+        var head = document.createElement('div');
+        head.className = 'account-order-head';
+        var title = document.createElement('strong');
+        title.textContent =
+          (TOPUP_METHODS[topup.method] || 'Top-up') + ' · ' + formatMoney(topup.amountSatang);
+        var badge = document.createElement('span');
+        badge.className = 'topup-badge topup-badge-' + String(topup.status || 'pending');
+        badge.textContent = String(topup.status || 'pending').toUpperCase();
+        head.appendChild(title);
+        head.appendChild(badge);
+        card.appendChild(head);
+
+        var meta = document.createElement('p');
+        meta.className = 'account-order-meta';
+        meta.textContent =
+          'Requested ' +
+          formatDate(topup.createdAt) +
+          (topup.reviewedAt ? ' · reviewed ' + formatDate(topup.reviewedAt) : '');
+        card.appendChild(meta);
+
+        if (topup.adminNote) {
+          var adminNote = document.createElement('p');
+          adminNote.className = 'track-note';
+          adminNote.textContent = 'Seller note: ' + topup.adminNote;
+          card.appendChild(adminNote);
+        }
+
+        if (topup.slipName) {
+          var slip = document.createElement('p');
+          slip.className = 'track-note';
+          slip.textContent = 'Slip: ' + topup.slipName;
+          card.appendChild(slip);
+        }
+
+        var ref = document.createElement('code');
+        ref.className = 'account-order-id';
+        ref.textContent = topup.id;
+        card.appendChild(ref);
+
+        topupList.appendChild(card);
+      });
+    }
+
+    function loadTopups() {
+      return request('/api/account/topups').then(function (data) {
+        renderTopups(data.topups || []);
+      });
+    }
+
     function renderBuyOptions() {
       creditPlansBox.replaceChildren();
       creditMonthlyNote.hidden = true;
@@ -571,7 +915,7 @@
     }
 
     function loadAll() {
-      return Promise.all([loadOrders(), loadCredit(), loadPlans()]);
+      return Promise.all([loadOrders(), loadCredit(), loadPlans(), loadTopups()]);
     }
 
     function afterSignIn(data) {
@@ -605,6 +949,104 @@
       }, 700);
     }
 
+    Array.prototype.forEach.call(topupAmountButtons, function (button) {
+      button.addEventListener('click', function () {
+        topupAmount.value = button.getAttribute('data-amount') || '';
+        syncAmountButtons();
+        topupAmount.focus();
+      });
+    });
+
+    topupAmount.addEventListener('input', syncAmountButtons);
+
+    Array.prototype.forEach.call(topupMethodInputs, function (input) {
+      input.addEventListener('change', function () {
+        if (input.checked) setTopupMethod(input.value);
+      });
+    });
+
+    topupSlip.addEventListener('change', function () {
+      var file = topupSlip.files && topupSlip.files[0];
+      if (!file) {
+        clearSlipPreview();
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        topupSlip.value = '';
+        clearSlipPreview();
+        showTopupStatus('The slip must be 5 MB or smaller.', true);
+        return;
+      }
+      if (['image/jpeg', 'image/png', 'image/webp', 'application/pdf'].indexOf(file.type) === -1) {
+        topupSlip.value = '';
+        clearSlipPreview();
+        showTopupStatus('Upload a JPG, PNG, WebP image or a PDF slip.', true);
+        return;
+      }
+      showSlipPreview(file);
+    });
+
+    topupForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      topupStatus.hidden = true;
+      topupStatus.classList.remove('is-warn');
+
+      var baht = Number(topupAmount.value);
+      var amountSatang = Math.round(baht * 100);
+      if (!Number.isFinite(baht) || amountSatang < 1000 || amountSatang > 10000000) {
+        showTopupStatus('Enter an amount between ฿10 and ฿100,000.', true);
+        topupAmount.focus();
+        return;
+      }
+
+      var file = topupSlip.files && topupSlip.files[0];
+      if (!file) {
+        showTopupStatus('Upload the payment slip before sending.', true);
+        topupSlip.focus();
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        showTopupStatus('The slip must be 5 MB or smaller.', true);
+        return;
+      }
+      if (['image/jpeg', 'image/png', 'image/webp', 'application/pdf'].indexOf(file.type) === -1) {
+        showTopupStatus('Upload a JPG, PNG, WebP image or a PDF slip.', true);
+        return;
+      }
+
+      var method = 'promptpay';
+      Array.prototype.forEach.call(topupMethodInputs, function (input) {
+        if (input.checked) method = input.value;
+      });
+
+      var data = new FormData();
+      data.append('amountSatang', String(amountSatang));
+      data.append('method', method);
+      if (topupNote.value.trim()) data.append('note', topupNote.value.trim());
+      data.append('slip', file, file.name);
+
+      topupSubmit.disabled = true;
+      topupSubmitLabel.textContent = 'Sending…';
+
+      uploadTopup(data)
+        .then(function () {
+          topupForm.reset();
+          clearSlipPreview();
+          setTopupMethod('promptpay');
+          syncAmountButtons();
+          showTopupStatus('Request sent. Credit is added after the seller checks the slip.', false);
+          if (typeof window.toast === 'function') window.toast('Top-up request sent.');
+          return loadTopups();
+        })
+        .catch(function (error) {
+          showTopupStatus(error.message, true);
+        })
+        .then(function () {
+          topupSubmit.disabled = false;
+          topupSubmitLabel.textContent = 'Send top-up request';
+        });
+    });
+
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       clearError();
@@ -636,6 +1078,13 @@
           ordersBox.replaceChildren();
           creditEntriesBox.replaceChildren();
           creditPlansBox.replaceChildren();
+          topupList.replaceChildren();
+          topupForm.reset();
+          clearSlipPreview();
+          setTopupMethod('promptpay');
+          syncAmountButtons();
+          topupStatus.hidden = true;
+          topupEmpty.hidden = true;
           creditEmpty.hidden = true;
           creditMonthlyNote.hidden = true;
           creditSatang = 0;
