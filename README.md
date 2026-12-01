@@ -25,10 +25,12 @@ website/
 ├─ products.html              shop grid: filters, search, sort and product cards
 ├─ product.html               product detail (`?p=slug`): media, price, buy, cart, related
 ├─ cart.html                  cart and checkout (noindex)
-├─ shop.css                   storefront, product and cart styles
-├─ shop.js                    product catalog, cart storage and checkout helpers
+├─ shop.css                   storefront, product, cart and top-up styles
+├─ site.css                   site-wide purple shop theme for home, Pro, guides and legal pages
+├─ shop.js                    product catalog, cart and checkout helpers
 ├─ track.html                 order lookup by order id + claim token (calls the payments API)
-├─ account.html               sign-in, order history and internal credit (calls the payments API)
+├─ account.html               sign-in, order history, credit top-ups and payment details
+├─ 404.html                   custom not-found page (root-relative assets, noindex)
 ├─ config.js                  public runtime config: FERNODE_PAYMENTS_API (empty until deployed)
 ├─ terms.html                 Server Tool Pro license terms
 ├─ about.html                 project background, funding and support
@@ -55,7 +57,9 @@ website/
 │  ├─ favicon.svg             FerNode favicon
 │  ├─ hero-wide.webp          wide hero banner (2048 × 768)
 │  ├─ gallery/                voxel artwork for the gallery cards
-│  └─ plugins/                muted plugin demo clips
+│  ├─ pay/promptpay-qr.png    static PromptPay QR (no amount embedded)
+│  ├─ plugins/                muted plugin demo clips
+│  └─ shop/                   shop header avatar and product artwork
 └─ downloads/
    ├─ Server-Tool-1.4.1-win-x64.zip     portable build (154 MB)
    ├─ Server Tool Setup 1.4.1.exe       NSIS installer (117 MB)
@@ -71,7 +75,8 @@ Open `index.html` directly in a browser, or upload the folder to any static host
 (GitHub Pages, Netlify, Cloudflare Pages, nginx). The live site is
 <https://fernode.online/>, served by GitHub Pages from the `FerKunG/server-tool`
 repository (`main /`) with a root `CNAME` file containing `fernode.online`. The deployed copy
-uses `?v=1.3.0-dark` on `style.css` and `script.js` to bust the previous light-theme cache.
+uses `?v=1.3.0-dark` on `style.css` and `?v=1.3.1` on `script.js` to bust the previous
+light-theme cache.
 
 ### Domain and DNS
 
@@ -92,15 +97,16 @@ serve the custom domain and to redirect `www` and `http://` to `https://fernode.
 
 ## Visual system
 
-The page is a static port of the dark FerNode design reference:
+The whole site uses the purple shop theme from `shop.css` and `site.css`:
 
-- Near-black background (`#09090a`) with layered panels and a blue radial glow.
-- Manrope for UI and headings, DM Mono for labels, metadata and the console panel.
-- Floating blurred top bar, oversized editorial headings, and plugin cards with grid art.
-- Inline SVG icon sprite in `index.html` and `privacy.html`; no icon library is loaded.
+- Purple-black background (`#07051b`), card panels (`#0f0e23`) and a `#6d3be0` accent.
+- Mitr for display headings, Manrope for UI text and DM Mono for labels, prices and metadata.
+- One sticky shop header and one `site-footer` on every page, with the same search, cart and
+  account links.
+- The same inline SVG icon sprite on every page; no icon library is loaded.
 - Scroll-reveal, hero boot-in and compatibility bar animations; all disabled under
   `prefers-reduced-motion`.
-- Sections: hero, compatibility bar, plugin library, principles, server-tool panel,
+- The homepage keeps its hero, compatibility bar, plugin library, principles, server-tool panel,
   gallery, bundle strip, guides, FAQ and footer.
 
 The custom favicon is `assets/favicon.svg`. The gallery images are local SVGs, so the
@@ -139,7 +145,8 @@ version menu in the library toolbar when needed.
 `guides/` holds the long-form content: first Paper server setup, safe plugin installation, a
 config/command/permission reference, troubleshooting, server software comparison, a
 `server.properties` reference, backups and upgrades, LuckPerms permissions, reading logs and
-hosting options. Each article is standalone HTML and shares `style.css` plus `guides.css`. The
+hosting options. Each article is standalone HTML and shares `style.css`, `guides.css`,
+`shop.css` and `site.css`. The
 homepage links to six featured articles; the hub lists all ten.
 
 The guide pages are also the only pages that carry ad units. Do not add ads to the homepage,
@@ -183,9 +190,9 @@ and covers:
 - Direct Pro installer and portable ZIP links, plus the installer SHA-256.
 
 `pro.css` holds the storefront layout and depends on `style.css` for the site shell. The page
-uses `script.js` for the mobile menu and FAQ only; its checksum copy button is a small inline
-script with its own `#pro-hash-value` element so it does not collide with the free release data
-in `script.js`.
+uses `script.js` for the mobile menu and FAQ, and `shop.js` for the shared header search and cart
+badge; its checksum copy button is a small inline script with its own `#pro-hash-value` element
+so it does not collide with the free release data in `script.js`.
 
 The “Buy Pro” buttons inside the app open `https://fernode.online/pro.html` (configured in
 `App/shared/edition.ts`). Update the order CTA on `pro.html` when a hosted checkout replaces the
@@ -284,13 +291,20 @@ credit. It is linked from the nav and footer of every page.
   verification.
 - The page never displays a licence key. A paid order offers a fresh signed claim link; opening the
   page again mints a new one.
-- **Credit is added by the seller, not bought on the site.** `account.html` has no top-up form and
-  no card fields. The seller adds credit from the admin **Customers** tab after a bank transfer or
-  PromptPay payment arrives, and the customer then clicks *Buy* on the page. Credit is
-  non-withdrawable, cannot move between accounts, and only buys one-time plans — the page hides the
-  button and explains why for subscription plans (`creditPurchasable: false`).
+- **Top-ups are manual-review.** `account.html` shows the public PromptPay, TrueMoney Wallet and
+  K PLUS bank-transfer details even before sign-in. A signed-in customer picks an amount, uploads a
+  payment slip and waits for the seller to approve it in the admin console; credit is added only
+  on approval, never automatically. The static PromptPay QR embeds no amount, so the payer enters
+  the amount in their banking app. Credit is non-withdrawable, cannot move between accounts, and
+  only buys one-time plans — the page hides the button and explains why for subscription plans
+  (`creditPurchasable: false`).
 - Credit purchases send an `Idempotency-Key` per click; the balance and the append-only history
   come from `GET /api/account/credit`, so the page can always explain the balance it shows.
+
+### 404 page
+
+`404.html` is the GitHub Pages custom error page. It uses root-relative stylesheet, script and link
+paths so it renders correctly from a missing URL at any depth, and it is `noindex`.
 
 ## Google AdSense
 
