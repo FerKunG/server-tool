@@ -262,7 +262,7 @@
 }
 
 .home-page .hero h1 span {
-  background: linear-gradient(102deg, #f2efff 4%, #c4b5fd 36%, #8b5cf6 72%, #6d3be0 100%);
+  background: linear-gradient(102deg, #f6f3ff 0%, #dccdff 30%, #b18cff 64%, #9b6dff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -286,7 +286,6 @@
 }
 
 .home-page .plugins-section,
-.home-page .principles-section,
 .home-page .gallery-section,
 .home-page .guides-section,
 .home-page .faq-section {
@@ -459,17 +458,30 @@
 /* principles */
 
 .home-page .principles-section {
+  width: min(var(--site-width), calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(70px, 8vw, 108px) 0;
   display: grid;
   grid-template-columns: .78fr 1.22fr;
   gap: clamp(34px, 5vw, 70px);
   align-items: start;
+  border: 0;
   border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
 }
 
 .home-page .principles-intro {
+  padding: clamp(28px, 4vw, 44px);
   position: sticky;
   top: 96px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 8% 0%, rgba(109, 59, 224, .28), transparent 58%),
+    linear-gradient(160deg, rgba(24, 21, 51, .94), rgba(13, 11, 32, .98));
 }
+
 
 .home-page .principles-grid {
   gap: 14px;
@@ -519,7 +531,13 @@
   width: min(var(--site-width), calc(100% - 40px));
   margin: clamp(30px, 5vw, 52px) auto 0;
   padding: clamp(22px, 3vw, 34px);
-  gap: clamp(28px, 4vw, 54px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+  grid-template-areas:
+    "visual copy"
+    "download download";
+  align-items: stretch;
+  gap: clamp(26px, 3.4vw, 44px);
   border: 1px solid var(--line);
   border-radius: 30px;
   background:
@@ -527,6 +545,29 @@
     linear-gradient(155deg, rgba(21, 19, 45, .94), rgba(13, 11, 32, .98));
   box-shadow: 0 30px 80px rgba(0, 0, 0, .22);
 }
+
+.home-page .tool-visual {
+  grid-area: visual;
+  align-self: stretch;
+  padding: clamp(26px, 3.4vw, 46px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 32% 16%, rgba(109, 59, 224, .38), transparent 62%),
+    linear-gradient(158deg, #171335, #0a0819 72%);
+}
+
+.home-page .tool-copy {
+  grid-area: copy;
+  padding: clamp(4px, 1.4vw, 18px) clamp(2px, 1.2vw, 14px);
+  justify-content: center;
+  background: none;
+}
+
+.home-page .tool-copy h2 {
+  font-size: clamp(40px, 4.2vw, 60px);
+}
+
 
 .home-page .tool-visual .window {
   border-color: rgba(242, 244, 255, .13);
@@ -562,9 +603,71 @@
 }
 
 .home-page .tool-download {
+  grid-area: download;
+  margin: 0;
+  padding: clamp(18px, 2.2vw, 24px);
+  display: grid;
+  grid-template-columns: minmax(196px, 246px) auto minmax(0, 1fr);
+  grid-template-areas:
+    "head actions note"
+    "select actions fine"
+    "help actions fine"
+    "hash hash hash";
+  align-items: center;
+  column-gap: clamp(20px, 2.6vw, 34px);
+  row-gap: 8px;
   border: 1px solid var(--line);
   border-radius: 18px;
   background: rgba(7, 5, 27, .45);
+}
+
+.home-page .tool-download .download-head {
+  grid-area: head;
+  margin: 0;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.home-page .tool-download .select-wrap {
+  grid-area: select;
+}
+
+.home-page .tool-download .field-help {
+  grid-area: help;
+  margin: 0;
+}
+
+.home-page .tool-download .download-actions {
+  grid-area: actions;
+  margin: 0;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
+
+.home-page .tool-download .tool-main-download {
+  width: auto;
+  min-width: 186px;
+  padding: 0 24px;
+  justify-content: center;
+}
+
+.home-page .tool-download .hash-row {
+  grid-area: hash;
+  margin: 0;
+}
+
+.home-page .tool-download .status-note {
+  grid-area: note;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.home-page .tool-download .tool-fineprint {
+  grid-area: fine;
+  margin: 0;
 }
 
 .home-page .field,
@@ -1545,6 +1648,16 @@
     width: min(700px, 70%);
   }
 
+  .home-page .tool-download {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "head actions"
+      "select actions"
+      "help actions"
+      "hash hash"
+      "note fine";
+  }
+
   .home-page .principles-section {
     grid-template-columns: 1fr;
   }
@@ -1614,6 +1727,33 @@
 
   .home-page .tool-section {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "visual"
+      "copy"
+      "download";
+  }
+
+  .home-page .tool-copy {
+    padding: 0 2px;
+  }
+
+  .home-page .tool-download {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "select"
+      "help"
+      "actions"
+      "hash"
+      "note"
+      "fine";
+    row-gap: 10px;
+  }
+
+  .home-page .tool-download .download-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
   }
 
   .home-page .server-strip {
@@ -1706,6 +1846,24 @@
 
   .home-page .plugin-media {
     height: 240px;
+  }
+
+  .home-page .tool-visual {
+    padding: 20px 14px;
+  }
+
+  .home-page .tool-download {
+    padding: 16px;
+  }
+
+  .home-page .tool-download .download-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-page .tool-download .tool-main-download {
+    width: 100%;
+    min-width: 0;
   }
 
   .home-page .principles-grid {
