@@ -8,8 +8,11 @@
 (function () {
   var API = (window.FERNODE_PAYMENTS_API || '').replace(/\/+$/, '');
   var CART_KEY = 'fernnode-cart-v1';
-  /* Pages inside /guides/ need ../ to reach shop files and artwork. */
-  var BASE = /\/guides\//.test(window.location.pathname) ? '../' : '';
+  /* Pages inside /guides/ need ../ to reach shop files and artwork. The
+     custom 404 is served at any depth, so its generated links stay at root. */
+  var BASE = document.body && document.body.classList.contains('error-page')
+    ? '/'
+    : /\/guides\//.test(window.location.pathname) ? '../' : '';
 
   /* ---------------------------------------------------------- catalog
      One entry per product. Licence prices come from the payments API at
