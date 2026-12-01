@@ -8,4 +8,4 @@
  *
  * Do not put secrets, Stripe keys or admin tokens here. This file is public.
  */
-window.FERNODE_PAYMENTS_API = '';
+window.FERNODE_PAYMENTS_API = 'https://pay.fernode.online';
