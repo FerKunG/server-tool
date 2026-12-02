@@ -221,8 +221,10 @@
   function formatMoney(satang, currency) {
     var amount = (Number(satang) || 0) / 100;
     var code = (currency || 'thb').toUpperCase();
+    // Thai readers expect Thai digit grouping; the switch lives in i18n-th.js.
+    var locale = window.FerI18n && window.FerI18n.lang() === 'th' ? 'th-TH' : 'en-US';
     try {
-      return new Intl.NumberFormat('en-US', {
+      return new Intl.NumberFormat(locale, {
         style: 'currency',
         currency: code,
         currencyDisplay: 'narrowSymbol',

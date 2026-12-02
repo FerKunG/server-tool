@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สิทธิ์การใช้งานและ LuckPerms สำหรับปลั๊กอิน FerNode — คู่มือ FerNode</title>
+<meta name="description" content="สิทธิ์ใน Minecraft ทำงานอย่างไร default true กับ default op หมายถึงอะไร และจะให้หรือบล็อกสิทธิ์ของปลั๊กอิน FerNode ด้วยกลุ่ม, node และการปฏิเสธใน LuckPerms ได้อย่างไร">
+<link rel="canonical" href="https://fernode.online/guides/th/permissions-luckperms.html">
+<meta name="theme-color" content="#07051b">
+<meta name="google-adsense-account" content="ca-pub-1821900542837424">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+
+<meta property="og:title" content="สิทธิ์การใช้งานและ LuckPerms สำหรับปลั๊กอิน FerNode">
+<meta property="og:description" content="ให้หรือบล็อกฟีเจอร์ของปลั๊กอินด้วยกลุ่ม, node และการปฏิเสธ">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fernode.online/guides/th/permissions-luckperms.html">
+<meta property="og:locale" content="th_TH">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="alternate" hreflang="th" href="https://fernode.online/guides/th/permissions-luckperms.html">
+<link rel="alternate" hreflang="en" href="https://fernode.online/guides/permissions-luckperms.html">
+<link rel="alternate" hreflang="x-default" href="https://fernode.online/guides/permissions-luckperms.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="th_TH">
+<link rel="alternate" hreflang="en" href="https://fernode.online/guides/permissions-luckperms.html">
+<link rel="alternate" hreflang="th" href="https://fernode.online/guides/th/permissions-luckperms.html">
+<link rel="alternate" hreflang="x-default" href="https://fernode.online/guides/permissions-luckperms.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Mitr:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=1.3.0-dark">
+<link rel="stylesheet" href="../../guides.css?v=1.0">
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1821900542837424" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../shop.css?v=2.1.0">
+<link rel="stylesheet" href="../../site.css?v=1.0.0">
+<link rel="stylesheet" href="../../nav.css?v=1.0.0">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="shop-page guide-page">
+
+<a class="skip-link" href="#main">ข้ามไปที่เนื้อหา </a>
+
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m4 7 8-4 8 4-8 4-8-4Z"/><path d="m4 7 8 4 8-4M4 7v10l8 4 8-4V7M12 11v10"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="1"/><path d="M16 8V5H5v11h3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3-9 5 9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M18.5 9A7 7 0 0 0 6 6.5L4 9M5.5 15A7 7 0 0 0 18 17.5l2-2.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.8 8.1 7 10 4.2-1.9 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-5"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3 6 11h3l-4 6h14l-4-6h3L12 3Z"/><path d="M12 17v4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+
+<header class="shop-topbar">
+  <a class="shop-brand" href="../../products.html" aria-label="หน้าแรก FerNode Shop">
+    <img class="shop-brand-avatar" src="../../assets/shop/avatar.webp?v=2.0.0" alt="" width="72" height="72">
+    <span class="shop-brand-text"><strong>FerNode Shop </strong><small>ร้านค้าอย่างเป็นทางการ · v1.4.1 </small></span>
+  </a>
+
+  <nav class="shop-nav" aria-label="ร้านค้า ">
+    <a href="../../products.html">ร้านค้า </a>
+    <a href="../../products.html?collection=licences">ไลเซนส์ </a>
+    <a href="../../products.html?collection=plugins">ปลั๊กอิน </a>
+    <a href="../../pro.html">Pro </a>
+    <a href="index.html" aria-current="page">คู่มือ </a>
+  </nav>
+
+  <div class="shop-topbar-actions">
+    <a class="shop-search-btn" href="../../products.html#catalog" data-search-open aria-label="ค้นหาสินค้า">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+      <span>ค้นหา </span>
+      <kbd>Ctrl K </kbd>
+    </a>
+    <a class="shop-cart-btn" href="../../cart.html" data-cart-link aria-label="ตะกร้า ">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cart"></use></svg>
+      <span class="shop-cart-badge" data-cart-count hidden>0 </span>
+      <span class="sr-only" data-cart-label>ตะกร้า </span>
+    </a>
+    <a class="shop-signin-btn" href="../../account.html" data-auth-link>เข้าสู่ระบบ </a>
+    <button class="shop-menu-btn" id="menu-toggle" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobile-nav">
+      <svg class="icon shop-menu-open" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg>
+      <svg class="icon shop-menu-close" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>
+    </button>
+  </div>
+
+  <nav class="shop-mobile-nav" id="mobile-nav" aria-label="เมนูร้านค้าบนมือถือ" hidden>
+    <a href="../../products.html">ดูทั้งหมด </a>
+    <a href="../../products.html?collection=licences">ไลเซนส์ Pro </a>
+    <a href="../../products.html?collection=plugins">ปลั๊กอินฟรี </a>
+    <a href="../../pro.html">Pro </a>
+    <a href="index.html" aria-current="page">คู่มือ </a>
+    <a href="../../account.html">บัญชี </a>
+    <a href="../../cart.html">ตะกร้า </a>
+    <a href="../../track.html">ติดตามคำสั่งซื้อ </a>
+  </nav>
+</header>
+
+<main class="guide-main" id="main">
+  <nav class="breadcrumbs" aria-label="เส้นทางนำทาง">
+    <a href="../../index.html">หน้าแรก </a>
+    <span aria-hidden="true">/</span>
+    <a href="index.html">คู่มือ </a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">สิทธิ์ </span>
+  </nav>
+
+  <h1>สิทธิ์และ LuckPerms แบบไม่ต้องเดา</h1>
+  <p class="guide-lede">ปลั๊กอิน FerNode ทั้งสามตัวมาพร้อมสิทธิ์สำหรับผู้เล่นที่เปิดไว้ และสิทธิ์แอดมินจำกัดเฉพาะ operator บนเซิร์ฟเวอร์สาธารณะคุณมักต้องการควบคุมมากกว่านั้น นี่คือวิธีที่ระบบสิทธิ์ทำงานและวิธีปรับมันด้วย LuckPerms</p>
+  <div class="guide-meta">
+    <span>อัปเดต 7 พฤศจิกายน 2026 </span>
+    <span>อ่าน 11 นาที </span>
+    <span>สิทธิ์ </span>
+  </div>
+
+  <div class="guide-layout">
+    <article class="article-content">
+      <section id="basics">
+        <h2>สิทธิ์ทำงานอย่างไร </h2>
+        <p>สิทธิ์คือสตริงอย่าง <code>autorefill.use</code> ปลั๊กอินลงทะเบียนแต่ละโหนดพร้อมค่าเริ่มต้น และเซิร์ฟเวอร์ตรวจโหนดนั้นเมื่อผู้เล่นใช้ฟีเจอร์หรือคำสั่ง ปลั๊กอินจัดการสิทธิ์จะอยู่ระหว่างผู้เล่นกับเซิร์ฟเวอร์และตอบการตรวจเหล่านั้น</p>
+        <p>มีค่าเริ่มต้นสามแบบที่ปลั๊กอินลงทะเบียนได้:</p>
+        <table>
+          <thead>
+            <tr><th>ค่าเริ่มต้น</th><th>ความหมาย</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>true</code></td><td>ผู้เล่นทุกคนมีสิทธิ์นี้ แม้ไม่มีปลั๊กอินจัดการสิทธิ์</td></tr>
+            <tr><td><code>op</code></td><td>ให้กับ operator ผู้ที่ไม่ใช่ operator จะไม่มี</td></tr>
+            <tr><td><code>false</code></td><td>ไม่มีใครมีจนกว่าปลั๊กอินจัดการสิทธิ์จะให้</td></tr>
+          </tbody>
+        </table>
+        <p>ปลั๊กอิน FerNode ใช้ <code>true</code> สำหรับฟีเจอร์ที่ผู้เล่นใช้ และ <code>op</code> สำหรับคำสั่งรีโหลด นั่นสะดวกบนเซิร์ฟเวอร์ส่วนตัวและหลวมเกินไปบนเซิร์ฟเวอร์สาธารณะ ที่คุณอาจไม่อยากให้ผู้มาเยือนทุกคนใช้การตัดต้นไม้หรือเติมของอัตโนมัติ</p>
+      </section>
+
+      <section id="nodes">
+        <h2>โหนดที่คุณจะใช้</h2>
+        <table>
+          <thead>
+            <tr><th>โหนด</th><th>ค่าเริ่มต้นของปลั๊กอิน</th><th>ควบคุม</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>treefeller.use</code></td><td>true </td><td>การเปิดใช้งาน UltraTreeFeller</td></tr>
+            <tr><td><code>autorefill.use</code></td><td>true </td><td>การเติมของในมืออัตโนมัติ</td></tr>
+            <tr><td><code>autorefill.reload</code></td><td>op </td><td><code>/autorefill reload</code></td></tr>
+            <tr><td><code>ferkungstacker.use</code></td><td>true </td><td>การใช้ฟีเจอร์ FerKunG Stacker</td></tr>
+            <tr><td><code>ferkungstacker.reload</code></td><td>op </td><td><code>/fkstacker reload</code></td></tr>
+          </tbody>
+        </table>
+        <p>การตั้งค่า <code>true</code> เป็นค่าเริ่มต้นไม่ใช่คำสัญญา ปลั๊กอินจัดการสิทธิ์ยังคืนค่าได้ <code>false</code> สำหรับผู้เล่นหรือกลุ่มที่เจาะจง และคำตอบนั้นชนะ การบล็อกโหนดให้กลุ่มหนึ่ง ให้ตั้งเป็น <code>false</code> หรือใช้โหนดที่ปฏิเสธ เช่น <code>-treefeller.use</code> </p>
+      </section>
+
+      <section id="install">
+        <h2>การติดตั้ง LuckPerms</h2>
+        <ol>
+          <li>หยุดเซิร์ฟเวอร์</li>
+          <li>ดาวน์โหลดบิลด์ Bukkit/Paper ของ LuckPerms ที่ตรงกับเวอร์ชัน Minecraft ของคุณ</li>
+          <li>วาง JAR ไว้ใน <code>plugins/</code> แล้วเริ่มเซิร์ฟเวอร์</li>
+          <li>ตรวจว่า LuckPerms เปิดทำงานและมีโฟลเดอร์ <code>plugins/LuckPerms/</code> อยู่</li>
+        </ol>
+        <p>LuckPerms เก็บข้อมูลในฐานข้อมูล H2 ในเครื่องเป็นค่าเริ่มต้น ซึ่งเหมาะกับเซิร์ฟเวอร์เดียว เครือข่ายที่มีหลายเซิร์ฟเวอร์ควรใช้ฐานข้อมูล MySQL/MariaDB ร่วมกันเพื่อให้ทุกเซิร์ฟเวอร์เห็นกลุ่มเดียวกัน อย่าเปิดใช้จนกว่าจะมีเซิร์ฟเวอร์เดียวทำงานได้</p>
+      </section>
+
+      <section id="commands">
+        <h2>คำสั่ง LuckPerms หลัก</h2>
+        <p>คำสั่งเหล่านี้รันจากคอนโซลได้โดยไม่ต้องมีสแลชนำหน้า:</p>
+        <pre><code>/lp creategroup member
+/lp creategroup staff
+/lp group member permission set treefeller.use true
+/lp group member permission set autorefill.use true
+/lp group member permission set ferkungstacker.use true
+/lp group staff parent add member
+/lp group staff permission set autorefill.reload true
+/lp group staff permission set ferkungstacker.reload true
+/lp user Steve parent add member
+/lp user Alex parent add staff</code></pre>
+        <p>กลุ่ม <code>default</code> มีอยู่แล้ว ผู้เล่นใหม่จะเข้าร่วมกลุ่มนี้เว้นแต่คุณเปลี่ยนกลุ่มให้พวกเขา การตั้งค่าที่พบบ่อยคือวางฟีเจอร์พื้นฐานบน <code>default</code>, ฟีเจอร์เพิ่มเติมบนกลุ่มยศ และคำสั่งของสตาฟบนกลุ่มสตาฟที่สืบทอดกลุ่มที่ต่ำกว่า</p>
+      </section>
+
+      <div class="article-ad" aria-label="โฆษณา ">
+        <div class="ad-head">
+          <span>โฆษณา </span>
+          <span>ผู้สนับสนุน </span>
+        </div>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-1821900542837424"
+             data-ad-slot="9015687951"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </div>
+
+      <section id="example">
+        <h2>ตัวอย่างจริง</h2>
+        <p>สมมติคุณอยากให้ทุกคนใช้ AutoRefill และ FerKunG Stacker แต่ให้เฉพาะกลุ่มผู้บริจาคใช้ UltraTreeFeller และเฉพาะแอดมินรีโหลดปลั๊กอิน ปิดค่าเริ่มต้นของปลั๊กอินที่ระดับกลุ่มแล้วให้สิทธิ์อย่างชัดเจน:</p>
+        <pre><code>/lp group default permission set autorefill.use true
+/lp group default permission set ferkungstacker.use true
+/lp group default permission set treefeller.use false
+
+/lp creategroup donor
+/lp group donor parent add default
+/lp group donor permission set treefeller.use true
+
+/lp creategroup admin
+/lp group admin parent add donor
+/lp group admin permission set autorefill.reload true
+/lp group admin permission set ferkungstacker.reload true</code></pre>
+        <p>เพราะ <code>donor</code> สืบทอด <code>default</code> มันจะได้สองโหนดที่เปิดไว้และโหนดตัดต้นไม้ที่มันเพิ่มเข้ามา <code>admin</code> สืบทอดทุกอย่างและเพิ่มคำสั่งรีโหลด แต่ละกลุ่มระบุแค่สิ่งที่มันเปลี่ยน</p>
+      </section>
+
+      <section id="negation">
+        <h2>การปฏิเสธ ไวลด์การ์ด และลำดับ</h2>
+        <p>โหนดที่เขียนด้วยขีดนำหน้า เช่น <code>-treefeller.use</code> คือการปฏิเสธสิทธิ์ มันถอดสิทธิ์ออกแม้อีกกลุ่มจะให้สิทธิ์นั้น ใช้การปฏิเสธให้น้อย เพราะมันสร้างกฎที่ไม่มีใครจำได้ง่าย และทำให้การสืบทอดเข้าใจยาก</p>
+        <p>ไวลด์การ์ดขยายเป็นทุกโหนดใต้คำนำหน้า <code>ferkungstacker.*</code> ครอบคลุมทั้งโหนด use และ reload ระวังไวลด์การ์ดในกลุ่มสตาฟ: มันสะดวกแต่ก็กว้าง ถ้าปลั๊กอินเวอร์ชันหน้าเพิ่มโหนดที่ทำลายได้ใต้คำนำหน้าเดียวกัน ไวลด์การ์ดจะให้สิทธิ์นั้นอัตโนมัติ</p>
+        <p>เมื่อสองแหล่งขัดกัน LuckPerms ตัดสินจากคำตอบที่เจาะจงที่สุดและน้ำหนักของกลุ่ม ถ้าผู้เล่นมีทั้ง <code>true</code> และ <code>false</code> สำหรับโหนดเดียวกัน ฝั่งปฏิเสธมักชนะ เว้นแต่คุณจัดน้ำหนักไว้อย่างตั้งใจ</p>
+      </section>
+
+      <section id="check">
+        <h2>ตรวจว่าผู้เล่นมีอะไรจริง ๆ</h2>
+        <p>อย่าเดา LuckPerms บอกผลของการตรวจได้:</p>
+        <pre><code>/lp user Steve permission check treefeller.use
+/lp verbose on</code></pre>
+        <p>
+          <code>permission check</code> ตอบสำหรับโหนดเดียว <code>/lp verbose on</code> พิมพ์การตรวจสิทธิ์ลงแชทขณะเกิดขึ้น มีประโยชน์เมื่อปลั๊กอินทำเหมือนโหนดหาย ปิดด้วย <code>/lp verbose off</code> เมื่อเสร็จแล้ว</p>
+        <p>การเปลี่ยนแปลงมีผลทันที LuckPerms ไม่ต้องรีสตาร์ทเซิร์ฟเวอร์ และ <code>/reload</code> ไม่ใช่ทางแก้ปัญหาเรื่องสิทธิ์ ถ้าการเปลี่ยนแปลงไม่มีผล ตรวจว่าคุณแก้ผู้ใช้หรือกลุ่มถูกตัว และไม่มีการปฏิเสธมาทับ</p>
+      </section>
+
+      <section id="mistakes">
+        <h2>ข้อผิดพลาดที่พบบ่อย </h2>
+        <ol>
+          <li><strong>แก้ YAML ของปลั๊กอินแทนการใช้ LuckPerms </strong> การแก้ <code>default:</code> ใน <code>plugin.yml</code> ภายใน JAR ไม่ใช่วิธีจัดการสิทธิ์ที่ใช้งานจริง</li>
+          <li><strong>การให้สิทธิ์ <code>*</code> แก่สตาฟ </strong> มันให้ทุกโหนดจากทุกปลั๊กอิน รวมถึงตัวที่คุณยังไม่ได้ตรวจ</li>
+          <li><strong>ลืมว่า <code>default: true</code> ให้โหนดนั้นอยู่แล้ว </strong> การจำกัดฟีเจอร์ คุณต้องตั้งเป็น <code>false</code> ไม่ใช่แค่ "ไม่ให้สิทธิ์"</li>
+          <li><strong>ใช้ชื่อโหนดตัวพิมพ์ใหญ่ </strong> โหนดแยกตัวพิมพ์เล็กใหญ่ และตามธรรมเนียมใช้ตัวพิมพ์เล็ก</li>
+          <li><strong>โทษปลั๊กอินทั้งที่เป็นเรื่องผลของสิทธิ์ </strong> ตรวจโหนดด้วย LuckPerms ก่อนแก้ไฟล์ตั้งค่า</li>
+        </ol>
+      </section>
+
+      <section id="summary">
+        <h2>ฉบับย่อ</h2>
+        <p>โหนด FerNode ที่ผู้เล่นใช้มีค่าเริ่มต้นเป็น <code>true</code> และโหนดรีโหลดมีค่าเริ่มต้นเป็น <code>op</code> บนเซิร์ฟเวอร์สาธารณะ ให้ตั้งตัวที่คุณอยากจำกัดเป็น <code>false</code> แล้วให้สิทธิ์ผ่านกลุ่ม LuckPerms ให้การสืบทอดเรียบง่าย เลี่ยงไวลด์การ์ดกว้าง ๆ กับสตาฟ และตรวจสอบด้วย <code>permission check</code> แทนการเดา</p>
+      </section>
+
+      <section id="contexts">
+        <h2>Context น้ำหนัก และ track</h2>
+        <p>สิทธิ์ไม่จำเป็นต้องใช้ทุกที่ LuckPerms รองรับ context ซึ่งจำกัดโหนดให้ใช้กับเซิร์ฟเวอร์ โลก หรือโหมดเกมที่ระบุ มีประโยชน์เมื่อฟีเจอร์ควรอนุญาตในโลก creative plot แต่ไม่อนุญาตใน survival</p>
+        <pre><code>/lp user Steve permission set treefeller.use true world=world_creative
+/lp group default permission set treefeller.use false world=world</code></pre>
+        <p>หลักง่าย ๆ คือใช้ context ให้น้อย แต่ละ context ที่เพิ่มมาคือเงื่อนไขอีกข้อที่ต้องเป็นจริง และปัญหาเรื่องสิทธิ์จะอ่านยากขึ้นมากเมื่อมี context ห้าตัวทำงานพร้อมกัน</p>
+        <p>กลุ่มมีน้ำหนักได้ เมื่อสองกลุ่มให้หรือปฏิเสธโหนดเดียวกัน กลุ่มที่น้ำหนักสูงกว่ามักชนะ กำหนดน้ำหนักอย่างตั้งใจแทนการพึ่งลำดับการสร้าง:</p>
+        <pre><code>/lp group member setweight 10
+/lp group donor setweight 20
+/lp group staff setweight 50</code></pre>
+        <p>Track คือรายการกลุ่มเรียงลำดับที่ใช้เลื่อนขั้น track ที่พบบ่อยวิ่งจาก <code>member</code> ถึง <code>donor</code> ถึง <code>staff</code> การเลื่อนขั้นผู้เล่นจะพาเขาไปตามเส้นนั้นโดยไม่ต้องแก้แต่ละกลุ่มด้วยมือ</p>
+        <h3>เว็บเอดิเตอร์</h3>
+        <p>
+          <code>/lp editor</code> พิมพ์ลิงก์ไปยังเว็บเอดิเตอร์สำหรับข้อมูลปัจจุบัน มันง่ายกว่าการพิมพ์คำสั่งเมื่อต้องตรวจตารางสิทธิ์ขนาดใหญ่ แต่การเปลี่ยนแปลงยังมีผลกับเซิร์ฟเวอร์เมื่อคุณบันทึก ถือว่าลิงก์นี้ละเอียดอ่อน: ใครมีลิงก์ก็อ่านและเปลี่ยนสิทธิ์ได้จนกว่ามันจะหมดอายุ</p>
+      </section>
+
+      <section class="guide-related">
+        <h2>คู่มือที่เกี่ยวข้อง</h2>
+        <div class="related-list">
+          <a href="plugin-settings.html">เอกสารอ้างอิงการตั้งค่าปลั๊กอิน <span>ค่าเริ่มต้นของทุกคีย์ตั้งค่าและโหนด </span></a>
+          <a href="server-properties.html">อธิบาย server.properties <span>การตั้งค่าไวท์ลิสต์และ operator </span></a>
+          <a href="troubleshooting.html">แก้ปัญหา <span>เมื่อคำสั่งหรือฟีเจอร์ไม่ทำงานอะไรเลย </span></a>
+        </div>
+      </section>
+    </article>
+
+    <aside class="guide-toc" aria-label="ในหน้านี้ ">
+      <strong>ในหน้านี้ </strong>
+      <ol>
+        <li><a href="#basics">สิทธิ์ทำงานอย่างไร </a></li>
+        <li><a href="#nodes">โหนดของ FerNode </a></li>
+        <li><a href="#install">ติดตั้ง LuckPerms </a></li>
+        <li><a href="#commands">คำสั่งหลัก </a></li>
+        <li><a href="#example">ตัวอย่างจริง </a></li>
+        <li><a href="#negation">การปฏิเสธและไวลด์การ์ด </a></li>
+        <li><a href="#check">ตรวจผู้เล่น </a></li>
+        <li><a href="#mistakes">ข้อผิดพลาดที่พบบ่อย </a></li>
+        <li><a href="#contexts">Context และ track </a></li>
+      </ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div>
+      <a class="brand footer-brand" href="../../index.html" aria-label="หน้าแรก FerNode">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-box"></use></svg></span>
+        <span>FERNODE </span>
+      </a>
+      <p>เครื่องมือคม ๆ เพื่อเซิร์ฟเวอร์ Minecraft ที่ดีขึ้น</p>
+    </div>
+    <nav class="footer-links" aria-label="ส่วนท้ายเว็บ">
+      <a href="../../products.html">ร้านค้า </a>
+      <a href="../../pro.html">Pro </a>
+      <a href="index.html">คู่มือ </a>
+      <a href="../../account.html">บัญชี </a>
+      <a href="../../track.html">ติดตามคำสั่งซื้อ </a>
+      <a href="../../terms.html">ข้อกำหนดไลเซนส์ </a>
+      <a href="../../about.html">เกี่ยวกับ </a>
+      <a href="../../privacy.html">ความเป็นส่วนตัว </a>
+      <a href="https://github.com/FerKunG/server-tool/issues" target="_blank" rel="noopener noreferrer">ซัพพอร์ต </a>
+      <a href="https://www.youtube.com/@FerKunGsXD" target="_blank" rel="noopener noreferrer">YouTube </a>
+    </nav>
+  </div>
+  <span class="footer-legal">© 2026 FerNode โดย FerKunGsXD ไม่ได้เกี่ยวข้องกับ Mojang หรือ Microsoft </span>
+</footer>
+
+<script>window.FER_PAGE_LANG='th';window.FER_LANG_URLS={"en":"../permissions-luckperms.html","th":"permissions-luckperms.html"};</script>
+<script src="../../i18n-th.js?v=1.1.0"></script>
+<script src="../../script.js?v=1.3.1"></script>
+<script src="../../config.js"></script>
+<script src="../../shop.js?v=2.1.1"></script>
+<script src="../../nav.js?v=1.1.0"></script>
+</body>
+</html>

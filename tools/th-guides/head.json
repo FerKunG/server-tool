@@ -1,0 +1,68 @@
+{
+  "backups-upgrades": {
+    "title": "สำรองข้อมูลและอัปเกรดเวอร์ชันเซิร์ฟเวอร์ Minecraft อย่างปลอดภัย — คู่มือ FerNode",
+    "description": "ต้องสำรองอะไรบ้างบนเซิร์ฟเวอร์ Minecraft ตั้งเวลาสำรองและทดสอบกู้คืนอย่างไร และขั้นตอนอัปเกรด Minecraft หรือ Paper ทีละขั้นโดยไม่เสียโลกหรือข้อมูลปลั๊กอิน",
+    "ogTitle": "สำรองข้อมูลและอัปเกรดเวอร์ชันเซิร์ฟเวอร์ Minecraft อย่างปลอดภัย",
+    "ogDescription": "สำรองไฟล์ให้ถูกชุด ทดสอบการกู้คืน และอัปเกรด Minecraft หรือ Paper โดยไม่เสียโลกของคุณ"
+  },
+  "hosting-options": {
+    "title": "จะโฮสต์เซิร์ฟเวอร์ Minecraft ที่ไหน: คอมที่บ้าน vs VPS vs โฮสต์แบบมีผู้ดูแล — คู่มือ FerNode",
+    "description": "เทียบการรันเซิร์ฟเวอร์ Minecraft บนคอมของคุณเอง, VPS และโฮสต์ Minecraft แบบมีผู้ดูแล: การควบคุม ต้นทุน ประสิทธิภาพ ความเสี่ยง DDoS การสำรองข้อมูล และ RAM ที่คุณต้องการจริง ๆ",
+    "ogTitle": "จะโฮสต์เซิร์ฟเวอร์ Minecraft ที่ไหน: คอมที่บ้าน vs VPS vs โฮสต์แบบมีผู้ดูแล",
+    "ogDescription": "การควบคุม ต้นทุน ประสิทธิภาพ และความปลอดภัยของวิธีโฮสต์ที่ใช้กันสามแบบ"
+  },
+  "index": {
+    "title": "คู่มือ FerNode — ความช่วยเหลือเรื่องเซิร์ฟเวอร์และปลั๊กอิน Minecraft",
+    "description": "คู่มือ FerNode ที่ใช้ได้จริง สำหรับติดตั้งปลั๊กอิน Paper, รันเซิร์ฟเวอร์ Minecraft, ปรับ UltraTreeFeller, AutoRefill และ FerKunG Stacker และแก้ error ที่พบบ่อย",
+    "ogTitle": "คู่มือ FerNode — ความช่วยเหลือเรื่องเซิร์ฟเวอร์และปลั๊กอิน Minecraft",
+    "ogDescription": "คู่มือทีละขั้นสำหรับ FerNode, เซิร์ฟเวอร์ Paper และชุดปลั๊กอิน FerNode"
+  },
+  "install-plugins": {
+    "title": "วิธีติดตั้งปลั๊กอิน FerNode บน Paper หรือ Spigot — คู่มือ FerNode",
+    "description": "วิธีติดตั้ง UltraTreeFeller, AutoRefill และ FerKunG Stacker บนเซิร์ฟเวอร์ Paper หรือ Spigot อย่างปลอดภัยและทำซ้ำได้ ตรวจสอบว่าโหลดขึ้นแล้ว และย้อนกลับได้ถ้ามีอะไรพัง",
+    "ogTitle": "วิธีติดตั้งปลั๊กอิน FerNode บน Paper หรือ Spigot",
+    "ogDescription": "หยุดเซิร์ฟเวอร์ สำรองโลก ลบ JAR เก่า และยืนยันว่าปลั๊กอินโหลดขึ้น"
+  },
+  "paper-vs-spigot": {
+    "title": "Paper vs Spigot vs Vanilla: ควรใช้ซอฟต์แวร์เซิร์ฟเวอร์ตัวไหน — คู่มือ FerNode",
+    "description": "เทียบซอฟต์แวร์เซิร์ฟเวอร์ Minecraft ระหว่าง Vanilla, Spigot และ Paper: ประสิทธิภาพ ความเข้ากันได้ของปลั๊กอิน สเปก Java และวิธีย้ายโดยไม่ทำโลกหรือปลั๊กอินพัง",
+    "ogTitle": "Paper vs Spigot vs Vanilla: ควรใช้ซอฟต์แวร์เซิร์ฟเวอร์ตัวไหน",
+    "ogDescription": "ประสิทธิภาพ ปลั๊กอิน สเปก Java และวิธีย้ายระหว่างชนิดเซิร์ฟเวอร์อย่างปลอดภัย"
+  },
+  "permissions-luckperms": {
+    "title": "สิทธิ์การใช้งานและ LuckPerms สำหรับปลั๊กอิน FerNode — คู่มือ FerNode",
+    "description": "สิทธิ์ใน Minecraft ทำงานอย่างไร default true กับ default op หมายถึงอะไร และจะให้หรือบล็อกสิทธิ์ของปลั๊กอิน FerNode ด้วยกลุ่ม, node และการปฏิเสธใน LuckPerms ได้อย่างไร",
+    "ogTitle": "สิทธิ์การใช้งานและ LuckPerms สำหรับปลั๊กอิน FerNode",
+    "ogDescription": "ให้หรือบล็อกฟีเจอร์ของปลั๊กอินด้วยกลุ่ม, node และการปฏิเสธ"
+  },
+  "plugin-settings": {
+    "title": "การตั้งค่า คำสั่ง และสิทธิ์ของปลั๊กอิน FerNode — คู่มือ FerNode",
+    "description": "เอกสารอ้างอิงของ UltraTreeFeller, AutoRefill และ FerKunG Stacker: คีย์ตั้งค่า ค่าเริ่มต้น คำสั่ง permission node และพฤติกรรมการรีโหลดที่ปลอดภัย",
+    "ogTitle": "การตั้งค่า คำสั่ง และสิทธิ์ของปลั๊กอิน FerNode",
+    "ogDescription": "คีย์ตั้งค่า คำสั่ง และ permission node ทุกตัวของปลั๊กอิน FerNode ทั้งสาม"
+  },
+  "read-logs": {
+    "title": "วิธีอ่าน log และ crash report ของเซิร์ฟเวอร์ Minecraft — คู่มือ FerNode",
+    "description": "หาไฟล์ log ให้ถูก อ่านระดับ log และ stack trace และทำความเข้าใจ error ที่พบบ่อยของเซิร์ฟเวอร์ Minecraft เช่น UnsupportedClassVersionError, OutOfMemoryError และการ bind พอร์ตไม่สำเร็จ",
+    "ogTitle": "วิธีอ่าน log และ crash report ของเซิร์ฟเวอร์ Minecraft",
+    "ogDescription": "หา error ตัวแรก อ่าน stack trace ให้เข้าใจ และรู้ว่าข้อความที่พบบ่อยหมายถึงอะไร"
+  },
+  "server-properties": {
+    "title": "อธิบาย server.properties: ทุกค่าที่สำคัญ — คู่มือ FerNode",
+    "description": "เอกสารอ้างอิง server.properties ของ Minecraft แบบใช้ได้จริง: พอร์ต, online-mode, whitelist, view distance, simulation distance, ค่าประสิทธิภาพและความปลอดภัย พร้อมค่าที่ปลอดภัย",
+    "ogTitle": "อธิบาย server.properties: ทุกค่าที่สำคัญ",
+    "ogDescription": "พอร์ต, whitelist, view distance, simulation distance และค่าที่ควรเปลี่ยน"
+  },
+  "setup-server": {
+    "title": "เปิดเซิร์ฟเวอร์ Paper ตัวแรกด้วย FerNode — คู่มือ FerNode",
+    "description": "ตั้งค่าเซิร์ฟเวอร์ Minecraft Paper บน Windows ด้วย FerNode: ติดตั้ง Java ตรวจไฟล์ที่ดาวน์โหลด เลือกหน่วยความจำ ยอมรับ EULA เข้าร่วมในเครื่อง และเปิดพอร์ตอย่างปลอดภัย",
+    "ogTitle": "เปิดเซิร์ฟเวอร์ Paper ตัวแรกด้วย FerNode",
+    "ogDescription": "Java, หน่วยความจำ, EULA, พอร์ต, การสำรองข้อมูล และการตรวจสอบก่อนชวนใครเข้ามา"
+  },
+  "troubleshooting": {
+    "title": "แก้ปัญหาปลั๊กอิน FerNode และเซิร์ฟเวอร์ที่พบบ่อย — คู่มือ FerNode",
+    "description": "แก้ปัญหาปลั๊กอิน FerNode และเซิร์ฟเวอร์ Paper: ปลั๊กอินไม่โหลด, error เรื่องเวอร์ชัน, เซิร์ฟเวอร์ crash ตอนเปิด, TreeFeller แลค, ไอเท็มซ้อนกันไม่ได้, AutoRefill และการเชื่อมต่อล้มเหลว",
+    "ogTitle": "แก้ปัญหาปลั๊กอิน FerNode และเซิร์ฟเวอร์ที่พบบ่อย",
+    "ogDescription": "ต้องตรวจอะไรเมื่อปลั๊กอินไม่โหลด เซิร์ฟเวอร์ crash หรือผู้เล่นเชื่อมต่อไม่ได้"
+  }
+}

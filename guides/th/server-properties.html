@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>อธิบาย server.properties: ทุกค่าที่สำคัญ — คู่มือ FerNode</title>
+<meta name="description" content="เอกสารอ้างอิง server.properties ของ Minecraft แบบใช้ได้จริง: พอร์ต, online-mode, whitelist, view distance, simulation distance, ค่าประสิทธิภาพและความปลอดภัย พร้อมค่าที่ปลอดภัย">
+<link rel="canonical" href="https://fernode.online/guides/th/server-properties.html">
+<meta name="theme-color" content="#07051b">
+<meta name="google-adsense-account" content="ca-pub-1821900542837424">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+
+<meta property="og:title" content="อธิบาย server.properties: ทุกค่าที่สำคัญ">
+<meta property="og:description" content="พอร์ต, whitelist, view distance, simulation distance และค่าที่ควรเปลี่ยน">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fernode.online/guides/th/server-properties.html">
+<meta property="og:locale" content="th_TH">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="alternate" hreflang="th" href="https://fernode.online/guides/th/server-properties.html">
+<link rel="alternate" hreflang="en" href="https://fernode.online/guides/server-properties.html">
+<link rel="alternate" hreflang="x-default" href="https://fernode.online/guides/server-properties.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="th_TH">
+<link rel="alternate" hreflang="en" href="https://fernode.online/guides/server-properties.html">
+<link rel="alternate" hreflang="th" href="https://fernode.online/guides/th/server-properties.html">
+<link rel="alternate" hreflang="x-default" href="https://fernode.online/guides/server-properties.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Mitr:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=1.3.0-dark">
+<link rel="stylesheet" href="../../guides.css?v=1.0">
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1821900542837424" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../shop.css?v=2.1.0">
+<link rel="stylesheet" href="../../site.css?v=1.0.0">
+<link rel="stylesheet" href="../../nav.css?v=1.0.0">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="shop-page guide-page">
+
+<a class="skip-link" href="#main">ข้ามไปที่เนื้อหา </a>
+
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m4 7 8-4 8 4-8 4-8-4Z"/><path d="m4 7 8 4 8-4M4 7v10l8 4 8-4V7M12 11v10"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="1"/><path d="M16 8V5H5v11h3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3-9 5 9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M18.5 9A7 7 0 0 0 6 6.5L4 9M5.5 15A7 7 0 0 0 18 17.5l2-2.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.8 8.1 7 10 4.2-1.9 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-5"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3 6 11h3l-4 6h14l-4-6h3L12 3Z"/><path d="M12 17v4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+
+<header class="shop-topbar">
+  <a class="shop-brand" href="../../products.html" aria-label="หน้าแรก FerNode Shop">
+    <img class="shop-brand-avatar" src="../../assets/shop/avatar.webp?v=2.0.0" alt="" width="72" height="72">
+    <span class="shop-brand-text"><strong>FerNode Shop </strong><small>ร้านค้าอย่างเป็นทางการ · v1.4.1 </small></span>
+  </a>
+
+  <nav class="shop-nav" aria-label="ร้านค้า ">
+    <a href="../../products.html">ร้านค้า </a>
+    <a href="../../products.html?collection=licences">ไลเซนส์ </a>
+    <a href="../../products.html?collection=plugins">ปลั๊กอิน </a>
+    <a href="../../pro.html">Pro </a>
+    <a href="index.html" aria-current="page">คู่มือ </a>
+  </nav>
+
+  <div class="shop-topbar-actions">
+    <a class="shop-search-btn" href="../../products.html#catalog" data-search-open aria-label="ค้นหาสินค้า">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+      <span>ค้นหา </span>
+      <kbd>Ctrl K </kbd>
+    </a>
+    <a class="shop-cart-btn" href="../../cart.html" data-cart-link aria-label="ตะกร้า ">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cart"></use></svg>
+      <span class="shop-cart-badge" data-cart-count hidden>0 </span>
+      <span class="sr-only" data-cart-label>ตะกร้า </span>
+    </a>
+    <a class="shop-signin-btn" href="../../account.html" data-auth-link>เข้าสู่ระบบ </a>
+    <button class="shop-menu-btn" id="menu-toggle" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobile-nav">
+      <svg class="icon shop-menu-open" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg>
+      <svg class="icon shop-menu-close" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>
+    </button>
+  </div>
+
+  <nav class="shop-mobile-nav" id="mobile-nav" aria-label="เมนูร้านค้าบนมือถือ" hidden>
+    <a href="../../products.html">ดูทั้งหมด </a>
+    <a href="../../products.html?collection=licences">ไลเซนส์ Pro </a>
+    <a href="../../products.html?collection=plugins">ปลั๊กอินฟรี </a>
+    <a href="../../pro.html">Pro </a>
+    <a href="index.html" aria-current="page">คู่มือ </a>
+    <a href="../../account.html">บัญชี </a>
+    <a href="../../cart.html">ตะกร้า </a>
+    <a href="../../track.html">ติดตามคำสั่งซื้อ </a>
+  </nav>
+</header>
+
+<main class="guide-main" id="main">
+  <nav class="breadcrumbs" aria-label="เส้นทางนำทาง">
+    <a href="../../index.html">หน้าแรก </a>
+    <span aria-hidden="true">/</span>
+    <a href="index.html">คู่มือ </a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">server.properties </span>
+  </nav>
+
+  <h1>การตั้งค่าใน server.properties ที่สำคัญ</h1>
+  <p class="guide-lede">ไฟล์นี้ส่วนใหญ่ปล่อยไว้ที่ค่าเริ่มต้นได้ มีคีย์ประมาณสิบตัวที่ตัดสินว่าผู้เล่นเชื่อมต่อได้ไหม โลกปลอดภัยไหม และเซิร์ฟเวอร์ตามทันไหม นี่คือสิ่งที่คีย์เหล่านั้นทำและควรเปลี่ยนเป็นอะไร</p>
+  <div class="guide-meta">
+    <span>อัปเดต 7 พฤศจิกายน 2026 </span>
+    <span>อ่าน 11 นาที </span>
+    <span>การตั้งค่า </span>
+  </div>
+
+  <div class="guide-layout">
+    <article class="article-content">
+      <section id="file">
+        <h2>ไฟล์อยู่ที่ไหนและแก้อย่างไร</h2>
+        <p>
+          <code>server.properties</code> อยู่ในโฟลเดอร์เดียวกับ JAR ของเซิร์ฟเวอร์ มันเป็นไฟล์ข้อความธรรมดาที่มี <code>key=value</code> บรรทัด โดยใช้ <code>#</code> นำหน้าคอมเมนต์ แก้มันขณะเซิร์ฟเวอร์หยุดอยู่ การเปลี่ยนแปลงจะถูกอ่านตอนเริ่มระบบ</p>
+        <p>สองกฎป้องกันข้อผิดพลาดส่วนใหญ่ได้ ประการแรก อย่าใส่ช่องว่างรอบ <code>=</code> ประการที่สอง คงคีย์ไว้ตามที่เขียนเป๊ะ ๆ: มันแยกตัวพิมพ์เล็กใหญ่ และคีย์ที่ไม่รู้จักจะถูกข้ามโดยไม่แจ้ง error ถ้าการเปลี่ยนแปลงดูเหมือนไม่มีผล ให้ตรวจการสะกด</p>
+        <div class="callout">
+          <p><strong>ค่าเริ่มต้นต่างกันตามเวอร์ชัน </strong> Paper อาจสร้างค่าเริ่มต้นต่างจาก Vanilla สำหรับคีย์เดียวกัน ถือว่าค่าด้านล่างเป็นจุดเริ่มต้นที่สมเหตุสมผล ไม่ใช่ค่าคงที่สากล</p>
+        </div>
+      </section>
+
+      <section id="network">
+        <h2>เครือข่ายและการเข้าถึง </h2>
+        <table>
+          <thead>
+            <tr><th>คีย์</th><th>ค่าทั่วไป</th><th>ทำอะไร</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>server-port</code></td><td>25565</td><td>พอร์ต TCP ที่ผู้เล่นเชื่อมต่อ เปลี่ยนเฉพาะเมื่อมันถูกใช้อยู่แล้ว</td></tr>
+            <tr><td><code>server-ip</code></td><td>ว่าง</td><td>อินเทอร์เฟซที่จะผูก ปล่อยว่างเว้นแต่เครื่องมีหลายแอดเดรส</td></tr>
+            <tr><td><code>online-mode</code></td><td>true</td><td>ตรวจสอบบัญชี Microsoft การปิดมันอนุญาตไคลเอนต์เถื่อนและไม่ปลอดภัยบนเซิร์ฟเวอร์สาธารณะ</td></tr>
+            <tr><td><code>max-players</code></td><td>20</td><td>เพดานการเชื่อมต่อ ตั้งเป็นค่าที่ RAM และ CPU ของคุณรับได้จริง</td></tr>
+            <tr><td><code>motd</code></td><td>กำหนดเอง</td><td>บรรทัดที่แสดงในรายการผู้เล่นหลายคน รหัสสีด้วย <code>&amp;</code> ใช้ได้บน Paper</td></tr>
+            <tr><td><code>enable-status</code></td><td>true</td><td>ตอบ ping ของรายการเซิร์ฟเวอร์ เปิดไว้เพื่อให้ผู้เล่นเห็นสถานะออนไลน์</td></tr>
+          </tbody>
+        </table>
+        <p>ถ้า <code>online-mode</code> เป็น false ใครก็ตามที่ใช้ไคลเอนต์ออฟไลน์เข้าร่วมได้ด้วยชื่อใดก็ได้ และสิทธิ์ที่ผูกกับชื่อผู้ใช้จะเชื่อถือไม่ได้ เก็บเป็น true เว้นแต่เซิร์ฟเวอร์อยู่หลังพร็อกซี่ที่จัดการการยืนยันตัวตน</p>
+      </section>
+
+      <section id="world">
+        <h2>การตั้งค่าโลก </h2>
+        <table>
+          <thead>
+            <tr><th>คีย์</th><th>ค่าทั่วไป</th><th>ทำอะไร</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>level-name</code></td><td>world</td><td>ชื่อโฟลเดอร์ของโลกหลัก การเปลี่ยนมันชี้เซิร์ฟเวอร์ไปยังโลกอื่น</td></tr>
+            <tr><td><code>level-seed</code></td><td>ว่าง</td><td>seed ที่ใช้เมื่อสร้างโลกครั้งแรก ถูกละเว้นสำหรับโลกที่มีอยู่แล้ว</td></tr>
+            <tr><td><code>level-type</code></td><td>normal</td><td>ตัวสร้างโลก: normal, flat, large biomes, amplified หรือชนิดกำหนดเอง</td></tr>
+            <tr><td><code>difficulty</code></td><td>easy</td><td>Peaceful, easy, normal หรือ hard</td></tr>
+            <tr><td><code>hardcore</code></td><td>false </td><td>โหมด hardcore: ตายแล้วตายถาวร อย่าเปิดโดยไม่ตั้งใจ</td></tr>
+            <tr><td><code>spawn-protection</code></td><td>16</td><td>รัศมีรอบจุดเกิดที่ผู้ที่ไม่ใช่ operator สร้างไม่ได้</td></tr>
+            <tr><td><code>allow-nether</code></td><td>true</td><td>ว่าพอร์ทัลเปิด Nether ได้หรือไม่</td></tr>
+          </tbody>
+        </table>
+        <p>
+          <code>level-seed</code> สำคัญเฉพาะเมื่อโลกยังไม่มี ถ้าคุณตั้ง seed ใหม่บนโลกที่มีอยู่ จะไม่มีอะไรเกิดขึ้น: โลกถูกสร้างไปแล้ว การเปลี่ยนมันต้องใช้โฟลเดอร์โลกใหม่ ซึ่งหมายถึงเริ่มใหม่หรือย้ายผู้เล่นด้วยเครื่องมือจัดการกระเป๋า</p>
+      </section>
+
+      <section id="performance">
+        <h2>การตั้งค่าที่เกี่ยวกับประสิทธิภาพ</h2>
+        <p>สองคีย์อธิบายความต่างส่วนใหญ่ระหว่างเซิร์ฟเวอร์ที่ลื่นและเซิร์ฟเวอร์ที่ฝืด:</p>
+        <ul>
+          <li><strong><code>view-distance</code></strong> — ระยะที่ chunk ถูกส่งไปยังไคลเอนต์ ค่าเริ่มต้นประมาณ 10 การลดลงเป็น 8 หรือ 6 ลดแบนด์วิดท์และ CPU ได้มาก</li>
+          <li><strong><code>simulation-distance</code></strong> — ระยะที่เซิร์ฟเวอร์ tick ฟาร์ม ม็อบ และ redstone การลดลงเป็น 6 หรือ 4 ช่วยโลกที่ยุ่งได้มากกว่าผลเสียต่อการเล่น</li>
+        </ul>
+        <p>สองตัวนี้ไม่ใช่การตั้งค่าเดียวกัน view distance เกี่ยวกับสิ่งที่ผู้เล่นมองเห็น ส่วน simulation distance เกี่ยวกับสิ่งที่เซิร์ฟเวอร์อัปเดตจริง ๆ การลด simulation distance เป็นวิธีที่ถูกกว่าในการลดภาระโดยไม่ทำให้โลกดูว่างเปล่า</p>
+        <table>
+          <thead>
+            <tr><th>คีย์</th><th>ค่าทั่วไป</th><th>ผล</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>max-tick-time</code></td><td>60000</td><td>ขีดจำกัดของ watchdog <code>-1</code> ปิด watchdog; ไม่แนะนำ</td></tr>
+            <tr><td><code>network-compression-threshold</code></td><td>256</td><td>ขนาดแพ็กเก็ตก่อนบีบอัด ต่ำลงประหยัดแบนด์วิดท์แต่กิน CPU</td></tr>
+            <tr><td><code>entity-broadcast-range-percentage</code></td><td>100</td><td>ระยะที่อัปเดตเอนทิตีถูกส่งไป ลดลงเพื่อลดแบนด์วิดท์</td></tr>
+            <tr><td><code>sync-chunk-writes</code></td><td>true</td><td>บังคับให้เขียน chunk ลงดิสก์ <code>false</code> ช่วย I/O ได้แต่เสี่ยงข้อมูลหาย</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="security">
+        <h2>ความปลอดภัยและการดูแล</h2>
+        <table>
+          <thead>
+            <tr><th>คีย์</th><th>ค่าทั่วไป</th><th>ทำอะไร</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>white-list</code></td><td>false </td><td>เฉพาะผู้เล่นในรายการเท่านั้นที่เข้าร่วมได้ เปิดมันบนเซิร์ฟเวอร์สาธารณะใด ๆ</td></tr>
+            <tr><td><code>enforce-whitelist</code></td><td>false </td><td>เตะผู้เล่นที่ถูกถอดออกจากไวท์ลิสต์ขณะออนไลน์</td></tr>
+            <tr><td><code>op-permission-level</code></td><td>4</td><td>ระดับสิทธิ์เริ่มต้นของ operator ลดลงถ้าคุณใช้ปลั๊กอินจัดการสิทธิ์</td></tr>
+            <tr><td><code>enable-command-block</code></td><td>false </td><td>เปิดใช้ command block ปิดไว้เว้นแต่แมปของคุณต้องการ</td></tr>
+            <tr><td><code>allow-flight</code></td><td>false </td><td>อนุญาตการบิน การเปิดมันทำให้การตรวจ anti-cheat อ่อนลง ใช้ปลั๊กอินจัดการสิทธิ์แทน</td></tr>
+            <tr><td><code>player-idle-timeout</code></td><td>0 </td><td>นาทีก่อนผู้เล่นที่ไม่ได้ทำอะไรจะถูกเตะ <code>0</code> ปิดมัน</td></tr>
+          </tbody>
+        </table>
+        <p>ไวท์ลิสต์ไม่ใช่ตัวแทนของสิทธิ์ มันควบคุมว่าใครเชื่อมต่อได้ ไม่ใช่ว่าผู้เล่นที่เชื่อมต่อแล้วทำอะไรได้ ใช้ปลั๊กอินจัดการสิทธิ์เพื่อกำหนดว่ากลุ่มไหนได้คำสั่งและฟีเจอร์ปลั๊กอินอะไร</p>
+      </section>
+
+      <div class="article-ad" aria-label="โฆษณา ">
+        <div class="ad-head">
+          <span>โฆษณา </span>
+          <span>ผู้สนับสนุน </span>
+        </div>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-1821900542837424"
+             data-ad-slot="9015687951"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </div>
+
+      <section id="gameplay">
+        <h2>สวิตช์การเล่น </h2>
+        <ul>
+          <li><code>gamemode</code> — survival, creative, adventure หรือ spectator สำหรับผู้เล่นใหม่</li>
+          <li><code>force-gamemode</code> — บังคับโหมดเกมทุกครั้งที่ผู้เล่นเข้าร่วม</li>
+          <li><code>pvp</code> — เปิดความเสียหายระหว่างผู้เล่น</li>
+          <li><code>spawn-monsters</code>/<code>spawn-animals</code>/<code>spawn-npcs</code> — สวิตช์จุดเกิดของโลก</li>
+          <li><code>generate-structures</code> — ว่าโครงสร้างจะสร้างใน chunk ใหม่หรือไม่</li>
+          <li><code>max-world-size</code> — จำกัดรัศมีขอบโลกเป็นบล็อก</li>
+        </ul>
+        <p>บางตัวมีผลเฉพาะ chunk ที่สร้างใหม่ การปิดการสร้างโครงสร้างบนโลกที่มีอยู่ไม่ได้ลบโครงสร้างที่มีอยู่แล้ว และการเปิดกลับไม่ได้เพิ่มมันเข้าไปใน chunk ที่สร้างไปแล้ว</p>
+      </section>
+
+      <section id="rcon">
+        <h2>RCON และคอนโซลระยะไกล</h2>
+        <p>RCON ให้เครื่องมือภายนอกส่งคำสั่งคอนโซลผ่านพอร์ต TCP ถ้าคุณใช้มัน ให้ตั้ง <code>rcon.password</code>, เก็บ <code>rcon.port</code> ปิดจากอินเทอร์เน็ตสาธารณะ และเปิด <code>rcon</code> เฉพาะตอนที่คุณต้องการ</p>
+        <pre><code>enable-rcon=true
+rcon.port=25575
+rcon.password=change-this-to-a-long-random-value</code></pre>
+        <p>พอร์ต RCON ที่เปิดอยู่พร้อมรหัสผ่านอ่อนคือการยึดเซิร์ฟเวอร์ทั้งตัว ถ้าคุณไม่ใช้ RCON ให้ปิดไว้</p>
+      </section>
+
+      <section id="mistakes">
+        <h2>ข้อผิดพลาดที่พบบ่อย </h2>
+        <ol>
+          <li><strong>แก้ขณะเซิร์ฟเวอร์กำลังรัน </strong> ไฟล์ถูกอ่านตอนเริ่มระบบ การเปลี่ยนแปลงของคุณจะถูกละเว้นจนกว่าจะรีสตาร์ท และเซิร์ฟเวอร์อาจเขียนทับไฟล์ตอนปิด</li>
+          <li><strong>การเปลี่ยน <code>level-name</code> เพื่อ "รีเซ็ต" โลก </strong> มันชี้ไปยังโฟลเดอร์อื่น มันไม่ได้ลบอะไร</li>
+          <li><strong>การตั้งค่า <code>max-players</code> เป็นตัวเลขที่ฮาร์ดแวร์รับไม่ไหว </strong> เพดานไม่ได้สร้าง RAM ขึ้นมา</li>
+          <li><strong>การปิด <code>online-mode</code> เพื่อ "ให้เพื่อนเข้ามา" </strong> นั่นคือการเปลี่ยนความปลอดภัย ไม่ใช่การแก้การเชื่อมต่อ</li>
+          <li><strong>คัดลอกไฟล์ properties ทั้งไฟล์จากเวอร์ชันเก่า </strong> คีย์ใหม่จะหายไปและค่าเก่าอาจใช้ไม่ได้</li>
+        </ol>
+      </section>
+
+      <section id="summary">
+        <h2>ฉบับย่อ</h2>
+        <p>คงค่าเริ่มต้นไว้จนมีอะไรต้องเปลี่ยน ตั้งค่า <code>max-players</code>, เปิด <code>white-list</code> สำหรับเซิร์ฟเวอร์สาธารณะ ให้เก็บ <code>online-mode=true</code>, และปรับ <code>view-distance</code> และ <code>simulation-distance</code> ก่อนซื้อ RAM เพิ่ม สำรองไฟล์ก่อนแก้เพื่อให้เทียบได้ว่าคุณเปลี่ยนอะไร</p>
+      </section>
+
+      <section id="resourcepack">
+        <h2>Resource pack </h2>
+        <p>เซิร์ฟเวอร์สามารถเสนอหรือบังคับใช้ resource pack ได้ เซิร์ฟเวอร์ส่ง URL ของแพ็กไปยังไคลเอนต์ และไคลเอนต์ดาวน์โหลดก่อนเข้าร่วม</p>
+        <table>
+          <thead>
+            <tr><th>คีย์</th><th>ทำอะไร</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>resource-pack</code></td><td>URL ตรงไปยังไฟล์ ZIP ของแพ็ก ต้องเข้าถึงได้โดยผู้เล่น</td></tr>
+            <tr><td><code>resource-pack-sha1</code></td><td>SHA-1 ของแพ็ก ใช้ตรวจว่าไฟล์เปลี่ยนไป</td></tr>
+            <tr><td><code>require-resource-pack</code></td><td>เตะผู้เล่นที่ปฏิเสธแพ็ก</td></tr>
+            <tr><td><code>resource-pack-prompt</code></td><td>ข้อความกำหนดเองที่แสดงเมื่อมีการเสนอแพ็ก</td></tr>
+          </tbody>
+        </table>
+        <p>แพ็กที่โฮสต์บน URL ช้าหรือเป็นส่วนตัวเป็นสาเหตุที่พบบ่อยของเวลาเข้าร่วมที่นาน ทดสอบ URL จากนอกเครือข่ายของคุณก่อนเปิด <code>require-resource-pack</code></p>
+      </section>
+
+      <section id="minimal">
+        <h2>จุดเริ่มต้นที่ปลอดภัยแบบมินิมอล</h2>
+        <p>สำหรับเซิร์ฟเวอร์ส่วนตัวเล็ก ๆ ที่เพื่อนจะเข้าร่วม ค่าเหล่านี้ครอบคลุมการตัดสินใจสำคัญ ที่เหลือปล่อยไว้ที่ค่าเริ่มต้น</p>
+        <pre><code>online-mode=true
+white-list=true
+enforce-whitelist=true
+max-players=8
+view-distance=8
+simulation-distance=6
+difficulty=normal
+pvp=true
+allow-flight=false
+enable-command-block=false
+enable-rcon=false</code></pre>
+        <p>เพิ่มตัวเองในไวท์ลิสต์ก่อนเปิดใช้ ไม่อย่างนั้นคุณจะล็อกตัวเองออกจากเซิร์ฟเวอร์ของตัวเอง จากนั้นทดสอบด้วยบัญชีที่สองและอ่าน log อีกครั้งก่อนประกาศที่อยู่</p>
+      </section>
+
+      <section class="guide-related">
+        <h2>คู่มือที่เกี่ยวข้อง</h2>
+        <div class="related-list">
+          <a href="setup-server.html">รันเซิร์ฟเวอร์ Paper ตัวแรกของคุณ <span>จากการติดตั้ง Java สู่โลกที่เข้าร่วมได้ </span></a>
+          <a href="paper-vs-spigot.html">Paper vs Spigot vs Vanilla <span>ซอฟต์แวร์เซิร์ฟเวอร์ตัวไหนที่ควรเลือก </span></a>
+          <a href="troubleshooting.html">แก้ปัญหา <span>การเชื่อมต่อล้มเหลว error เรื่องหน่วยความจำ และแลค </span></a>
+        </div>
+      </section>
+    </article>
+
+    <aside class="guide-toc" aria-label="ในหน้านี้ ">
+      <strong>ในหน้านี้ </strong>
+      <ol>
+        <li><a href="#file">การแก้ไฟล์ </a></li>
+        <li><a href="#network">เครือข่ายและการเข้าถึง </a></li>
+        <li><a href="#world">การตั้งค่าโลก </a></li>
+        <li><a href="#performance">ประสิทธิภาพ </a></li>
+        <li><a href="#security">ความปลอดภัย </a></li>
+        <li><a href="#gameplay">สวิตช์การเล่น </a></li>
+        <li><a href="#rcon">RCON </a></li>
+        <li><a href="#mistakes">ข้อผิดพลาดที่พบบ่อย </a></li>
+        <li><a href="#resourcepack">Resource pack </a></li>
+        <li><a href="#minimal">การตั้งค่าที่ปลอดภัยแบบมินิมอล </a></li>
+      </ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div>
+      <a class="brand footer-brand" href="../../index.html" aria-label="หน้าแรก FerNode">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-box"></use></svg></span>
+        <span>FERNODE </span>
+      </a>
+      <p>เครื่องมือคม ๆ เพื่อเซิร์ฟเวอร์ Minecraft ที่ดีขึ้น</p>
+    </div>
+    <nav class="footer-links" aria-label="ส่วนท้ายเว็บ">
+      <a href="../../products.html">ร้านค้า </a>
+      <a href="../../pro.html">Pro </a>
+      <a href="index.html">คู่มือ </a>
+      <a href="../../account.html">บัญชี </a>
+      <a href="../../track.html">ติดตามคำสั่งซื้อ </a>
+      <a href="../../terms.html">ข้อกำหนดไลเซนส์ </a>
+      <a href="../../about.html">เกี่ยวกับ </a>
+      <a href="../../privacy.html">ความเป็นส่วนตัว </a>
+      <a href="https://github.com/FerKunG/server-tool/issues" target="_blank" rel="noopener noreferrer">ซัพพอร์ต </a>
+      <a href="https://www.youtube.com/@FerKunGsXD" target="_blank" rel="noopener noreferrer">YouTube </a>
+    </nav>
+  </div>
+  <span class="footer-legal">© 2026 FerNode โดย FerKunGsXD ไม่ได้เกี่ยวข้องกับ Mojang หรือ Microsoft </span>
+</footer>
+
+<script>window.FER_PAGE_LANG='th';window.FER_LANG_URLS={"en":"../server-properties.html","th":"server-properties.html"};</script>
+<script src="../../i18n-th.js?v=1.1.0"></script>
+<script src="../../script.js?v=1.3.1"></script>
+<script src="../../config.js"></script>
+<script src="../../shop.js?v=2.1.1"></script>
+<script src="../../nav.js?v=1.1.0"></script>
+</body>
+</html>

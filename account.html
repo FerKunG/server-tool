@@ -27,6 +27,8 @@
 
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="site.css?v=1.0.0">
+<link rel="stylesheet" href="nav.css?v=1.0.0">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="shop-page">
 
@@ -110,8 +112,8 @@
     </div>
 
     <p class="track-offline" id="account-offline" hidden>
-      <strong>Accounts are not open yet.</strong>
-      Sign-in switches on when the checkout service is deployed. Until then every order is handled by message and your key is sent to the email address on the order.
+      <strong>The account service is offline right now.</strong>
+      Sign-in and credit top-ups need the payment service at pay.fernode.online. Try again in a moment, or order by message while it is down.
     </p>
 
     <div class="account-grid" id="account-signed-out">
@@ -166,7 +168,7 @@
           <button class="copy-button" id="account-signout" type="button">Sign out</button>
         </div>
 
-        <h2 class="account-orders-title">Orders</h2>
+        <h2 class="account-orders-title" id="orders-title">Orders</h2>
         <p class="track-note" id="account-empty" hidden>No orders yet. Orders appear here when you buy while signed in.</p>
         <div class="account-orders" id="account-orders" aria-live="polite"></div>
         <p class="status-note" id="account-error" hidden></p>
@@ -279,7 +281,7 @@
         <p class="track-note" id="topup-empty" hidden>No top-up requests yet.</p>
         <div class="account-orders topup-history" id="topup-list" aria-live="polite"></div>
 
-        <h2 class="account-orders-title">Buy with credit</h2>
+        <h2 class="account-orders-title" id="buy-title">Buy with credit</h2>
         <p class="track-note">Use your credit for one-time licences. Credit is not a cash balance and cannot be withdrawn or moved to another account.</p>
         <div class="account-buy" id="credit-plans"></div>
         <p class="track-note" id="credit-monthly-note" hidden>Monthly plans cannot be paid with credit yet — they renew by card.</p>
@@ -375,8 +377,10 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="i18n-th.js?v=1.1.0"></script>
 <script src="script.js?v=1.3.1"></script>
 <script src="config.js"></script>
+<script src="nav.js?v=1.1.0"></script>
 <script src="shop.js?v=2.1.1"></script>
 <script>
   (function () {
@@ -505,8 +509,9 @@
     function formatMoney(satang, currency) {
       var amount = (Number(satang) || 0) / 100;
       var code = (currency || 'thb').toUpperCase();
+      var locale = window.FerI18n && window.FerI18n.lang() === 'th' ? 'th-TH' : 'en-US';
       try {
-        return new Intl.NumberFormat('en-US', { style: 'currency', currency: code }).format(amount);
+        return new Intl.NumberFormat(locale, { style: 'currency', currency: code }).format(amount);
       } catch (error) {
         return code + ' ' + amount.toFixed(2);
       }
@@ -516,7 +521,8 @@
       if (!value) return '—';
       var date = new Date(value);
       if (Number.isNaN(date.getTime())) return '—';
-      return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      var locale = window.FerI18n && window.FerI18n.lang() === 'th' ? 'th-TH' : 'en-GB';
+      return date.toLocaleDateString(locale, { day: '2-digit', month: 'short', year: 'numeric' });
     }
 
     function handleResponse(response) {

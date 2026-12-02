@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>จะโฮสต์เซิร์ฟเวอร์ Minecraft ที่ไหน: คอมที่บ้าน vs VPS vs โฮสต์แบบมีผู้ดูแล — คู่มือ FerNode</title>
+<meta name="description" content="เทียบการรันเซิร์ฟเวอร์ Minecraft บนคอมของคุณเอง, VPS และโฮสต์ Minecraft แบบมีผู้ดูแล: การควบคุม ต้นทุน ประสิทธิภาพ ความเสี่ยง DDoS การสำรองข้อมูล และ RAM ที่คุณต้องการจริง ๆ">
+<link rel="canonical" href="https://fernode.online/guides/th/hosting-options.html">
+<meta name="theme-color" content="#07051b">
+<meta name="google-adsense-account" content="ca-pub-1821900542837424">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+
+<meta property="og:title" content="จะโฮสต์เซิร์ฟเวอร์ Minecraft ที่ไหน: คอมที่บ้าน vs VPS vs โฮสต์แบบมีผู้ดูแล">
+<meta property="og:description" content="การควบคุม ต้นทุน ประสิทธิภาพ และความปลอดภัยของวิธีโฮสต์ที่ใช้กันสามแบบ">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fernode.online/guides/th/hosting-options.html">
+<meta property="og:locale" content="th_TH">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="alternate" hreflang="th" href="https://fernode.online/guides/th/hosting-options.html">
+<link rel="alternate" hreflang="en" href="https://fernode.online/guides/hosting-options.html">
+<link rel="alternate" hreflang="x-default" href="https://fernode.online/guides/hosting-options.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="th_TH">
+<link rel="alternate" hreflang="en" href="https://fernode.online/guides/hosting-options.html">
+<link rel="alternate" hreflang="th" href="https://fernode.online/guides/th/hosting-options.html">
+<link rel="alternate" hreflang="x-default" href="https://fernode.online/guides/hosting-options.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Mitr:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=1.3.0-dark">
+<link rel="stylesheet" href="../../guides.css?v=1.0">
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1821900542837424" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../shop.css?v=2.1.0">
+<link rel="stylesheet" href="../../site.css?v=1.0.0">
+<link rel="stylesheet" href="../../nav.css?v=1.0.0">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="shop-page guide-page">
+
+<a class="skip-link" href="#main">ข้ามไปที่เนื้อหา </a>
+
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m4 7 8-4 8 4-8 4-8-4Z"/><path d="m4 7 8 4 8-4M4 7v10l8 4 8-4V7M12 11v10"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="1"/><path d="M16 8V5H5v11h3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3-9 5 9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M18.5 9A7 7 0 0 0 6 6.5L4 9M5.5 15A7 7 0 0 0 18 17.5l2-2.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.8 8.1 7 10 4.2-1.9 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-5"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3 6 11h3l-4 6h14l-4-6h3L12 3Z"/><path d="M12 17v4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+
+<header class="shop-topbar">
+  <a class="shop-brand" href="../../products.html" aria-label="หน้าแรก FerNode Shop">
+    <img class="shop-brand-avatar" src="../../assets/shop/avatar.webp?v=2.0.0" alt="" width="72" height="72">
+    <span class="shop-brand-text"><strong>FerNode Shop </strong><small>ร้านค้าอย่างเป็นทางการ · v1.4.1 </small></span>
+  </a>
+
+  <nav class="shop-nav" aria-label="ร้านค้า ">
+    <a href="../../products.html">ร้านค้า </a>
+    <a href="../../products.html?collection=licences">ไลเซนส์ </a>
+    <a href="../../products.html?collection=plugins">ปลั๊กอิน </a>
+    <a href="../../pro.html">Pro </a>
+    <a href="index.html" aria-current="page">คู่มือ </a>
+  </nav>
+
+  <div class="shop-topbar-actions">
+    <a class="shop-search-btn" href="../../products.html#catalog" data-search-open aria-label="ค้นหาสินค้า">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+      <span>ค้นหา </span>
+      <kbd>Ctrl K </kbd>
+    </a>
+    <a class="shop-cart-btn" href="../../cart.html" data-cart-link aria-label="ตะกร้า ">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cart"></use></svg>
+      <span class="shop-cart-badge" data-cart-count hidden>0 </span>
+      <span class="sr-only" data-cart-label>ตะกร้า </span>
+    </a>
+    <a class="shop-signin-btn" href="../../account.html" data-auth-link>เข้าสู่ระบบ </a>
+    <button class="shop-menu-btn" id="menu-toggle" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobile-nav">
+      <svg class="icon shop-menu-open" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg>
+      <svg class="icon shop-menu-close" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>
+    </button>
+  </div>
+
+  <nav class="shop-mobile-nav" id="mobile-nav" aria-label="เมนูร้านค้าบนมือถือ" hidden>
+    <a href="../../products.html">ดูทั้งหมด </a>
+    <a href="../../products.html?collection=licences">ไลเซนส์ Pro </a>
+    <a href="../../products.html?collection=plugins">ปลั๊กอินฟรี </a>
+    <a href="../../pro.html">Pro </a>
+    <a href="index.html" aria-current="page">คู่มือ </a>
+    <a href="../../account.html">บัญชี </a>
+    <a href="../../cart.html">ตะกร้า </a>
+    <a href="../../track.html">ติดตามคำสั่งซื้อ </a>
+  </nav>
+</header>
+
+<main class="guide-main" id="main">
+  <nav class="breadcrumbs" aria-label="เส้นทางนำทาง">
+    <a href="../../index.html">หน้าแรก </a>
+    <span aria-hidden="true">/</span>
+    <a href="index.html">คู่มือ </a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">ตัวเลือกโฮสติ้ง </span>
+  </nav>
+
+  <h1>PC ที่บ้าน, VPS หรือโฮสต์แบบมีผู้ดูแล?</h1>
+  <p class="guide-lede">ทั้งสามแบบรันซอฟต์แวร์เซิร์ฟเวอร์เดียวกัน ต่างกันที่ใครดูแลเครื่องให้ยังอยู่ ใครควบคุมได้แค่ไหน และเกิดอะไรขึ้นเมื่อมีปัญหาตอนตีสอง นี่คือวิธีเลือกโดยไม่จ่ายเกินหรือผูกมัดเกิน</p>
+  <div class="guide-meta">
+    <span>อัปเดต 7 พฤศจิกายน 2026 </span>
+    <span>อ่าน 11 นาที </span>
+    <span>โฮสติ้ง </span>
+  </div>
+
+  <div class="guide-layout">
+    <article class="article-content">
+      <section id="what">
+        <h2>"โฮสติ้ง" หมายถึงอะไรกันแน่</h2>
+        <p>เซิร์ฟเวอร์ Minecraft คือโปรแกรม Java ที่ต้องใช้เครื่องที่เปิดทิ้งไว้ การเชื่อมต่ออินเทอร์เน็ตที่ผู้เล่นเข้าถึงได้ และพื้นที่เก็บข้อมูลที่อยู่รอดหลังรีสตาร์ท "โฮสติ้ง" ก็แค่การตัดสินใจว่าเครื่องไหนจะเป็นผู้ให้สามสิ่งนั้น</p>
+        <p>ซอฟต์แวร์ ปลั๊กอิน และโลกเหมือนกันทุกที่ การย้ายโฮสต์ส่วนใหญ่คือการคัดลอกโฟลเดอร์เซิร์ฟเวอร์และปรับที่อยู่ที่ผู้เล่นเชื่อมต่อ นั่นหมายความว่าคุณไม่ถูกจำกัดด้วยการเลือก แต่ข้อแลกเปลี่ยนนั้นมีจริง</p>
+      </section>
+
+      <section id="home">
+        <h2>PC ของคุณเอง </h2>
+        <p>การรันเซิร์ฟเวอร์บนคอมพิวเตอร์ที่คุณมีอยู่แล้วคือวิธีเริ่มที่ถูกที่สุด และเป็นทางเดียวที่ให้คุณเข้าถึงทุกไฟล์ในเครื่องได้เต็มที่</p>
+        <p><strong>จุดแข็ง </strong></p>
+        <ul>
+          <li>ไม่มีบิลเซิร์ฟเวอร์รายเดือน</li>
+          <li>เข้าถึงไฟล์ คอนโซล และฮาร์ดแวร์ได้โดยตรง</li>
+          <li>ทดสอบปลั๊กอินและกู้คืนข้อมูลสำรองในเครื่องได้ง่าย</li>
+        </ul>
+        <p><strong>จุดอ่อน </strong></p>
+        <ul>
+          <li>PC ต้องเปิดทิ้งไว้ และค่าไฟคือต้นทุนจริงตลอดทั้งปี</li>
+          <li>Windows update และการรีสตาร์ทจะขัดจังหวะเซิร์ฟเวอร์</li>
+          <li>แบนด์วิดท์อัปโหลดที่บ้านจำกัดจำนวนผู้เล่นที่เข้าร่วมได้ลื่น</li>
+          <li>IP สาธารณะของคุณถูกเปิดเผย เว้นแต่คุณจะใช้อุโมงค์หรือพร็อกซี่</li>
+          <li>ISP หลายรายใช้ carrier-grade NAT ทำให้ forward พอร์ตไม่ได้</li>
+        </ul>
+        <p>สำหรับเพื่อนในเครือข่ายเดียวกัน ไม่ต้องตั้งค่าใดเลยนอกจาก IP ใน LAN สำหรับผู้เล่นนอกเครือข่าย ให้ forward พอร์ต TCP <code>25565</code> บนเราเตอร์ไปยังที่อยู่ใน LAN ของ PC ถ้า IP สาธารณะของเราเตอร์กับ IP ที่ PC เห็นไม่ตรงกัน คุณอาจอยู่หลัง carrier-grade NAT และจะต้องใช้อุโมงค์หรือเซิร์ฟเวอร์แบบมีโฮสต์</p>
+      </section>
+
+      <section id="vps">
+        <h2>VPS </h2>
+        <p>VPS คือเครื่องเสมือนที่เช่ามาพร้อมสิทธิ์ root คุณติดตั้ง Java อัปโหลดเซิร์ฟเวอร์ และดูแลมันเอง มันคือทางสายกลาง: เชื่อถือได้กว่า PC ที่บ้าน และควบคุมได้มากกว่าโฮสต์แบบมีผู้ดูแล</p>
+        <p><strong>จุดแข็ง </strong></p>
+        <ul>
+          <li>ทำงานในดาต้าเซ็นเตอร์ที่มี uptime และแบนด์วิดท์อัปโหลดดีกว่า</li>
+          <li>ควบคุม OS เวอร์ชัน Java และไฟร์วอลล์ได้เต็มที่</li>
+          <li>ปรับขนาดหรือย้ายไปเครื่องอื่นได้ง่าย</li>
+        </ul>
+        <p><strong>จุดอ่อน </strong></p>
+        <ul>
+          <li>คุณคือผู้ดูแลระบบ การอัปเดต ไฟร์วอลล์ และข้อมูลสำรองเป็นหน้าที่ของคุณ</li>
+          <li>การป้องกัน DDoS ต่างกันมาก VPS ราคาถูกอาจถูก null-route IP ตอนถูกโจมตี</li>
+          <li>คุณยังต้องติดตั้งและรักษาความปลอดภัยของซอฟต์แวร์เซิร์ฟเวอร์เอง</li>
+        </ul>
+        <p>เลือกทำเลใกล้ผู้เล่นของคุณ เซิร์ฟเวอร์ฮาร์ดแวร์ดีแต่อยู่อีกทวีปจะยังรู้สึกหน่วงเพราะ round-trip time เลือก CPU single-core ที่เร็ว ดิสก์ SSD หรือ NVMe และผู้ให้บริการที่มีนโยบายเครือข่ายชัดเจน</p>
+      </section>
+
+      <section id="managed">
+        <h2>โฮสต์ Minecraft แบบมีผู้ดูแล</h2>
+        <p>โฮสต์แบบมีผู้ดูแลขายเซิร์ฟเวอร์ Minecraft โดยเฉพาะ คุณจะได้แผงควบคุม แพ็กเกจตามจำนวนช่องหรือ RAM และมักมีติดตั้งปลั๊กอินคลิกเดียว สำรองข้อมูลตามตาราง และซัพพอร์ต ปกติคุณจะไม่ได้สิทธิ์ root ของเครื่อง</p>
+        <p><strong>จุดแข็ง </strong></p>
+        <ul>
+          <li>ผู้ให้บริการดูแล uptime ฮาร์ดแวร์ และระบบปฏิบัติการ</li>
+          <li>การสำรองข้อมูลและการรีสตาร์ทถูกทำให้อยู่ในแผงควบคุมแล้ว</li>
+          <li>ซัพพอร์ตช่วยได้เมื่อเซิร์ฟเวอร์เปิดไม่ขึ้น</li>
+        </ul>
+        <p><strong>จุดอ่อน </strong></p>
+        <ul>
+          <li>ควบคุม Java flags พอร์ต และระบบไฟล์ได้น้อยลง</li>
+          <li>ราคาต่อ GB ของ RAM อาจสูงกว่า VPS ที่เทียบกันได้</li>
+          <li>คุณภาพต่างกันมาก ฮาร์ดแวร์ที่ขายเกินจะแสดงออกมาเป็นแลคช่วงพีค</li>
+        </ul>
+        <p>นี่คือตัวเลือกที่ใช่ถ้าคุณอยากให้เซิร์ฟเวอร์ออนไลน์ตลอดและไม่อยากดูแลเครื่อง Linux อ่านขีดจำกัด CPU และดิสก์ของแพ็กเกจ ไม่ใช่แค่ตัวเลข RAM</p>
+      </section>
+
+      <section id="specs">
+        <h2>ต้องใช้ RAM และ CPU เท่าไร?</h2>
+        <p>RAM คือตัวเลขที่โฮสต์โฆษณา แต่ประสิทธิภาพ CPU single-core และความเร็วดิสก์สำคัญพอ ๆ กันสำหรับ Minecraft ใช้ตัวเลขเหล่านี้เป็นจุดเริ่มต้นคร่าว ๆ:</p>
+        <table>
+          <thead>
+            <tr><th>ผู้เล่น</th><th>RAM</th><th>หมายเหตุ</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1–5 แบบวานิลลา</td><td>2–4 GB</td><td>เพียงพอสำหรับโลกเล็กและปลั๊กอินไม่กี่ตัว</td></tr>
+            <tr><td>5–15 ปลั๊กอิน</td><td>4–8 GB</td><td>เผื่อที่ว่างสำหรับขนาดโลกและข้อมูลสำรอง</td></tr>
+            <tr><td>15–40 ปลั๊กอินหนัก</td><td>8–16 GB</td><td>CPU และดิสก์จะกลายเป็นขีดจำกัดก่อน RAM</td></tr>
+          </tbody>
+        </table>
+        <p>เหลือหน่วยความจำให้ระบบปฏิบัติการเสมอ การให้ RAM ทั้งเครื่องกับเซิร์ฟเวอร์ทำให้เกิด swapping ซึ่งช้ากว่าการมี heap เล็กกว่า สำหรับเดสก์ท็อปที่รัน Windows ด้วย ให้เหลืออย่างน้อย 2 GB</p>
+      </section>
+
+      <div class="article-ad" aria-label="โฆษณา ">
+        <div class="ad-head">
+          <span>โฆษณา </span>
+          <span>ผู้สนับสนุน </span>
+        </div>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-1821900542837424"
+             data-ad-slot="9015687951"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </div>
+
+      <section id="security">
+        <h2>ความปลอดภัยและ DDoS </h2>
+        <p>เซิร์ฟเวอร์สาธารณะจะถูกสแกนและบางครั้งถูกโจมตี หลักพื้นฐานใช้ได้ทุกที่: อัปเดตเซิร์ฟเวอร์เกมอยู่เสมอ อย่าเปิด RCON สู่อินเทอร์เน็ต ใช้รหัสผ่านแผงควบคุมที่คาดเดายาก และเลี่ยงการรันเซิร์ฟเวอร์ในฐานะ administrator หรือ root</p>
+        <p>บนการเชื่อมต่อที่บ้าน DDoS จะเล่นงานอินเทอร์เน็ตทั้งเส้น ไม่ใช่แค่เซิร์ฟเวอร์ อุโมงค์หรือพร็อกซี่ซ่อน IP บ้านได้ แต่เพิ่มสิ่งที่ต้องพึ่งพา VPS หรือโฮสต์แบบมีผู้ดูแลรับมือได้ดีกว่า แม้แพ็กเกจถูกอาจยังระงับ IP ตอนถูกโจมตีหนัก</p>
+      </section>
+
+      <section id="cost">
+        <h2>เทียบต้นทุนอย่างตรงไปตรงมา</h2>
+        <p>เซิร์ฟเวอร์ที่บ้านไม่ได้ฟรีถ้าคอมพิวเตอร์เครื่องนั้นจะต้องเปิดเพิ่ม บวกค่าไฟ ฮาร์ดแวร์ที่คุณคงไม่ซื้อ และเวลาที่ใช้ดูแล VPS กับโฮสต์แบบมีผู้ดูแลมีบิลรายเดือนที่เห็นชัด แต่รวมค่าไฟและเครื่องไปแล้ว</p>
+        <ul>
+          <li><strong>โฮม: </strong> ต้นทุนเงินต่ำสุด แต่ต้นทุนเวลาและความน่าเชื่อถือสูงสุด</li>
+          <li><strong>VPS: </strong> ต้นทุนเงินปานกลาง ยืดหยุ่นที่สุด งานดูแลมากที่สุด</li>
+          <li><strong>มีผู้ดูแล: </strong> ต้นทุนเงินสูงสุด งานดูแลน้อยที่สุด ควบคุมได้น้อยที่สุด</li>
+        </ul>
+        <p>เริ่มจากสิ่งที่คุณมีอยู่แล้วถ้าเซิร์ฟเวอร์เป็นส่วนตัว ย้ายไป VPS หรือโฮสต์แบบมีผู้ดูแลเมื่อ uptime เริ่มสำคัญกว่าการประหยัดเงิน</p>
+      </section>
+
+      <section id="choose">
+        <h2>ควรเลือกอันไหน?</h2>
+        <ol>
+          <li><strong>เล่นกับเพื่อนไม่กี่คนและกำลังหัด: </strong> PC ของคุณเอง</li>
+          <li><strong>เซิร์ฟเวอร์สาธารณะที่ต้องออนไลน์ตลอด และคุณทำตามคู่มือ Linux ได้: </strong> VPS</li>
+          <li><strong>เซิร์ฟเวอร์สาธารณะที่คุณไม่อยากดูแลเอง: </strong> โฮสต์แบบมีผู้ดูแล</li>
+          <li><strong>คุณต้องการมอด Java flags กำหนดเอง หรือพอร์ตแปลก ๆ: </strong> VPS หรือ PC ของคุณเอง</li>
+          <li><strong>คุณคาดว่าจะถูกโจมตีหรือมีผู้เล่นจำนวนมาก: </strong> ผู้ให้บริการที่มีการป้องกัน DDoS จริง</li>
+        </ol>
+        <p>ไม่ว่าคุณจะเลือกอะไร ให้เก็บสำเนาโฟลเดอร์เซิร์ฟเวอร์ไว้นอกเครื่อง โฮสติ้งตัดสินว่าเซิร์ฟเวอร์รันอย่างไร ข้อมูลสำรองตัดสินว่าคุณจะเก็บมันไว้ได้หรือไม่</p>
+      </section>
+
+      <section id="summary">
+        <h2>สรุปสั้น ๆ</h2>
+        <p>เริ่มด้วย PC ของคุณเอง ใช้ VPS เมื่อต้องการ uptime และการควบคุม และใช้โฮสต์แบบมีผู้ดูแลเมื่ออยากให้คนอื่นดูแลให้ จับคู่ RAM กับจำนวนผู้เล่น ให้ความสำคัญกับ CPU และดิสก์ และจำไว้ว่าการย้ายทีหลังส่วนใหญ่คือการคัดลอกไฟล์</p>
+      </section>
+
+      <section id="latency">
+        <h2>เลเทนซี ทำเล และการย้าย</h2>
+        <p>คำว่าแลคมีความหมายต่างกันสองแบบ <strong>เซิร์ฟเวอร์แลค </strong> คือ tick rate ที่ตกลงต่ำกว่า 20 มันกระทบทุกคนเท่า ๆ กัน <strong>เลเทนซี </strong> คือ round-trip time ระหว่างผู้เล่นกับเซิร์ฟเวอร์ มันกระทบผู้เล่นคนเดียว หรือทุกคนที่อยู่ไกลเครื่อง</p>
+        <p>ทำเลสำคัญกว่าสเปกส่วนใหญ่ เซิร์ฟเวอร์ทรงพลังอีกทวีปยังทำให้ทุกการกระทำหน่วง เลือกภูมิภาคใกล้ผู้เล่น และเลือกผู้ให้บริการที่มีการเชื่อมต่อเครือข่ายดีพอ มากกว่าที่แค่ถูก</p>
+        <p>ถ้าย้ายโฮสต์ ขั้นตอนส่วนใหญ่คือการคัดลอกไฟล์:</p>
+        <ol>
+          <li>หยุดเซิร์ฟเวอร์เก่าให้เรียบร้อยและยืนยันว่ามันปิดแล้ว</li>
+          <li>คัดลอกโฟลเดอร์เซิร์ฟเวอร์ทั้งหมด รวมทั้งโลกและ <code>plugins/</code> </li>
+          <li>เริ่มเซิร์ฟเวอร์บนเครื่องใหม่และยืนยันว่าโลกโหลดขึ้น</li>
+          <li>ทดสอบด้วยการเชื่อมต่อในเครื่องก่อนชี้ผู้เล่นมาที่มัน</li>
+          <li>อัปเดตที่อยู่ที่ผู้เล่นใช้ และเก็บเซิร์ฟเวอร์เก่าให้หยุดอยู่ เพื่อไม่ให้มีสองชุดรันพร้อมกัน</li>
+        </ol>
+        <p>อย่ารันโลกเดียวกันสองชุดพร้อมกัน ตัวที่บันทึกทีหลังจะชนะ และผลลัพธ์คือโลกที่เสียหายหรือย้อนกลับ เก็บสำเนาของเครื่องเก่าไว้จนเครื่องใหม่รันมาหลายวัน</p>
+      </section>
+
+      <section class="guide-related">
+        <h2>คู่มือที่เกี่ยวข้อง</h2>
+        <div class="related-list">
+          <a href="setup-server.html">ตั้งค่าเซิร์ฟเวอร์ Paper ตัวแรกของคุณ <span>Java หน่วยความจำ EULA และการเปิดครั้งแรก </span></a>
+          <a href="backups-upgrades.html">การสำรองข้อมูลและการอัปเกรด <span>เก็บโลกให้ปลอดภัยไม่ว่าจะรันที่ไหน </span></a>
+          <a href="server-properties.html">อธิบาย server.properties <span>พอร์ต ไวท์ลิสต์ และประสิทธิภาพ </span></a>
+        </div>
+      </section>
+    </article>
+
+    <aside class="guide-toc" aria-label="ในหน้านี้ ">
+      <strong>ในหน้านี้ </strong>
+      <ol>
+        <li><a href="#what">โฮสติ้งหมายถึงอะไร </a></li>
+        <li><a href="#home">PC ของคุณเอง </a></li>
+        <li><a href="#vps">VPS </a></li>
+        <li><a href="#managed">โฮสต์แบบมีผู้ดูแล </a></li>
+        <li><a href="#specs">RAM และ CPU </a></li>
+        <li><a href="#security">ความปลอดภัยและ DDoS </a></li>
+        <li><a href="#cost">ต้นทุน </a></li>
+        <li><a href="#choose">เลือกอันไหน </a></li>
+        <li><a href="#latency">เลเทนซีและการย้าย </a></li>
+      </ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div>
+      <a class="brand footer-brand" href="../../index.html" aria-label="หน้าแรก FerNode">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-box"></use></svg></span>
+        <span>FERNODE </span>
+      </a>
+      <p>เครื่องมือคม ๆ เพื่อเซิร์ฟเวอร์ Minecraft ที่ดีขึ้น</p>
+    </div>
+    <nav class="footer-links" aria-label="ส่วนท้ายเว็บ">
+      <a href="../../products.html">ร้านค้า </a>
+      <a href="../../pro.html">Pro </a>
+      <a href="index.html">คู่มือ </a>
+      <a href="../../account.html">บัญชี </a>
+      <a href="../../track.html">ติดตามคำสั่งซื้อ </a>
+      <a href="../../terms.html">ข้อกำหนดไลเซนส์ </a>
+      <a href="../../about.html">เกี่ยวกับ </a>
+      <a href="../../privacy.html">ความเป็นส่วนตัว </a>
+      <a href="https://github.com/FerKunG/server-tool/issues" target="_blank" rel="noopener noreferrer">ซัพพอร์ต </a>
+      <a href="https://www.youtube.com/@FerKunGsXD" target="_blank" rel="noopener noreferrer">YouTube </a>
+    </nav>
+  </div>
+  <span class="footer-legal">© 2026 FerNode โดย FerKunGsXD ไม่ได้เกี่ยวข้องกับ Mojang หรือ Microsoft </span>
+</footer>
+
+<script>window.FER_PAGE_LANG='th';window.FER_LANG_URLS={"en":"../hosting-options.html","th":"hosting-options.html"};</script>
+<script src="../../i18n-th.js?v=1.1.0"></script>
+<script src="../../script.js?v=1.3.1"></script>
+<script src="../../config.js"></script>
+<script src="../../shop.js?v=2.1.1"></script>
+<script src="../../nav.js?v=1.1.0"></script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สำรองข้อมูลและอัปเกรดเวอร์ชันเซิร์ฟเวอร์ Minecraft อย่างปลอดภัย — คู่มือ FerNode</title>
+<meta name="description" content="ต้องสำรองอะไรบ้างบนเซิร์ฟเวอร์ Minecraft ตั้งเวลาสำรองและทดสอบกู้คืนอย่างไร และขั้นตอนอัปเกรด Minecraft หรือ Paper ทีละขั้นโดยไม่เสียโลกหรือข้อมูลปลั๊กอิน">
+<link rel="canonical" href="https://fernode.online/guides/th/backups-upgrades.html">
+<meta name="theme-color" content="#07051b">
+<meta name="google-adsense-account" content="ca-pub-1821900542837424">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+
+<meta property="og:title" content="สำรองข้อมูลและอัปเกรดเวอร์ชันเซิร์ฟเวอร์ Minecraft อย่างปลอดภัย">
+<meta property="og:description" content="สำรองไฟล์ให้ถูกชุด ทดสอบการกู้คืน และอัปเกรด Minecraft หรือ Paper โดยไม่เสียโลกของคุณ">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fernode.online/guides/th/backups-upgrades.html">
+<meta property="og:locale" content="th_TH">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="alternate" hreflang="th" href="https://fernode.online/guides/th/backups-upgrades.html">
+<link rel="alternate" hreflang="en" href="https://fernode.online/guides/backups-upgrades.html">
+<link rel="alternate" hreflang="x-default" href="https://fernode.online/guides/backups-upgrades.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="th_TH">
+<link rel="alternate" hreflang="en" href="https://fernode.online/guides/backups-upgrades.html">
+<link rel="alternate" hreflang="th" href="https://fernode.online/guides/th/backups-upgrades.html">
+<link rel="alternate" hreflang="x-default" href="https://fernode.online/guides/backups-upgrades.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Mitr:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=1.3.0-dark">
+<link rel="stylesheet" href="../../guides.css?v=1.0">
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1821900542837424" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../shop.css?v=2.1.0">
+<link rel="stylesheet" href="../../site.css?v=1.0.0">
+<link rel="stylesheet" href="../../nav.css?v=1.0.0">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="shop-page guide-page">
+
+<a class="skip-link" href="#main">ข้ามไปที่เนื้อหา </a>
+
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m4 7 8-4 8 4-8 4-8-4Z"/><path d="m4 7 8 4 8-4M4 7v10l8 4 8-4V7M12 11v10"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="1"/><path d="M16 8V5H5v11h3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3-9 5 9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M18.5 9A7 7 0 0 0 6 6.5L4 9M5.5 15A7 7 0 0 0 18 17.5l2-2.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.8 8.1 7 10 4.2-1.9 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-5"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3 6 11h3l-4 6h14l-4-6h3L12 3Z"/><path d="M12 17v4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+
+<header class="shop-topbar">
+  <a class="shop-brand" href="../../products.html" aria-label="หน้าแรก FerNode Shop">
+    <img class="shop-brand-avatar" src="../../assets/shop/avatar.webp?v=2.0.0" alt="" width="72" height="72">
+    <span class="shop-brand-text"><strong>FerNode Shop </strong><small>ร้านค้าอย่างเป็นทางการ · v1.4.1 </small></span>
+  </a>
+
+  <nav class="shop-nav" aria-label="ร้านค้า ">
+    <a href="../../products.html">ร้านค้า </a>
+    <a href="../../products.html?collection=licences">ไลเซนส์ </a>
+    <a href="../../products.html?collection=plugins">ปลั๊กอิน </a>
+    <a href="../../pro.html">Pro </a>
+    <a href="index.html" aria-current="page">คู่มือ </a>
+  </nav>
+
+  <div class="shop-topbar-actions">
+    <a class="shop-search-btn" href="../../products.html#catalog" data-search-open aria-label="ค้นหาสินค้า">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+      <span>ค้นหา </span>
+      <kbd>Ctrl K </kbd>
+    </a>
+    <a class="shop-cart-btn" href="../../cart.html" data-cart-link aria-label="ตะกร้า ">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cart"></use></svg>
+      <span class="shop-cart-badge" data-cart-count hidden>0 </span>
+      <span class="sr-only" data-cart-label>ตะกร้า </span>
+    </a>
+    <a class="shop-signin-btn" href="../../account.html" data-auth-link>เข้าสู่ระบบ </a>
+    <button class="shop-menu-btn" id="menu-toggle" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobile-nav">
+      <svg class="icon shop-menu-open" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg>
+      <svg class="icon shop-menu-close" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>
+    </button>
+  </div>
+
+  <nav class="shop-mobile-nav" id="mobile-nav" aria-label="เมนูร้านค้าบนมือถือ" hidden>
+    <a href="../../products.html">ดูทั้งหมด </a>
+    <a href="../../products.html?collection=licences">ไลเซนส์ Pro </a>
+    <a href="../../products.html?collection=plugins">ปลั๊กอินฟรี </a>
+    <a href="../../pro.html">Pro </a>
+    <a href="index.html" aria-current="page">คู่มือ </a>
+    <a href="../../account.html">บัญชี </a>
+    <a href="../../cart.html">ตะกร้า </a>
+    <a href="../../track.html">ติดตามคำสั่งซื้อ </a>
+  </nav>
+</header>
+
+<main class="guide-main" id="main">
+  <nav class="breadcrumbs" aria-label="เส้นทางนำทาง">
+    <a href="../../index.html">หน้าแรก </a>
+    <span aria-hidden="true">/</span>
+    <a href="index.html">คู่มือ </a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">การสำรองข้อมูลและการอัปเกรด </span>
+  </nav>
+
+  <h1>ข้อมูลสำรองที่ใช้ได้จริง การอัปเกรดที่ไม่ทำให้พัง</h1>
+  <p class="guide-lede">ข้อมูลสำรองที่คุณไม่เคยกู้คืนคือการเดา การอัปเกรดที่ไม่ได้วางแผนคือการเสี่ยงโชค คู่มือนี้ครอบคลุมว่าต้องคัดลอกอะไร จะพิสูจน์ได้อย่างไรว่าสำเนาใช้ได้ และจะย้ายเซิร์ฟเวอร์ไปยัง Minecraft หรือ Paper เวอร์ชันใหม่โดยไม่เสียโลกได้อย่างไร</p>
+  <div class="guide-meta">
+    <span>อัปเดต 7 พฤศจิกายน 2026 </span>
+    <span>อ่าน 12 นาที </span>
+    <span>การบำรุงรักษา </span>
+  </div>
+
+  <div class="guide-layout">
+    <article class="article-content">
+      <section id="why">
+        <h2>ทำไมเรื่องนี้สำคัญกว่าประสิทธิภาพ</h2>
+        <p>ปัญหาเรื่องประสิทธิภาพนั้นน่ารำคาญ แต่การสูญเสียข้อมูลคือจุดจบของเซิร์ฟเวอร์ สองเหตุการณ์ที่ทำให้สูญเสียมากที่สุดคือการอัปเกรดที่ปลั๊กอินรับไม่ได้ และการกู้คืนที่กลายเป็นว่าไม่ครบ ทั้งคู่หลีกเลี่ยงได้ด้วยการเตรียมตัวเล็กน้อย</p>
+        <p>เป้าหมายไม่ใช่ระบบสำรองที่สมบูรณ์แบบ แต่เป็นสำเนาที่คุณกู้คืนได้ ตามตารางเวลาที่คุณทำได้จริง เก็บไว้ที่อื่นที่ไม่ใช่ดิสก์ที่เซิร์ฟเวอร์ใช้</p>
+      </section>
+
+      <section id="what">
+        <h2>ต้องสำรองอะไรบ้าง </h2>
+        <ul>
+          <li><strong>โฟลเดอร์โลก: </strong> <code>world/</code>, <code>world_nether/</code> และ <code>world_the_end/</code> ถ้ามี</li>
+          <li><strong><code>plugins/</code>:</strong> ไฟล์ JAR และที่สำคัญกว่าคือโฟลเดอร์ตั้งค่าที่เก็บการตั้งค่าและข้อมูลของแต่ละปลั๊กอิน</li>
+          <li><strong><code>server.properties</code>:</strong> ไฟล์เล็ก แต่ผลกระทบใหญ่ถ้าหาย</li>
+          <li><strong>ไฟล์ตั้งค่าของเซิร์ฟเวอร์: </strong><code>config/</code> ถ้ามี บวกกับ <code>bukkit.yml</code>, <code>spigot.yml</code> และ <code>paper-global.yml</code> </li>
+          <li><strong>ข้อมูลผู้เล่น: </strong> <code>ops.json</code>, <code>whitelist.json</code>, <code>banned-*.json</code>, และ <code>usercache.json</code> ไว้เป็นข้อมูลอ้างอิง</li>
+          <li><strong>JAR ของเซิร์ฟเวอร์และเวอร์ชันที่แน่นอน: </strong> เพื่อให้ย้อนกลับไปบิลด์เดิมได้</li>
+        </ul>
+        <div class="callout">
+          <p><strong>ไฟล์ตั้งค่าก็เป็นข้อมูล </strong> การกู้คืนเฉพาะ <code>world/</code> หลังการเปลี่ยนปลั๊กอินอาจทำให้โลกกับข้อมูลปลั๊กอินไม่ตรงกัน ให้คัดลอกทั้งคู่ หรือไม่คัดลอกเลย</p>
+        </div>
+      </section>
+
+      <section id="schedule">
+        <h2>บ่อยแค่ไหน และที่ไหน</h2>
+        <p>ค่าที่ใช้ได้จริงคือสำรองทุกวัน บวกสำรองด้วยมือก่อนเปลี่ยน JAR ของเซิร์ฟเวอร์ ปลั๊กอิน หรือเวอร์ชัน Minecraft เก็บหลายรุ่นไว้แทนที่จะเก็บไฟล์เดียว เพราะความเสียหายที่เกิดก่อนการสำรองจะถูกคัดลอกลงสำเนาถัดไป</p>
+        <p>ใช้แนวคิด 3-2-1 แบบง่าย: อย่างน้อยสามสำเนา บนพื้นที่เก็บสองชนิด โดยมีหนึ่งสำเนาอยู่นอกเครื่อง ในทางปฏิบัติอาจเป็นโฟลเดอร์ในเครื่อง ไดรฟ์ที่สอง และการอัปโหลดขึ้นคลาวด์</p>
+        <ul>
+          <li><strong>สำเนาในเครื่อง: </strong> กู้คืนเร็ว แต่ไร้ค่าถ้าดิสก์ตาย</li>
+          <li><strong>ไดรฟ์ที่สอง: </strong> รอดจากการดิสก์เสีย แต่ไม่รอดจากไฟไหม้หรือการถูกขโมย</li>
+          <li><strong>สำเนานอกสถานที่: </strong> รอดจากภัยพิบัติส่วนใหญ่ แต่ดาวน์โหลดช้ากว่า</li>
+        </ul>
+        <p>หยุดเซิร์ฟเวอร์ หรือให้เครื่องมือสำรองสั่งบันทึกก่อน แล้วจึงคัดลอกไฟล์โลก สำเนาของโลกที่กำลังถูกเขียนอาจมีไฟล์ region ที่เขียนไม่เสร็จ</p>
+      </section>
+
+      <section id="restore">
+        <h2>พิสูจน์ว่าข้อมูลสำรองใช้ได้</h2>
+        <p>เดือนละครั้ง ให้กู้คืนข้อมูลสำรองไปยังโฟลเดอร์ชั่วคราวและเปิดเซิร์ฟเวอร์จากที่นั่นบนพอร์ตอื่น เข้าร่วม ตรวจจุดเกิด เปิดหีบ และเดินสักสองสาม chunk จากนั้นหยุดมันและลบสำเนาทิ้ง</p>
+        <pre><code>C:\Minecraft\Survival            normal server
+C:\Minecraft\Survival-restore    copy used for a restore test</code></pre>
+        <p>การทดสอบบนพอร์ตเดียวกันขณะเซิร์ฟเวอร์จริงรันอยู่จะล้มเหลวด้วย error ตอน bind ให้เปลี่ยน <code>server-port</code> ในสำเนาทดสอบเพื่อให้ทั้งสองรันคู่กันได้ หรือหยุดเซิร์ฟเวอร์จริงก่อน</p>
+      </section>
+
+      <div class="article-ad" aria-label="โฆษณา ">
+        <div class="ad-head">
+          <span>โฆษณา </span>
+          <span>ผู้สนับสนุน </span>
+        </div>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-1821900542837424"
+             data-ad-slot="9015687951"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </div>
+
+      <section id="upgrade-prep">
+        <h2>การวางแผนอัปเกรด</h2>
+        <p>การ "อัปเกรด" อาจหมายถึง Minecraft เวอร์ชันใหม่, Paper บิลด์ใหม่ หรือปลั๊กอินเวอร์ชันใหม่ จัดการทั้งสามแบบเดียวกัน: หาว่าอะไรเปลี่ยน ยืนยันการรองรับ สำรองข้อมูล แล้วทดสอบ</p>
+        <ol>
+          <li><strong>อ่าน release note </strong> มองหาการเปลี่ยนแปลงที่ทำให้ของเดิมพัง การเปลี่ยนไฟล์ตั้งค่า และฟีเจอร์ที่ถูกถอดออก</li>
+          <li><strong>ตรวจปลั๊กอินทุกตัว </strong> ปลั๊กอินที่ยังไม่มีบิลด์สำหรับ Minecraft เวอร์ชันใหม่คือเหตุผลให้รอ</li>
+          <li><strong>ตรวจ Java </strong> — Minecraft และ Paper เวอร์ชันใหม่กว่าอาจต้องใช้รันไทม์ใหม่กว่า</li>
+          <li><strong>สำรองทุกอย่าง </strong> จากรายการ "ต้องสำรองอะไรบ้าง" ไม่ใช่แค่โลก</li>
+          <li><strong>ทดสอบบนสำเนา </strong> ถ้าเซิร์ฟเวอร์มีผู้เล่นที่ใส่ใจโลกนี้</li>
+        </ol>
+        <p>อย่าอัปเกรดในวันที่เวอร์ชันใหม่ออก ผู้พัฒนาปลั๊กอินต้องมีเวลาออกบิลด์ที่รองรับ และรีลีสเซิร์ฟเวอร์ชุดแรกมักมีตัวแก้ภายในไม่กี่วัน</p>
+      </section>
+
+      <section id="upgrade">
+        <h2>การอัปเกรดทีละขั้น</h2>
+        <ol class="steps">
+          <li><strong>ประกาศและหยุดเซิร์ฟเวอร์ </strong> เตือนผู้เล่น รัน <code>stop</code> และรอให้โปรเซสปิดตัว</li>
+          <li><strong>สำรองข้อมูล </strong> คัดลอกโลก, <code>plugins/</code> ไฟล์ตั้งค่า และ JAR เก่าไปยังโฟลเดอร์ที่ตั้งชื่อตามวันที่</li>
+          <li><strong>เปลี่ยน JAR ของเซิร์ฟเวอร์ </strong> เก็บตัวเก่าไว้ ดาวน์โหลดบิลด์ใหม่สำหรับเวอร์ชันเป้าหมาย</li>
+          <li><strong>อัปเดตปลั๊กอิน </strong> เปลี่ยนเฉพาะปลั๊กอินที่มีบิลด์รองรับ ถอดตัวที่ไม่มีออก</li>
+          <li><strong>เริ่มและเฝ้าดู </strong> อ่าน console จนเห็น <code>Done</code> จดบันทึกปลั๊กอินตัวไหนที่เปิดไม่ขึ้น</li>
+          <li><strong>ทดสอบในเกม </strong> ตรวจจุดเกิด กระเป๋า คำสั่งของปลั๊กอิน และ chunk สองสามจุดในแต่ละมิติ</li>
+          <li><strong>เก็บข้อมูลสำรองเก่า </strong> ไว้อย่างน้อยหนึ่งสัปดาห์หลังการอัปเกรดดูปกติ</li>
+        </ol>
+      </section>
+
+      <section id="rollback">
+        <h2>การย้อนกลับ</h2>
+        <p>ถ้าเวอร์ชันใหม่ล้มเหลว ให้หยุดเซิร์ฟเวอร์และกู้คืน JAR เก่า ปลั๊กอินเก่า และโลกจากข้อมูลสำรองที่ทำไว้ก่อนอัปเกรด อย่าพยายามดาวน์เกรดโลกที่ถูกเปิดด้วยเวอร์ชันใหม่ไปแล้ว เว้นแต่คุณเข้าใจความเสี่ยง: เวอร์ชันใหม่สามารถเขียนข้อมูลที่เวอร์ชันเก่าอ่านไม่ได้</p>
+        <p>นี่คือเหตุผลที่ต้องสำรองข้อมูลก่อนเปิดครั้งแรกบนเวอร์ชันใหม่ เมื่อเซิร์ฟเวอร์ใหม่สร้างหรือแปลง chunk ไปแล้ว สำเนาเก่าคือทางย้อนกลับที่ปลอดภัยเพียงทางเดียว</p>
+      </section>
+
+      <section id="worldformat">
+        <h2>รูปแบบโลกและการเปลี่ยนเวอร์ชัน</h2>
+        <p>Minecraft อัปเกรดรูปแบบโลกเมื่อเวอร์ชันใหม่เปิดโลกเก่า การแปลงนั้นมักเป็นทางเดียว การไปข้างหน้าได้รับการรองรับ การย้อนกลับไม่</p>
+        <ul>
+          <li>เก็บสำเนาโลกก่อนอัปเกรดไว้จนแน่ใจว่าจะไม่ย้อนกลับ</li>
+          <li>อย่าเปิดโลกด้วยเวอร์ชันใหม่ "แค่ดูเฉย ๆ" แล้วกลับไปใช้เวอร์ชันเก่า</li>
+          <li>ทดสอบการแปลงบนสำเนาเมื่อข้ามเวอร์ชันหลัก</li>
+        </ul>
+        <p>ปลั๊กอินยังเปลี่ยนรูปแบบข้อมูลระหว่างเวอร์ชันได้ การกู้คืนโลกเก่าพร้อมข้อมูลปลั๊กอินใหม่ หรือกลับกัน อาจทำให้เกิด error ให้กู้คืนโลกและปลั๊กอินไปด้วยกันเป็นชุด</p>
+      </section>
+
+      <section id="automate">
+        <h2>ทำมันให้อัตโนมัติ</h2>
+        <p>FerNode สำรองข้อมูลจากแดชบอร์ดได้ ซึ่งเพียงพอสำหรับเซิร์ฟเวอร์เล็ก ๆ หลายแห่ง ไม่ว่าคุณใช้เครื่องมือไหน ให้มั่นใจว่ามัน:</p>
+        <ul>
+          <li>รันขณะโลกถูกบันทึกแล้ว หรือหยุดเซิร์ฟเวอร์ก่อน</li>
+          <li>เก็บไว้มากกว่าหนึ่งรุ่น</li>
+          <li>เขียนไปยังที่ที่อยู่นอกโฟลเดอร์เซิร์ฟเวอร์</li>
+          <li>รายงานความล้มเหลวแทนที่จะล้มเงียบ ๆ</li>
+        </ul>
+        <p>ตรวจโฟลเดอร์ข้อมูลสำรองหลังรันครั้งแรก ตัวตั้งเวลาที่ "ทำงาน" มาหนึ่งเดือนแต่เขียนลงดิสก์ที่เต็มแล้วนั้นแย่กว่าไม่มีตัวตั้งเวลา เพราะมันสร้างความมั่นใจลวง</p>
+      </section>
+
+      <section id="summary">
+        <h2>สรุปสั้น ๆ</h2>
+        <p>สำรองโลก ปลั๊กอิน และไฟล์ตั้งค่าไปด้วยกัน เก็บหลายรุ่น เก็บสำเนาหนึ่งไว้นอกเครื่อง และทดสอบกู้คืน ก่อนอัปเกรด ให้ยืนยันการรองรับของปลั๊กอินและ Java สำรองข้อมูล เปลี่ยน JAR และปลั๊กอิน แล้วทดสอบก่อนชวนผู้เล่น เก็บข้อมูลสำรองเก่าไว้จนกว่าเวอร์ชันใหม่จะพิสูจน์ตัวเองได้</p>
+      </section>
+
+      <section id="tools">
+        <h2>เครื่องมือและการซ้อมกู้คืน</h2>
+        <p>เครื่องมือสำคัญน้อยกว่านิสัย ตัวเลือกใด ๆ ต่อไปนี้ใช้ได้ถ้ามันสร้างสำเนาที่ครบถ้วนและกู้คืนได้:</p>
+        <ul>
+          <li><strong>ฟีเจอร์สำรองข้อมูลของ FerNode </strong> สำหรับเซิร์ฟเวอร์เล็ก ๆ บนคอมของคุณเอง</li>
+          <li><strong>ไฟล์ ZIP ที่ทำเอง </strong> ของโลกและ <code>plugins/</code> ขณะเซิร์ฟเวอร์หยุดอยู่</li>
+          <li><strong>ตัวตั้งเวลาของแผงโฮสต์ </strong> บนเซิร์ฟเวอร์แบบมีผู้ดูแล โดยเปิดสำเนานอกสถานที่ไว้</li>
+          <li><strong>rsync หรือ restic </strong> บน VPS ส่งสแนปช็อตไปยังพื้นที่เก็บแยก</li>
+        </ul>
+        <p>ทำการซ้อมกู้คืนนี้หนึ่งครั้งและจดว่ามันใช้เวลานานเท่าไร:</p>
+        <ol>
+          <li>คัดลอกข้อมูลสำรองล่าสุดไปยังโฟลเดอร์ใหม่</li>
+          <li>ยืนยัน <code>level.dat</code> มีอยู่ในทุกโฟลเดอร์โลก และไฟล์ region มีอยู่และมีขนาดไม่เป็นศูนย์</li>
+          <li>เปิดเซิร์ฟเวอร์จากสำเนาบนพอร์ตว่าง</li>
+          <li>เข้าร่วม ตรวจจุดเกิด เปิดหีบ และเดินผ่าน chunk สองสามจุด</li>
+          <li>หยุดเซิร์ฟเวอร์ทดสอบและลบสำเนาทิ้ง</li>
+        </ol>
+        <p>ถ้าการซ้อมล้มเหลว แปลว่าข้อมูลสำรองไม่เคยมีจริง หาสาเหตุตอนนี้ ขณะเซิร์ฟเวอร์จริงยังแข็งแรง ดีกว่าไปเจอตอนระบบล่ม ข้อมูลสำรองที่ไม่เคยถูกกู้คืนเป็นเพียงความหวัง</p>
+      </section>
+
+      <section class="guide-related">
+        <h2>คู่มือที่เกี่ยวข้อง</h2>
+        <div class="related-list">
+          <a href="setup-server.html">ตั้งค่าเซิร์ฟเวอร์ Paper <span>การเปิดครั้งแรก พอร์ต และการสำรองข้อมูล </span></a>
+          <a href="paper-vs-spigot.html">Paper vs Spigot vs Vanilla <span>เลือกซอฟต์แวร์ก่อนอัปเกรด </span></a>
+          <a href="troubleshooting.html">แก้ปัญหา <span>crash ตอนเปิด และปัญหาการกู้คืน </span></a>
+        </div>
+      </section>
+    </article>
+
+    <aside class="guide-toc" aria-label="ในหน้านี้ ">
+      <strong>ในหน้านี้ </strong>
+      <ol>
+        <li><a href="#why">ทำไมมันสำคัญ </a></li>
+        <li><a href="#what">ต้องสำรองอะไรบ้าง </a></li>
+        <li><a href="#schedule">บ่อยแค่ไหนและที่ไหน </a></li>
+        <li><a href="#restore">ทดสอบการกู้คืน </a></li>
+        <li><a href="#upgrade-prep">วางแผนอัปเกรด </a></li>
+        <li><a href="#upgrade">ทีละขั้น </a></li>
+        <li><a href="#rollback">ย้อนกลับ </a></li>
+        <li><a href="#worldformat">รูปแบบโลก </a></li>
+        <li><a href="#automate">การทำอัตโนมัติ </a></li>
+        <li><a href="#tools">การซ้อมกู้คืน </a></li>
+      </ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div>
+      <a class="brand footer-brand" href="../../index.html" aria-label="หน้าแรก FerNode">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-box"></use></svg></span>
+        <span>FERNODE </span>
+      </a>
+      <p>เครื่องมือคม ๆ เพื่อเซิร์ฟเวอร์ Minecraft ที่ดีขึ้น</p>
+    </div>
+    <nav class="footer-links" aria-label="ส่วนท้ายเว็บ">
+      <a href="../../products.html">ร้านค้า </a>
+      <a href="../../pro.html">Pro </a>
+      <a href="index.html">คู่มือ </a>
+      <a href="../../account.html">บัญชี </a>
+      <a href="../../track.html">ติดตามคำสั่งซื้อ </a>
+      <a href="../../terms.html">ข้อกำหนดไลเซนส์ </a>
+      <a href="../../about.html">เกี่ยวกับ </a>
+      <a href="../../privacy.html">ความเป็นส่วนตัว </a>
+      <a href="https://github.com/FerKunG/server-tool/issues" target="_blank" rel="noopener noreferrer">ช่วยเหลือ </a>
+      <a href="https://www.youtube.com/@FerKunGsXD" target="_blank" rel="noopener noreferrer">YouTube </a>
+    </nav>
+  </div>
+  <span class="footer-legal">© 2026 FerNode โดย FerKunGsXD ไม่ได้เกี่ยวข้องกับ Mojang หรือ Microsoft </span>
+</footer>
+
+<script>window.FER_PAGE_LANG='th';window.FER_LANG_URLS={"en":"../backups-upgrades.html","th":"backups-upgrades.html"};</script>
+<script src="../../i18n-th.js?v=1.1.0"></script>
+<script src="../../script.js?v=1.3.1"></script>
+<script src="../../config.js"></script>
+<script src="../../shop.js?v=2.1.1"></script>
+<script src="../../nav.js?v=1.1.0"></script>
+</body>
+</html>

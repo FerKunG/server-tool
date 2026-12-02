@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แก้ปัญหาปลั๊กอิน FerNode และเซิร์ฟเวอร์ที่พบบ่อย — คู่มือ FerNode</title>
+<meta name="description" content="แก้ปัญหาปลั๊กอิน FerNode และเซิร์ฟเวอร์ Paper: ปลั๊กอินไม่โหลด, error เรื่องเวอร์ชัน, เซิร์ฟเวอร์ crash ตอนเปิด, TreeFeller แลค, ไอเท็มซ้อนกันไม่ได้, AutoRefill และการเชื่อมต่อล้มเหลว">
+<link rel="canonical" href="https://fernode.online/guides/th/troubleshooting.html">
+<meta name="theme-color" content="#07051b">
+<meta name="google-adsense-account" content="ca-pub-1821900542837424">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+
+<meta property="og:title" content="แก้ปัญหาปลั๊กอิน FerNode และเซิร์ฟเวอร์ที่พบบ่อย">
+<meta property="og:description" content="ต้องตรวจอะไรเมื่อปลั๊กอินไม่โหลด เซิร์ฟเวอร์ crash หรือผู้เล่นเชื่อมต่อไม่ได้">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fernode.online/guides/th/troubleshooting.html">
+<meta property="og:locale" content="th_TH">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="alternate" hreflang="th" href="https://fernode.online/guides/th/troubleshooting.html">
+<link rel="alternate" hreflang="en" href="https://fernode.online/guides/troubleshooting.html">
+<link rel="alternate" hreflang="x-default" href="https://fernode.online/guides/troubleshooting.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="th_TH">
+<link rel="alternate" hreflang="en" href="https://fernode.online/guides/troubleshooting.html">
+<link rel="alternate" hreflang="th" href="https://fernode.online/guides/th/troubleshooting.html">
+<link rel="alternate" hreflang="x-default" href="https://fernode.online/guides/troubleshooting.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Mitr:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=1.3.0-dark">
+<link rel="stylesheet" href="../../guides.css?v=1.0">
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1821900542837424" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../shop.css?v=2.1.0">
+<link rel="stylesheet" href="../../site.css?v=1.0.0">
+<link rel="stylesheet" href="../../nav.css?v=1.0.0">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="shop-page guide-page">
+
+<a class="skip-link" href="#main">ข้ามไปที่เนื้อหา </a>
+
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m4 7 8-4 8 4-8 4-8-4Z"/><path d="m4 7 8 4 8-4M4 7v10l8 4 8-4V7M12 11v10"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="1"/><path d="M16 8V5H5v11h3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3-9 5 9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M18.5 9A7 7 0 0 0 6 6.5L4 9M5.5 15A7 7 0 0 0 18 17.5l2-2.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.8 8.1 7 10 4.2-1.9 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-5"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3 6 11h3l-4 6h14l-4-6h3L12 3Z"/><path d="M12 17v4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+
+<header class="shop-topbar">
+  <a class="shop-brand" href="../../products.html" aria-label="หน้าแรก FerNode Shop">
+    <img class="shop-brand-avatar" src="../../assets/shop/avatar.webp?v=2.0.0" alt="" width="72" height="72">
+    <span class="shop-brand-text"><strong>FerNode Shop </strong><small>ร้านค้าอย่างเป็นทางการ · v1.4.1 </small></span>
+  </a>
+
+  <nav class="shop-nav" aria-label="ร้านค้า ">
+    <a href="../../products.html">ร้านค้า </a>
+    <a href="../../products.html?collection=licences">ไลเซนส์ </a>
+    <a href="../../products.html?collection=plugins">ปลั๊กอิน </a>
+    <a href="../../pro.html">Pro </a>
+    <a href="index.html" aria-current="page">คู่มือ </a>
+  </nav>
+
+  <div class="shop-topbar-actions">
+    <a class="shop-search-btn" href="../../products.html#catalog" data-search-open aria-label="ค้นหาสินค้า">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+      <span>ค้นหา </span>
+      <kbd>Ctrl K </kbd>
+    </a>
+    <a class="shop-cart-btn" href="../../cart.html" data-cart-link aria-label="ตะกร้า ">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cart"></use></svg>
+      <span class="shop-cart-badge" data-cart-count hidden>0 </span>
+      <span class="sr-only" data-cart-label>ตะกร้า </span>
+    </a>
+    <a class="shop-signin-btn" href="../../account.html" data-auth-link>เข้าสู่ระบบ </a>
+    <button class="shop-menu-btn" id="menu-toggle" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobile-nav">
+      <svg class="icon shop-menu-open" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg>
+      <svg class="icon shop-menu-close" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>
+    </button>
+  </div>
+
+  <nav class="shop-mobile-nav" id="mobile-nav" aria-label="เมนูร้านค้าบนมือถือ" hidden>
+    <a href="../../products.html">ดูทั้งหมด </a>
+    <a href="../../products.html?collection=licences">ไลเซนส์ Pro </a>
+    <a href="../../products.html?collection=plugins">ปลั๊กอินฟรี </a>
+    <a href="../../pro.html">Pro </a>
+    <a href="index.html" aria-current="page">คู่มือ </a>
+    <a href="../../account.html">บัญชี </a>
+    <a href="../../cart.html">ตะกร้า </a>
+    <a href="../../track.html">ติดตามคำสั่งซื้อ </a>
+  </nav>
+</header>
+
+<main class="guide-main" id="main">
+  <nav class="breadcrumbs" aria-label="เส้นทางนำทาง">
+    <a href="../../index.html">หน้าแรก </a>
+    <span aria-hidden="true">/</span>
+    <a href="index.html">คู่มือ </a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">แก้ปัญหา </span>
+  </nav>
+
+  <h1>แก้ปัญหาที่เกิดขึ้นจริง</h1>
+  <p class="guide-lede">ปัญหาปลั๊กอินส่วนใหญ่มาจากเวอร์ชันไม่ตรงกัน, JAR ซ้ำ, พิมพ์ผิดในไฟล์ตั้งค่า หรือเซิร์ฟเวอร์ที่ยังไม่ได้รีสตาร์ท เริ่มจาก log ก่อน แก้ทีละอย่าง และเก็บข้อมูลสำรองที่ทำไว้ก่อนการเปลี่ยนแปลง</p>
+  <div class="guide-meta">
+    <span>อัปเดต 5 พฤศจิกายน 2026 </span>
+    <span>อ่าน 9 นาที </span>
+    <span>ช่วยเหลือ </span>
+  </div>
+
+  <div class="guide-layout">
+    <article class="article-content">
+      <section id="log">
+        <h2>เริ่มจาก log ไม่ใช่รายการปลั๊กอิน</h2>
+        <p>log ของเซิร์ฟเวอร์บอกว่าปลั๊กอินตัวไหนโหลดไม่ขึ้น คลาสไหนหายไป และไฟล์ไหนทำให้เกิด exception เปิด <code>logs/latest.log</code> แล้วค้นหาชื่อปลั๊กอินหรือคำอย่าง <code>Could not load</code>, <code>Unsupported</code>, <code>NoClassDefFoundError</code> หรือ <code>Exception</code> </p>
+        <p>อ่าน error ตัวแรก ไม่ใช่ตัวสุดท้าย บรรทัดถัด ๆ มักเป็นผลต่อเนื่องของความล้มเหลวครั้งแรก ถ้าเซิร์ฟเวอร์เปิดไม่ขึ้นเลย บรรทัดที่มีประโยชน์มักอยู่ในหน้าจอสุดท้ายของเอาต์พุตก่อนมันปิด</p>
+        <div class="callout">
+          <p><strong>แก้ทีละอย่าง </strong> ถ้าคุณอัปเดต Java เปลี่ยนปลั๊กอินสองตัว และแก้ไฟล์ตั้งค่าในการรีสตาร์ทครั้งเดียวกัน คุณจะไม่รู้ว่าการเปลี่ยนใดแก้ปัญหาหรือทำให้เกิดปัญหา</p>
+        </div>
+      </section>
+
+      <section id="missing">
+        <h2>ปลั๊กอินไม่ขึ้นใน /plugins</h2>
+        <p>ตรวจตามลำดับนี้:</p>
+        <ol>
+          <li><strong>โฟลเดอร์ผิด </strong> JAR ต้องอยู่ตรงในโฟลเดอร์ <code>plugins/</code> ของเซิร์ฟเวอร์ ไม่ใช่ในโฟลเดอร์ย่อยและไม่ใช่ในรากของเซิร์ฟเวอร์</li>
+          <li><strong>ไฟล์ซ้อนในไฟล์ </strong> ถ้าดาวน์โหลดมาเป็น ZIP ให้แตกไฟล์ก่อน ZIP ที่วางไว้ใน <code>plugins/</code> จะถูกมองข้าม</li>
+          <li><strong>มีหลายเวอร์ชันซ้ำกัน </strong> JAR สองไฟล์ของปลั๊กอินตัวเดียวกันอาจทำให้ตัวหนึ่งเปิดไม่ขึ้น ให้ลบไฟล์เก่าออก</li>
+          <li><strong>ยังไม่ได้รีสตาร์ท </strong> ปลั๊กอินถูกโหลดตอนเริ่มเซิร์ฟเวอร์ การคัดลอก JAR เข้าเซิร์ฟเวอร์ที่รันอยู่จะไม่มีผลจนกว่าจะรีสตาร์ท</li>
+          <li><strong>Java เก่าเกินไป </strong> บิลด์เหล่านี้ต้องใช้ Java 17 หรือใหม่กว่า รันไทม์ที่เก่ากว่าอาจล้มเหลวก่อนปลั๊กอินจะลงทะเบียน</li>
+        </ol>
+      </section>
+
+      <section id="version">
+        <h2>error เรื่องเวอร์ชันและ API</h2>
+        <p>ปลั๊กอินที่คอมไพล์สำหรับ Minecraft 1.21.x จะรันบนเซิร์ฟเวอร์ 1.20.x ไม่ได้ console อาจรายงาน API เวอร์ชันที่ไม่รองรับ คลาสที่หายไป หรือ <code>NoSuchMethodError</code> ตรวจตารางความเข้ากันได้ก่อนแก้ไฟล์ตั้งค่า:</p>
+        <table>
+          <thead>
+            <tr><th>ปลั๊กอิน</th><th>Minecraft ที่รองรับ</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>UltraTreeFeller 1.1.0</td><td>1.21.x</td></tr>
+            <tr><td>AutoRefill 1.1.0</td><td>1.21.x</td></tr>
+            <tr><td>FerKunG Stacker 1.3.0</td><td>1.20.x – 1.21.x</td></tr>
+          </tbody>
+        </table>
+        <p>ถ้าคุณใช้ 1.20.x ให้ใช้ FerKunG Stacker และข้ามอีกสองตัวไปจนกว่าจะอัปเกรดเซิร์ฟเวอร์ อย่าแก้ <code>api-version</code> ใน <code>plugin.yml</code> เพื่อบังคับให้โหลด มันอาจเปิดขึ้นแต่ล้มเหลวภายหลังด้วย error ที่วินิจฉัยยากกว่า</p>
+      </section>
+
+      <section id="crash">
+        <h2>เซิร์ฟเวอร์ crash หลังติดตั้งปลั๊กอิน</h2>
+        <ol>
+          <li>หยุดเซิร์ฟเวอร์ให้สนิท</li>
+          <li>ย้าย JAR ตัวล่าสุดออกจาก <code>plugins/</code> </li>
+          <li>เริ่มเซิร์ฟเวอร์อีกครั้ง</li>
+          <li>ถ้าเซิร์ฟเวอร์เปิดขึ้น แปลว่าปลั๊กอินใหม่เป็นสาเหตุ ตรวจเวอร์ชันของมันและบรรทัดใน log ที่ระบุชื่อมัน</li>
+          <li>ถ้ายังไม่หาย ให้กู้คืน <code>plugins/</code> และโลกจากข้อมูลสำรองของคุณ</li>
+        </ol>
+        <p>การ crash ตอนเปิดมักกู้คืนได้ง่ายกว่าโลกที่เสียหาย นั่นคือเหตุผลที่คู่มือติดตั้งให้สำรองข้อมูลก่อนคัดลอกไฟล์</p>
+      </section>
+
+      <div class="article-ad" aria-label="โฆษณา ">
+        <div class="ad-head">
+          <span>โฆษณา </span>
+          <span>ผู้สนับสนุน </span>
+        </div>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-1821900542837424"
+             data-ad-slot="9015687951"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </div>
+
+      <section id="lag">
+        <h2>แลคเมื่อมีคนตัดต้นไม้ใหญ่</h2>
+        <p>UltraTreeFeller ลบท่อนไม้เป็นชุด ต้นไม้ใหญ่หรือผู้เล่นหลายคนตัดพร้อมกันอาจเกินที่เซิร์ฟเวอร์ประมวลผลได้ในหนึ่ง tick ชั่วครู่</p>
+        <ul>
+          <li>ลด <code>blocks_per_tick</code> จาก <code>20</code> เหลือ <code>10</code> หรือ <code>5</code> </li>
+          <li>ลด <code>max_logs_per_tree</code> จาก <code>250</code> เหลือ <code>100</code> </li>
+          <li>เก็บ <code>require_leaves: true</code> ไว้ เพื่อให้กระทบเฉพาะต้นไม้ธรรมชาติ</li>
+          <li>ปิดเอฟเฟกต์อนุภาคหรือเสียง ถ้าผลฝั่งไคลเอนต์เป็นส่วนหนึ่งของอาการสะดุด</li>
+        </ul>
+        <p>ถ้าเซิร์ฟเวอร์ทั้งตัวค้างหลายวินาที ให้ตรวจว่าโลกอยู่บนดิสก์ช้าหรือมีปลั๊กอินอื่นตอบสนองต่อการทำลายบล็อกด้วยหรือไม่ log และ timing profiler จะบอกได้มากกว่าการเดาค่าตั้ง</p>
+      </section>
+
+      <section id="stacking">
+        <h2>ไอเท็มไม่ซ้อนกัน</h2>
+        <p>FerKunG Stacker รวมเฉพาะไอเท็มที่เข้าเงื่อนไขตามค่าตั้งปัจจุบัน:</p>
+        <ul>
+          <li><code>stack-all: false</code> หมายถึงจะนำมาเฉพาะไอเท็มที่ระบุไว้ใน <code>items</code> มาซ้อนกัน</li>
+          <li>ไอเท็มอาจอยู่ใน <code>blacklist</code> </li>
+          <li><code>preserve-custom-metadata: true</code> แยกไอเท็มที่เปลี่ยนชื่อ มี enchant หรือมี lore ต่างกันออกจากกัน แม้วัสดุจะตรงกัน</li>
+          <li>ไอเท็มที่ดรอปอาจอยู่ห่างกันมากกว่า <code>stacking-radius</code> </li>
+          <li>เครื่องมือ ชุดเกราะ และไอเท็มอื่นที่ซ้อนไม่ได้จะไม่ถูกรวมเลย</li>
+        </ul>
+        <p>ทดสอบด้วยไอเท็มธรรมดาที่เพิ่งดรอปใหม่ก่อนเปลี่ยนรัศมี การเพิ่มรัศมีให้ครอบคลุมฟาร์มใหญ่ทำให้พื้นที่สแกนใหญ่ขึ้นและอาจเสียมากกว่าที่ประหยัดได้</p>
+      </section>
+
+      <section id="autorefill">
+        <h2>AutoRefill ไม่เติมของในมือ</h2>
+        <ul>
+          <li>ตรวจสอบ <code>enabled: true</code> ใน <code>plugins/AutoRefill/config.yml</code> </li>
+          <li>ตรวจว่าไอเท็มอยู่ใน <code>ignored-items</code> </li>
+          <li>ยืนยันว่าผู้เล่นมี <code>autorefill.use</code> ซึ่งค่าเริ่มต้นคือ true แต่ปลั๊กอินจัดการสิทธิ์อาจเปลี่ยนค่าได้</li>
+          <li>ตรวจว่ามีอีกกองที่ตรงกันอยู่ในกระเป๋า AutoRefill ย้ายไอเท็ม ไม่ได้สร้างไอเท็มขึ้นใหม่</li>
+        </ul>
+        <p>หลังแก้ไฟล์ตั้งค่า ให้รัน <code>/autorefill reload</code> หรือรีสตาร์ทเซิร์ฟเวอร์ ถ้าคำสั่งไม่ถูกรู้จัก แปลว่าปลั๊กอินไม่ได้เปิดทำงาน ให้กลับไปดู log</p>
+      </section>
+
+      <section id="connection">
+        <h2>ผู้เล่นเชื่อมต่อไม่ได้</h2>
+        <table>
+          <thead>
+            <tr><th>อาการ</th><th>ตรวจสอบ </th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ใช้ได้บนเครื่องเดียวกันแต่ไม่ได้จากอุปกรณ์อื่น</td><td>Windows Firewall, IP ใน LAN ของคอม และว่าเซิร์ฟเวอร์ผูกกับอินเทอร์เฟซที่ถูกต้องหรือไม่</td></tr>
+            <tr><td>ใช้ได้ใน LAN แต่ไม่ได้จากอินเทอร์เน็ต</td><td>forward พอร์ต TCP บนเราเตอร์ <code>25565</code>, IP สาธารณะ และ carrier-grade NAT</td></tr>
+            <tr><td>การเชื่อมต่อหมดเวลา</td><td>การ forward พอร์ต การบล็อกของ ISP และว่าเซิร์ฟเวอร์กำลังรับฟังอยู่จริงหรือไม่</td></tr>
+            <tr><td>“Failed to verify username”</td><td><code>online-mode</code> และเซสชันบัญชี Microsoft ของผู้เล่น</td></tr>
+            <tr><td>“You are not whitelisted”</td><td>เพิ่มชื่อผู้เล่นให้ตรงเป๊ะแล้วรัน <code>whitelist on</code> </td></tr>
+          </tbody>
+        </table>
+        <p>ทดสอบในเครื่องก่อน แล้ว LAN แล้วค่อยอินเทอร์เน็ต ถ้าการเชื่อมต่อในเครื่องล้มเหลว ปัญหายังไม่ใช่การ forward พอร์ต</p>
+      </section>
+
+      <section id="restore">
+        <h2>การกู้คืนโลกจากข้อมูลสำรอง</h2>
+        <ol>
+          <li>หยุดเซิร์ฟเวอร์และยืนยันว่ามันปิดไปแล้ว</li>
+          <li>เปลี่ยนชื่อโฟลเดอร์โลกปัจจุบันแทนการลบ เช่น <code>world_broken</code> </li>
+          <li>คัดลอกโฟลเดอร์โลกจากข้อมูลสำรองกลับไปไว้ในโฟลเดอร์เซิร์ฟเวอร์</li>
+          <li>เริ่มเซิร์ฟเวอร์และตรวจ console ว่ามี error เรื่อง chunk หรือ region หรือไม่</li>
+          <li>เข้าร่วมแล้วตรวจจุดเกิด กระเป๋า และสิ่งก่อสร้างล่าสุดก่อนลบสำเนาที่เปลี่ยนชื่อไว้</li>
+        </ol>
+        <p>กู้คืนโฟลเดอร์ <code>plugins/</code> ที่ตรงกันด้วย ถ้าข้อมูลสำรองถูกทำไว้ก่อนการเปลี่ยนปลั๊กอิน โลกจาก Minecraft เวอร์ชันใหม่กว่าอาจเปิดบนเซิร์ฟเวอร์เก่าไม่ได้</p>
+      </section>
+
+      <section id="help">
+        <h2>ขอความช่วยเหลือโดยไม่ทำให้ใครเสียเวลา</h2>
+        <p>เมื่อคุณเปิด issue บน <a href="https://github.com/FerKunG/server-tool/issues" target="_blank" rel="noopener noreferrer">รีโพซิทอรีของ FerNode </a> ให้ระบุ:</p>
+        <ul>
+          <li>แพลตฟอร์มเซิร์ฟเวอร์และเวอร์ชันที่แน่นอน เช่น Paper 1.21.4 เลขบิลด์</li>
+          <li>ชื่อและเวอร์ชันของปลั๊กอิน</li>
+          <li>เวอร์ชัน Java จาก <code>java -version</code> </li>
+          <li>error ตัวแรกจาก <code>logs/latest.log</code>, โดยลบ IP แอดเดรสและโทเคนออกให้หมด</li>
+          <li>สิ่งที่คุณเปลี่ยนทันทีก่อนปัญหาจะเกิด</li>
+        </ul>
+        <p>แค่นั้นมักพอระบุสาเหตุได้โดยไม่ต้องถามไปมา อย่าโพสต์รหัสผ่านโฮสต์ การเข้าถึง console หรือที่อยู่เซิร์ฟเวอร์ส่วนตัว</p>
+      </section>
+
+      <section id="memory">
+        <h2>OutOfMemoryError และขนาด heap</h2>
+        <p>
+          <code>java.lang.OutOfMemoryError: Java heap space</code> หมายถึงเซิร์ฟเวอร์ใช้หน่วยความจำที่ได้รับอนุญาตจนหมด ไม่ใช่สัญญาณให้ใส่ตัวเลขมหาศาลแล้วไปต่อ แต่เป็นสัญญาณให้หาว่าอะไรกำลังกินหน่วยความจำ</p>
+        <p>สาเหตุที่พบบ่อย เรียงตามความถี่คร่าว ๆ:</p>
+        <ul>
+          <li><strong>heap น้อยเกินไปสำหรับจำนวนผู้เล่น </strong> ผู้เล่นแต่ละคนโหลด chunk และข้อมูลเอนทิตี</li>
+          <li><strong>view distance และ simulation distance สูงเกินไป </strong> Chunk ถูกโหลดไว้นานขึ้นและกินหน่วยความจำมากขึ้น</li>
+          <li><strong>เอนทิตีหรือไอเท็มสะสมมากเกินไป </strong> ฟาร์มใหญ่ ไอเท็มที่ดรอป และม็อบที่รวมกันจะโตขึ้นเรื่อย ๆ ถ้าไม่มีการเก็บกวาด</li>
+          <li><strong>ปลั๊กอินรั่วหน่วยความจำ </strong> ปลั๊กอินยังถืออ้างอิงถึงผู้เล่นหรือโลกที่ควรถูกทิ้งไปแล้ว</li>
+          <li><strong>โลกที่ใหญ่มากและมี chunk โหลดอยู่จำนวนมาก </strong></li>
+        </ul>
+        <p>เพิ่ม <code>-Xmx</code> เฉพาะหลังจากเหลือที่ให้ระบบปฏิบัติการแล้ว บนเครื่อง 8 GB การตั้ง heap 6 GB เหลือให้น้อยมากสำหรับ Windows และอาจแย่ลงเพราะ swapping จากนั้นลด view distance และตรวจการสะสมของเอนทิตีก่อนเพิ่มอีกครั้ง</p>
+        <div class="callout">
+          <p><strong>การรีสตาร์ทแค่ซ่อนอาการ </strong> ถ้าหน่วยความจำไต่ขึ้นเรื่อย ๆ จนเซิร์ฟเวอร์ตายทุกไม่กี่ชั่วโมง การเพิ่ม heap แค่เลื่อนเวลา crash ออกไป ให้เก็บ heap dump หรือใช้ profiler แล้วหาวัตถุที่โตขึ้นเรื่อย ๆ</p>
+        </div>
+      </section>
+
+      <section id="port">
+        <h2>พอร์ตถูกใช้อยู่แล้ว</h2>
+        <p>
+          <code>java.net.BindException: Address already in use</code> หมายถึงมีโปรเซสอื่นรับฟังพอร์ตเดียวกันอยู่ มักเป็นเซิร์ฟเวอร์สำเนาที่สองที่ปิดไม่สนิท หรือเซิร์ฟเวอร์สองตัวที่ตั้งค่าไว้ที่ <code>25565</code> </p>
+        <p>บน Windows ให้หาว่าโปรเซสไหนถือพอร์ตอยู่:</p>
+        <pre><code>netstat -ano | findstr :25565</code></pre>
+        <p>คอลัมน์สุดท้ายคือ process ID ตรวจใน Task Manager ก่อนสั่งปิด ถ้าคุณตั้งใจรันสองเซิร์ฟเวอร์ ให้ตั้ง <code>server-port</code> และ forward พอร์ตนั้นแทน</p>
+        <p>บนเซิร์ฟเวอร์แบบโฮสต์ error ตอน bind อาจหมายถึงพอร์ตถูกจองโดยแผงควบคุม ให้ใช้พอร์ตที่โฮสต์กำหนดให้แทนการเปลี่ยนเอง</p>
+      </section>
+
+      <section id="chunks">
+        <h2>Chunk และไฟล์ region ที่เสียหาย</h2>
+        <p>อาการของ chunk เสียหาย ได้แก่ ผู้เล่นตกลงไปใต้โลก, พื้นที่หนึ่งโหลดไม่ขึ้น หรือบรรทัดใน log เช่น <code>Chunk file at ... is missing</code> หรือ <code>Region file ... is truncated</code> </p>
+        <p>สาเหตุที่พบบ่อย:</p>
+        <ul>
+          <li>เซิร์ฟเวอร์ถูกฆ่าหรือไฟดับขณะกำลังเขียน chunk</li>
+          <li>โลกถูกคัดลอกขณะเซิร์ฟเวอร์ยังรันอยู่</li>
+          <li><code>sync-chunk-writes</code> ถูกปิดเพื่อเพิ่มประสิทธิภาพ</li>
+          <li>ดิสก์เริ่มเสียหรือเต็ม</li>
+        </ul>
+        <p>การกู้คืนโฟลเดอร์โลกที่ได้รับผลกระทบจากข้อมูลสำรองคือวิธีแก้ที่เชื่อถือได้ การลบไฟล์ region ทำให้เซิร์ฟเวอร์สร้างพื้นที่นั้นใหม่ ซึ่งลบทั้งความเสียหายและทุกสิ่งก่อสร้างในพื้นที่นั้น ทำแบบนั้นเฉพาะเมื่อคุณยอมรับการสูญเสียได้และมีข้อมูลสำรองของส่วนที่เหลือ</p>
+        <p>ป้องกันครั้งต่อไป: หยุดเซิร์ฟเวอร์ให้เรียบร้อย เก็บ <code>sync-chunk-writes</code> ไว้ เว้นแต่คุณเข้าใจข้อแลกเปลี่ยน และอย่าคัดลอกโลกที่กำลังรันอยู่</p>
+      </section>
+
+      <section id="conflicts">
+        <h2>เมื่อปลั๊กอินสองตัวขัดกัน</h2>
+        <p>ปลั๊กอินสองตัวสามารถรับฟังอีเวนต์เดียวกันได้: การทำลายบล็อก การคลิกในกระเป๋า หรือการเข้าของผู้เล่น ตัวหนึ่งอาจยกเลิกอีเวนต์หรือเปลี่ยนผลลัพธ์ และอีกตัวอาจทำงานกับผลลัพธ์นั้นก่อนหรือหลัง อาการมักเป็นฟีเจอร์ที่ทำงานได้เมื่ออยู่ตัวเดียว แต่หยุดทำงานเมื่อติดตั้งปลั๊กอินอีกตัว</p>
+        <p>ตัวอย่างที่พบบ่อย:</p>
+        <ul>
+          <li>ปลั๊กอินป้องกันพื้นที่ยกเลิกการทำลายบล็อก การตัดต้นไม้จึงดูเหมือนไม่ทำงานในพื้นที่ที่ได้รับการป้องกัน</li>
+          <li>ปลั๊กอินจัดการกองสองตัวพยายามรวมไอเท็มที่ดรอปพร้อมกัน ทำให้จำนวนเพี้ยนหรือไอเท็มซ้ำ</li>
+          <li>ปลั๊กอิน anti-cheat มองว่าการย้ายไอเท็มในกระเป๋าเร็ว ๆ จากการเติมอัตโนมัติเป็นพฤติกรรมผิดปกติ</li>
+          <li>ปลั๊กอินสองตัวลงทะเบียนชื่อคำสั่งเดียวกัน จึงมีเพียงตัวเดียวที่ตอบสนอง</li>
+        </ul>
+        <p>เพื่อยืนยันว่าชนกันจริง ให้หยุดเซิร์ฟเวอร์ ถอดปลั๊กอินตัวใดตัวหนึ่งออก แล้วทำพฤติกรรมเดิมซ้ำ ถ้าฟีเจอร์ทำงาน แปลว่าปัญหาคือการทำงานร่วมกัน ไม่ใช่ไฟล์ตั้งค่า จากนั้นอ่านเอกสารของทั้งสองปลั๊กอินเรื่องการยกเว้นโลกหรือพื้นที่ แล้วตั้งค่าให้ตัวหนึ่งหลบทางอีกตัว แทนที่จะปิดฟีเจอร์ที่คุณต้องใช้</p>
+      </section>
+
+      <section class="guide-related">
+        <h2>คู่มือที่เกี่ยวข้อง</h2>
+        <div class="related-list">
+          <a href="install-plugins.html">ติดตั้งปลั๊กอินอย่างปลอดภัย <span>การสำรองข้อมูล การตรวจเวอร์ชัน และการย้อนกลับ </span></a>
+          <a href="plugin-settings.html">เอกสารอ้างอิงการตั้งค่าปลั๊กอิน <span>ค่าเริ่มต้นของทุกคีย์ตั้งค่า </span></a>
+        </div>
+      </section>
+    </article>
+
+    <aside class="guide-toc" aria-label="ในหน้านี้ ">
+      <strong>ในหน้านี้ </strong>
+      <ol>
+        <li><a href="#log">อ่าน log </a></li>
+        <li><a href="#missing">ปลั๊กอินไม่ขึ้นในรายการ </a></li>
+        <li><a href="#version">error เรื่องเวอร์ชัน </a></li>
+        <li><a href="#crash">crash ตอนเปิด </a></li>
+        <li><a href="#lag">TreeFeller แลค </a></li>
+        <li><a href="#stacking">ไอเท็มไม่ซ้อนกัน </a></li>
+        <li><a href="#autorefill">AutoRefill </a></li>
+        <li><a href="#connection">ปัญหาเรื่องการเชื่อมต่อ </a></li>
+        <li><a href="#restore">กู้คืนจากข้อมูลสำรอง </a></li>
+        <li><a href="#memory">ปัญหาเรื่องหน่วยความจำ </a></li>
+        <li><a href="#port">พอร์ตถูกใช้อยู่ </a></li>
+        <li><a href="#chunks">Chunk เสียหาย </a></li>
+        <li><a href="#conflicts">ปลั๊กอินชนกัน </a></li>
+      </ol>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div>
+      <a class="brand footer-brand" href="../../index.html" aria-label="หน้าแรก FerNode">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-box"></use></svg></span>
+        <span>FERNODE </span>
+      </a>
+      <p>เครื่องมือคม ๆ เพื่อเซิร์ฟเวอร์ Minecraft ที่ดีขึ้น</p>
+    </div>
+    <nav class="footer-links" aria-label="ส่วนท้ายเว็บ">
+      <a href="../../products.html">ร้านค้า </a>
+      <a href="../../pro.html">Pro </a>
+      <a href="index.html">คู่มือ </a>
+      <a href="../../account.html">บัญชี </a>
+      <a href="../../track.html">ติดตามคำสั่งซื้อ </a>
+      <a href="../../terms.html">ข้อกำหนดไลเซนส์ </a>
+      <a href="../../about.html">เกี่ยวกับ </a>
+      <a href="../../privacy.html">ความเป็นส่วนตัว </a>
+      <a href="https://github.com/FerKunG/server-tool/issues" target="_blank" rel="noopener noreferrer">ช่วยเหลือ </a>
+      <a href="https://www.youtube.com/@FerKunGsXD" target="_blank" rel="noopener noreferrer">YouTube </a>
+    </nav>
+  </div>
+  <span class="footer-legal">© 2026 FerNode โดย FerKunGsXD ไม่ได้เกี่ยวข้องกับ Mojang หรือ Microsoft </span>
+</footer>
+
+<script>window.FER_PAGE_LANG='th';window.FER_LANG_URLS={"en":"../troubleshooting.html","th":"troubleshooting.html"};</script>
+<script src="../../i18n-th.js?v=1.1.0"></script>
+<script src="../../script.js?v=1.3.1"></script>
+<script src="../../config.js"></script>
+<script src="../../shop.js?v=2.1.1"></script>
+<script src="../../nav.js?v=1.1.0"></script>
+</body>
+</html>
