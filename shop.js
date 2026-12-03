@@ -551,6 +551,8 @@
     var triggers = document.querySelectorAll('[data-search-open]');
     if (!triggers.length) return;
 
+    var shopOnly = Boolean(document.getElementById('shop-grid'));
+
     var dialog = document.createElement('dialog');
     dialog.className = 'shop-search-dialog';
     dialog.setAttribute('aria-label', 'Search the shop');
@@ -560,7 +562,7 @@
     form.appendChild(icon('i-search'));
     var input = document.createElement('input');
     input.type = 'search';
-    input.placeholder = 'Search products, plugins, licences';
+    input.placeholder = shopOnly ? 'Search licences' : 'Search products, plugins, licences';
     input.setAttribute('aria-label', 'Search products');
     input.autocomplete = 'off';
     form.appendChild(input);
@@ -582,6 +584,7 @@
     function renderResults() {
       var query = input.value.trim().toLowerCase();
       var items = CATALOG.filter(function (item) {
+        if (shopOnly && item.type !== 'licence') return false;
         if (!query) return true;
         var haystack = (
           item.name +
