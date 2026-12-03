@@ -521,6 +521,16 @@
   color: rgba(139, 92, 246, .22);
 }
 
+.home-page .big-number::after {
+  content: "plugins";
+  position: absolute;
+  right: 100%;
+  top: 10px;
+  margin-right: 12px;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
 .home-page .card-index {
   color: #7d79a0;
 }
@@ -832,6 +842,64 @@
 
 .home-page .faq-heading a {
   color: var(--site-lilac);
+}
+
+.home-page .faq-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 36px;
+}
+
+.home-page .faq-cta a {
+  margin-top: 0;
+}
+
+.home-page .faq-discord {
+  min-height: 44px;
+  padding: 0 17px;
+  border: 1px solid rgba(88, 101, 242, .4);
+  border-radius: 999px;
+  background: rgba(88, 101, 242, .16);
+  color: #e6e9ff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.home-page .faq-discord:hover {
+  border-color: rgba(88, 101, 242, .68);
+  background: rgba(88, 101, 242, .26);
+  color: #fff;
+}
+
+.home-page .faq-discord-icon {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  fill: currentColor;
+}
+
+.home-page .faq-issue {
+  padding: 0 6px;
+  border: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.home-page .faq-issue:hover {
+  background: none;
+  color: #fff;
+}
+
+.home-page .faq-issue .icon {
+  width: 14px;
+  height: 14px;
 }
 
 .home-page .faq-list {

@@ -222,6 +222,59 @@
   background: rgba(242, 244, 255, .08);
 }
 
+/* ------------------------------------------------------------ discord */
+
+.st-discord {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(242, 244, 255, .14);
+  border-radius: 50%;
+  background: rgba(242, 244, 255, .04);
+  color: #c4b5fd;
+  text-decoration: none;
+  flex: none;
+  transition: border-color .18s ease, background .18s ease, color .18s ease, transform .18s ease;
+}
+
+.st-discord:hover {
+  border-color: rgba(88, 101, 242, .62);
+  background: rgba(88, 101, 242, .2);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.st-discord svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.st-mobile-discord {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 12px 14px;
+  border-radius: 11px;
+  color: #c4b5fd;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.st-mobile-discord svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.st-mobile-discord:hover {
+  background: rgba(88, 101, 242, .16);
+  color: #fff;
+}
+
 /* ------------------------------------------------------------ language switch */
 
 .st-lang {
@@ -308,6 +361,12 @@
 
   .st-account-btn {
     padding: 0 8px 0 4px;
+  }
+}
+
+@media (max-width: 720px) {
+  .st-discord {
+    display: none;
   }
 }
 

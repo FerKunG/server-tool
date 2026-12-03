@@ -28,8 +28,8 @@
 
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="shop.css?v=2.1.0">
-<link rel="stylesheet" href="site.css?v=1.0.0">
-<link rel="stylesheet" href="nav.css?v=1.0.0">
+<link rel="stylesheet" href="site.css?v=1.0.1">
+<link rel="stylesheet" href="nav.css?v=1.0.1">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="shop-page pro-page">
@@ -59,7 +59,7 @@
 <div class="site-shell">
 
 <header class="shop-topbar">
-  <a class="shop-brand" href="products.html" aria-label="FerNode Shop home">
+  <a class="shop-brand" href="products.html">
     <img class="shop-brand-avatar" src="assets/shop/avatar.webp?v=2.0.0" alt="" width="72" height="72">
     <span class="shop-brand-text"><strong>FerNode Shop</strong><small>Official store · v1.4.1</small></span>
   </a>
@@ -297,21 +297,21 @@
         <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg> Keep your existing servers and worlds</li>
       </ul>
 
-      <a class="primary-cta pro-buy-cta" href="https://www.youtube.com/@FerKunGsXD" target="_blank" rel="noopener noreferrer">
-        Order by message <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg>
+      <a class="primary-cta pro-buy-cta" href="product.html?p=server-tool-pro-lifetime">
+        Buy the lifetime licence <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg>
       </a>
-      <p class="buy-note">Message <strong>@FerKunGsXD</strong> on YouTube with “Server Tool Pro” and the email address for your license. We confirm the total, arrange payment, then send your key. We aim to reply within 24 hours.</p>
-      <p class="buy-note">Online card checkout is not open yet, so every order is handled by message. Nothing is charged until you have confirmed the total with us, and you receive the exact ฿289 launch price in writing before paying.</p>
+      <p class="buy-note">The shop takes account credit. Sign in, top up with PromptPay, TrueMoney or bank transfer, then buy the licence and claim your key. Card payment is not enabled yet.</p>
+      <p class="buy-note">Prefer a manual order? Ask in the <a href="https://discord.gg/eEAHQgSZgK" target="_blank" rel="noopener noreferrer">FerNode Discord server</a> and we will confirm the total and delivery before anything is paid.</p>
       <p class="buy-note">Already ordered? <a href="track.html">Track your order</a> with the order id and token from your confirmation message.</p>
     </div>
 
     <div class="buy-details reveal">
       <h3>How ordering works</h3>
       <ol class="order-steps">
-        <li><span>1</span><p>Send a message with the email address that should appear on the license.</p></li>
-        <li><span>2</span><p>We reply with the payment details and confirm the ฿289 launch total.</p></li>
-        <li><span>3</span><p>After payment you receive a <code>STPRO1…</code> license key.</p></li>
-        <li><span>4</span><p>Paste it into Settings → License. Activation is offline and instant.</p></li>
+        <li><span>1</span><p>Sign in or create a free account with the email that should receive the licence.</p></li>
+        <li><span>2</span><p>Top up credit with PromptPay, TrueMoney or bank transfer and upload the payment slip.</p></li>
+        <li><span>3</span><p>Buy the lifetime licence. Credit is deducted and your order is created immediately.</p></li>
+        <li><span>4</span><p>Open the claim link, copy your <code>STPRO1…</code> key, then paste it into Settings → License. Activation is offline and instant.</p></li>
       </ol>
 
       <h3>Already downloaded the trial?</h3>
@@ -321,7 +321,7 @@
       <p>Keep the confirmation message: it carries your order id and a private link. Open that link again, or paste the order id and token into <a href="track.html">order tracking</a>, to see whether the order is pending, paid, cancelled or refunded and to fetch a fresh claim link.</p>
 
       <h3>Payment and delivery</h3>
-      <p>Payment methods are confirmed in the order conversation. License keys are delivered manually, so keep the email you used in your order. If a key does not activate, send it back and we will reissue it.</p>
+      <p>Credit is added after the seller checks your payment slip. If you prefer a manual order, ask in the <a href="https://discord.gg/eEAHQgSZgK" target="_blank" rel="noopener noreferrer">Discord server</a>; we confirm the total and delivery before payment. Keep the email you used on the order. If a key does not activate, send it back and we will reissue it.</p>
 
       <h3>Refunds and reissues</h3>
       <p>Ask about a refund window before paying. A reissue for a key that will not activate is always free. A refunded order revokes the matching license record, so keep the key from the order you are keeping.</p>
@@ -528,7 +528,7 @@
       <a href="about.html">About</a>
       <a href="privacy.html">Privacy</a>
       <a href="https://github.com/FerKunG/server-tool/issues" target="_blank" rel="noopener noreferrer">Support</a>
-      <a href="https://www.youtube.com/@FerKunGsXD" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://discord.gg/eEAHQgSZgK" target="_blank" rel="noopener noreferrer">Discord</a>
     </nav>
   </div>
   <span class="footer-legal">&copy; 2026 FerNode by FerKunGsXD. Not affiliated with Mojang or Microsoft.</span>
@@ -542,7 +542,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="i18n-th.js?v=1.1.0"></script>
+<script src="i18n-th.js?v=1.1.1"></script>
 <script src="script.js?v=1.3.1"></script>
 <script>
   (function () {
@@ -560,7 +560,7 @@
   })();
 </script>
 <script src="config.js"></script>
-<script src="nav.js?v=1.1.0"></script>
+<script src="nav.js?v=1.1.1"></script>
 <script src="shop.js?v=2.1.1"></script>
 </body>
 </html>
