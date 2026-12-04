@@ -455,6 +455,72 @@
   color: #8f8cae;
 }
 
+/* Thai resource pack strip under the plugin library */
+.thai-pack {
+  margin-top: 26px;
+  padding: clamp(20px, 3vw, 30px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px 32px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--site-violet);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(21, 19, 45, .82), rgba(15, 14, 35, .92));
+}
+
+.thai-pack-copy {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.thai-pack h3 {
+  margin: 8px 0 10px;
+  font-size: clamp(20px, 2.3vw, 26px);
+  line-height: 1.25;
+}
+
+.thai-pack p {
+  margin: 0;
+  max-width: 64ch;
+  color: var(--muted-strong);
+  line-height: 1.7;
+}
+
+.thai-pack code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(196, 181, 253, .12);
+  color: var(--site-lilac);
+  font-family: var(--font-mono);
+  font-size: .92em;
+}
+
+.thai-pack-meta {
+  margin-top: 10px !important;
+  color: #8f8cae !important;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .01em;
+}
+
+.thai-pack .download-button {
+  flex: 0 0 auto;
+  min-width: 168px;
+}
+
+@media (max-width: 640px) {
+  .thai-pack {
+    padding: 20px;
+  }
+
+  .thai-pack .download-button {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
 /* principles */
 
 .home-page .principles-section {
