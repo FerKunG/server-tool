@@ -29,8 +29,8 @@
     'A Thai font and a Thai game': 'ฟอนต์ไทย และเกมภาษาไทย',
     'This pack adds a Thai font that stays readable at chat size and translates the whole game into Thai. FerNode SMP sends it to you when you join, or you can put it in your resourcepacks folder yourself.':
       'แพ็กนี้ใส่ฟอนต์ไทยที่อ่านชัดแม้ตัวเล็ก และแปลข้อความในเกมเป็นภาษาไทยทั้งเกม เซิร์ฟเวอร์ FerNode SMP จะส่งแพ็กให้อัตโนมัติเมื่อคุณเข้าเกม หรือจะดาวน์โหลดไปวางในโฟลเดอร์ resourcepacks เองก็ได้',
-    'Noto Sans Thai with stacked tone marks · Minecraft 1.21.9+ · 294 KB':
-      'Noto Sans Thai พร้อมวรรณยุกต์ซ้อน · Minecraft 1.21.9+ · 294 KB',
+    'Kanit with stacked tone marks · Minecraft 1.21.9+ · 330 KB':
+      'Kanit พร้อมวรรณยุกต์ซ้อน · Minecraft 1.21.9+ · 330 KB',
     'Download .zip': 'ดาวน์โหลด .zip',
     /* --- chrome ------------------------------------------------- */
     'Shop': 'ร้านค้า',
