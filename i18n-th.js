@@ -720,6 +720,103 @@
     'Could not copy — select the checksum manually': 'คัดลอกไม่ได้ — กรุณาเลือกเช็กซัมด้วยตัวเอง',
     'Downloading all 3 FerNode plugins': 'กำลังดาวน์โหลดปลั๊กอิน FerNode ทั้ง 3 ตัว',
     'Downloading the FerNode plugin bundle': 'กำลังดาวน์โหลดชุดปลั๊กอิน FerNode',
+    /* --- SMP rank store (ranks.html) ----------------------------- */
+    'SMP Ranks — FerNode Minecraft': 'ยศ SMP — FerNode Minecraft',
+    'Official rank store': 'ร้านค้ายศอย่างเป็นทางการ',
+    'Ranks': 'ยศ',
+    'How to buy': 'วิธีซื้อ',
+    'FERNODE SMP · SEASON 1': 'FERNODE SMP · ซีซัน 1',
+    'A rank that follows you': 'ยศที่ติดตามคุณ',
+    'across every world.': 'ไปทุกโลก',
+    'Permanent ranks for the FerNode Minecraft SMP. More homes, bigger claims, a daily coin bonus and a name colour that shows in chat, tab and the scoreboard.':
+      'ยศถาวรสำหรับ FerNode Minecraft SMP บ้านเพิ่มขึ้น พื้นที่ยึดใหญ่ขึ้น รับเหรียญโบนัสรายวัน และชื่อสีที่แสดงในแชท แท็บรายชื่อ และสกอร์บอร์ด',
+    'Choose a rank': 'เลือกยศ',
+    'Ask in Discord': 'สอบถามใน Discord',
+    'Java + Bedrock': 'Java + Bedrock',
+    'Permanent, one-time': 'ถาวร จ่ายครั้งเดียว',
+    'Entry': 'เริ่มต้น',
+    'Popular': 'ยอดนิยม',
+    'Full package': 'ครบทุกอย่าง',
+    'RANKS': 'ยศ',
+    'Pick your rank': 'เลือกยศของคุณ',
+    'Pay once. Keep the perks for as long as the current SMP season runs.':
+      'จ่ายครั้งเดียว ใช้สิทธิ์ได้ตลอดซีซัน SMP ปัจจุบัน',
+    'The first step up.': 'ก้าวแรกที่เหนือกว่า',
+    'one-time': 'จ่ายครั้งเดียว',
+    '2 homes': 'บ้าน 2 หลัง',
+    '2 claim chunks': 'พื้นที่ยึด 2 ชังก์',
+    '฿100 daily reward': 'รางวัลรายวัน ฿100',
+    'Green name in chat': 'ชื่อสีเขียวในแชท',
+    'Buy VIP': 'ซื้อ VIP',
+    'Most popular': 'ยอดนิยมที่สุด',
+    'Builder': 'นักสร้าง',
+    'For players who build and explore.': 'สำหรับผู้เล่นที่ชอบสร้างและสำรวจ',
+    '3 homes': 'บ้าน 3 หลัง',
+    '4 claim chunks': 'พื้นที่ยึด 4 ชังก์',
+    '฿200 daily reward': 'รางวัลรายวัน ฿200',
+    'Blue name in chat': 'ชื่อสีฟ้าในแชท',
+    'Buy Elite': 'ซื้อ Elite',
+    'The full SMP package.': 'แพ็กเกจ SMP ครบทุกอย่าง',
+    '5 homes': 'บ้าน 5 หลัง',
+    '8 claim chunks': 'พื้นที่ยึด 8 ชังก์',
+    '฿400 daily reward': 'รางวัลรายวัน ฿400',
+    'Gold name in chat': 'ชื่อสีทองในแชท',
+    'Buy Legend': 'ซื้อ Legend',
+    'Ranks are permanent for the current SMP season. In-game coin prices: VIP $5,000 · Elite $25,000 · Legend $100,000. Open':
+      'ยศถาวรสำหรับซีซัน SMP ปัจจุบัน ราคาในเกม: VIP $5,000 · Elite $25,000 · Legend $100,000 เปิด',
+    'to buy with coins or see the same menu in-game.': 'เพื่อซื้อด้วยเหรียญหรือดูเมนูเดียวกันในเกม',
+    'PAYMENT': 'การชำระเงิน',
+    'Three steps. No account needed. Pay in baht, send the slip, and staff will grant the rank to your Minecraft username.':
+      'สามขั้นตอน ไม่ต้องมีบัญชี จ่ายเป็นบาท ส่งสลิป แล้วทีมงานจะมอบยศให้ชื่อผู้ใช้ Minecraft ของคุณ',
+    'Pay the exact amount': 'จ่ายเงินให้ตรงจำนวน',
+    'Scan the PromptPay QR or transfer to': 'สแกนคิวอาร์ PromptPay หรือโอนไปที่',
+    '— the account name is': '— ชื่อบัญชีคือ',
+    'Send the slip': 'ส่งสลิป',
+    'Open a Discord ticket with your payment slip, Minecraft username and the rank you want. Bedrock names need the dot prefix, for example':
+      'เปิดตั๋วใน Discord พร้อมสลิป ชื่อผู้ใช้ Minecraft และยศที่ต้องการ ชื่อ Bedrock ต้องมีจุดนำหน้า เช่น',
+    'in the username field': 'ในช่องชื่อผู้ใช้',
+    'Get your rank in-game': 'รับยศในเกม',
+    'Staff verify the payment and grant the rank. Delivery is usually within 24 hours. Run':
+      'ทีมงานตรวจสอบการชำระเงินและมอบยศ โดยปกติภายใน 24 ชั่วโมง ใช้คำสั่ง',
+    'in-game to check': 'ในเกมเพื่อตรวจสอบ',
+    'Staff will never ask for your Minecraft password or account login.':
+      'ทีมงานจะไม่ถามรหัสผ่าน Minecraft หรือข้อมูลเข้าสู่ระบบของคุณเด็ดขาด',
+    'PromptPay details': 'รายละเอียด PromptPay',
+    'PromptPay': 'พร้อมเพย์',
+    'Ready': 'พร้อม',
+    'The QR is static. Enter the amount in your banking app before confirming.':
+      'คิวอาร์นี้เป็นแบบคงที่ กรุณากรอกจำนวนเงินในแอปธนาคารก่อนกดยืนยัน',
+    'Also accepted: TrueMoney Wallet and Kasikornbank transfer. Ask in Discord for details.':
+      'รับชำระทาง TrueMoney Wallet และโอนผ่านธนาคารกสิกรไทยด้วย สอบถามรายละเอียดใน Discord',
+    'Open a Discord ticket': 'เปิดตั๋วใน Discord',
+    'FAQ': 'คำถามที่พบบ่อย',
+    'Questions': 'คำถาม',
+    'Short answers before you pay. Anything else, ask in Discord.':
+      'คำตอบสั้น ๆ ก่อนตัดสินใจจ่าย ถ้ามีคำถามอื่น สอบถามใน Discord',
+    'Can I upgrade a rank later?': 'อัปเกรดยศภายหลังได้ไหม?',
+    'Yes. Message us in Discord and we will quote the difference between your current rank and the next one.':
+      'ได้ ส่งข้อความหาเราใน Discord แล้วเราจะแจ้งส่วนต่างระหว่างยศปัจจุบันกับยศถัดไป',
+    'Do ranks work on Bedrock?': 'ยศใช้ได้กับ Bedrock ไหม?',
+    'Yes. Ranks follow your Minecraft username. Bedrock players join through Geyser and use a dot prefix, for example':
+      'ได้ ยศผูกกับชื่อผู้ใช้ Minecraft ผู้เล่น Bedrock เข้าผ่าน Geyser และใช้จุดนำหน้าชื่อ เช่น',
+    'How long does delivery take?': 'ใช้เวลาส่งมอบนานแค่ไหน?',
+    'Usually within 24 hours. If it takes longer, open a ticket in Discord with your order details.':
+      'โดยปกติภายใน 24 ชั่วโมง หากนานกว่านั้น เปิดตั๋วใน Discord พร้อมรายละเอียดคำสั่งซื้อ',
+    'Can I buy a rank with in-game coins?': 'ซื้อยศด้วยเหรียญในเกมได้ไหม?',
+    'Yes. Open': 'ได้ เปิด',
+    'in-game. VIP costs $5,000, Elite $25,000 and Legend $100,000.':
+      'ในเกม VIP ราคา $5,000, Elite $25,000 และ Legend $100,000',
+    'Are ranks refundable?': 'ยศขอคืนเงินได้ไหม?',
+    'Ranks are digital goods and are non-refundable once granted. If something goes wrong, contact us in Discord and we will fix it.':
+      'ยศเป็นสินค้าดิจิทัลและไม่สามารถขอคืนเงินได้หลังมอบแล้ว หากมีปัญหา ติดต่อเราใน Discord แล้วเราจะช่วยแก้ไข',
+    'What happens in a new season?': 'จะเกิดอะไรขึ้นในซีซันใหม่?',
+    'Ranks are permanent for the current SMP season. If we start a new season, rank owners will hear about it in Discord first.':
+      'ยศถาวรสำหรับซีซัน SMP ปัจจุบัน หากเราเริ่มซีซันใหม่ เจ้าของยศจะทราบใน Discord ก่อนใคร',
+    'READY?': 'พร้อมหรือยัง?',
+    'Ready to pick your rank?': 'พร้อมเลือกยศของคุณหรือยัง?',
+    'Join the Discord, send your slip and we will get you set up.':
+      'เข้าร่วม Discord ส่งสลิป แล้วเราจะจัดการให้คุณ',
+    'SMP ranks': 'ยศ SMP',
     /* --- interface keys used by nav.js --------------------------- */
     'nav.account': 'บัญชีของฉัน',
     'nav.topup': 'เติมเครดิต',
