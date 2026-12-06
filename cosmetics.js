@@ -30,6 +30,7 @@
   var SLOTS = {
     hat: { label: 'Hat', icon: '🎩' },
     trail: { label: 'Trail', icon: '✨' },
+    aura: { label: 'Aura', icon: '🌀' },
     prefix: { label: 'Chat prefix', icon: '💬' },
     join: { label: 'Join message', icon: '🚪' }
   };
