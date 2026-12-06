@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="shop.css?v=2.1.1">
 <link rel="stylesheet" href="nav.css?v=1.0.1">
 <link rel="stylesheet" href="ranks.css?v=1.0.0">
-<link rel="stylesheet" href="cosmetics.css?v=1.0.0">
+<link rel="stylesheet" href="cosmetics.css?v=1.0.2">
 
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -121,20 +121,22 @@
         <p>Every cosmetic is a permanent unlock on your account. Equip it in-game with <strong>/cosmetics</strong>.</p>
       </header>
 
+      <div class="cos-block" data-cos>
       <div class="cos-toolbar reveal">
-        <div class="cos-filters" role="group" aria-label="Filter cosmetics">
+        <div class="cos-filters" data-cos-filters role="group" aria-label="Filter cosmetics">
           <button class="cos-filter is-active" type="button" data-filter="all">All</button>
           <button class="cos-filter" type="button" data-filter="hat">Hats</button>
           <button class="cos-filter" type="button" data-filter="trail">Trails</button>
           <button class="cos-filter" type="button" data-filter="prefix">Prefixes</button>
           <button class="cos-filter" type="button" data-filter="join">Join messages</button>
         </div>
-        <p class="cos-balance" id="cos-balance">Sign in to buy</p>
+        <p class="cos-balance" data-cos-balance>Sign in to buy</p>
       </div>
 
-      <p class="cos-status" id="cos-status" role="status" aria-live="polite" hidden></p>
-      <div class="cos-grid" id="cos-grid" aria-live="polite">
+      <p class="cos-status" data-cos-status role="status" aria-live="polite" hidden></p>
+      <div class="cos-grid" data-cos-grid aria-live="polite">
         <p class="cos-loading">Loading cosmetics…</p>
+      </div>
       </div>
       <noscript><p class="cos-status is-warn">This store needs JavaScript to load the catalogue. You can still buy in-game with <strong>/cosmetics</strong>.</p></noscript>
     </div>
@@ -264,346 +266,34 @@
 
 </div>
 
-<dialog class="cos-dialog" id="cos-dialog" aria-labelledby="cos-dialog-title">
-  <form method="dialog" class="cos-dialog-inner" id="cos-form">
+<dialog class="cos-dialog" data-cos-dialog aria-labelledby="cos-dialog-title">
+  <form method="dialog" class="cos-dialog-inner">
     <button class="cos-dialog-close" type="submit" value="cancel" aria-label="Close">
       <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>
     </button>
-    <span class="cos-dialog-preview" id="cos-dialog-preview" aria-hidden="true">🌸</span>
-    <h2 id="cos-dialog-title">Buy cosmetic</h2>
-    <p class="cos-dialog-meta" id="cos-dialog-meta">—</p>
+    <span class="cos-dialog-preview" data-cos-dialog-preview aria-hidden="true">🌸</span>
+    <h2 id="cos-dialog-title" data-cos-dialog-title>Buy cosmetic</h2>
+    <p class="cos-dialog-meta" data-cos-dialog-meta>—</p>
 
     <label class="cos-field-label" for="cos-username">Minecraft username</label>
-    <input class="cos-field" id="cos-username" name="username" type="text" autocomplete="off" spellcheck="false" maxlength="17" placeholder="FerKunGsXD or .FerKun" required>
+    <input class="cos-field" id="cos-username" data-cos-username name="username" type="text" autocomplete="off" spellcheck="false" maxlength="17" placeholder="FerKunGsXD or .FerKun" required>
     <p class="cos-field-help">Exactly as it appears in-game. Bedrock names through Geyser start with a dot.</p>
 
-    <p class="cos-dialog-credit" id="cos-dialog-credit">—</p>
-    <p class="cos-dialog-error" id="cos-dialog-error" role="alert" hidden></p>
+    <p class="cos-dialog-credit" data-cos-dialog-credit>—</p>
+    <p class="cos-dialog-error" data-cos-dialog-error role="alert" hidden></p>
 
-    <button class="ranks-btn ranks-btn-primary cos-dialog-buy" id="cos-confirm" type="submit" value="buy">
-      <span id="cos-confirm-label">Pay with credit</span>
+    <button class="cos-dialog-buy" data-cos-confirm type="submit" value="buy">
+      <span data-cos-confirm-label>Pay with credit</span>
       <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg>
     </button>
     <p class="cos-dialog-fine">The item is delivered to this username automatically. Credit cannot be withdrawn.</p>
   </form>
 </dialog>
 
-<script src="i18n-th.js?v=1.1.6"></script>
+<script src="i18n-th.js?v=1.1.7"></script>
 <script src="script.js?v=1.3.1"></script>
 <script src="config.js"></script>
 <script src="nav.js?v=1.1.1"></script>
-<script>
-  (function () {
-    'use strict';
-
-    var API = (window.FERNODE_PAYMENTS_API || '').replace(/\/+$/, '');
-    var grid = document.getElementById('cos-grid');
-    var statusBox = document.getElementById('cos-status');
-    var balanceBox = document.getElementById('cos-balance');
-    var filters = document.querySelectorAll('.cos-filter');
-    var dialog = document.getElementById('cos-dialog');
-    var form = document.getElementById('cos-form');
-    var dialogPreview = document.getElementById('cos-dialog-preview');
-    var dialogTitle = document.getElementById('cos-dialog-title');
-    var dialogMeta = document.getElementById('cos-dialog-meta');
-    var dialogCredit = document.getElementById('cos-dialog-credit');
-    var dialogError = document.getElementById('cos-dialog-error');
-    var usernameInput = document.getElementById('cos-username');
-    var confirmButton = document.getElementById('cos-confirm');
-    var confirmLabel = document.getElementById('cos-confirm-label');
-
-    var products = [];
-    var account = null;
-    var filter = 'all';
-    var current = null;
-
-    var SLOTS = {
-      hat: { label: 'Hat', icon: '🎩' },
-      trail: { label: 'Trail', icon: '✨' },
-      prefix: { label: 'Chat prefix', icon: '💬' },
-      join: { label: 'Join message', icon: '🚪' }
-    };
-
-    function lang() {
-      return window.FerI18n && window.FerI18n.lang() === 'th' ? 'th' : 'en';
-    }
-
-    function money(satang) {
-      var amount = (Number(satang) || 0) / 100;
-      var whole = Math.round(amount * 100) % 100 === 0;
-      try {
-        var text = amount.toLocaleString(lang() === 'th' ? 'th-TH' : 'en-US', {
-          minimumFractionDigits: whole ? 0 : 2,
-          maximumFractionDigits: 2
-        });
-        return '฿' + text;
-      } catch (error) {
-        return '฿' + (whole ? String(amount) : amount.toFixed(2));
-      }
-    }
-
-    function idempotencyKey() {
-      return 'game-' + Date.now() + '-' + Math.random().toString(16).slice(2) + Math.random().toString(16).slice(2);
-    }
-
-    function setStatus(message, warn) {
-      if (!message) {
-        statusBox.hidden = true;
-        statusBox.textContent = '';
-        return;
-      }
-      statusBox.hidden = false;
-      statusBox.textContent = message;
-      statusBox.classList.toggle('is-warn', Boolean(warn));
-    }
-
-    function renderBalance() {
-      if (!API) {
-        balanceBox.textContent = 'Store offline';
-        return;
-      }
-      if (!account) {
-        balanceBox.textContent = 'Sign in to buy';
-        return;
-      }
-      balanceBox.textContent = 'Credit ' + money(account.creditSatang);
-    }
-
-    function buyButton(product) {
-      var button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'cos-buy';
-      if (!API) {
-        button.disabled = true;
-        button.textContent = 'Store offline';
-        return button;
-      }
-      if (!account) {
-        button.textContent = 'Sign in to buy';
-        button.addEventListener('click', function () {
-          window.location.href = 'account.html';
-        });
-        return button;
-      }
-      var affordable = Number(account.creditSatang) >= product.amountSatang;
-      button.textContent = affordable ? 'Buy ' + money(product.amountSatang) : 'Need ' + money(product.amountSatang - account.creditSatang) + ' more';
-      if (!affordable) {
-        button.classList.add('is-short');
-        button.addEventListener('click', function () {
-          window.location.href = 'account.html';
-        });
-        return button;
-      }
-      button.addEventListener('click', function () {
-        openDialog(product);
-      });
-      return button;
-    }
-
-    function card(product) {
-      var article = document.createElement('article');
-      article.className = 'cos-card';
-
-      var preview = document.createElement('span');
-      preview.className = 'cos-card-preview';
-      preview.setAttribute('aria-hidden', 'true');
-      preview.textContent = product.preview || SLOTS[product.slot].icon;
-      article.appendChild(preview);
-
-      var slot = document.createElement('span');
-      slot.className = 'cos-slot cos-slot-' + product.slot;
-      slot.textContent = SLOTS[product.slot] ? SLOTS[product.slot].label : product.slot;
-      article.appendChild(slot);
-
-      var name = document.createElement('h3');
-      name.textContent = product.name;
-      article.appendChild(name);
-
-      var description = document.createElement('p');
-      description.className = 'cos-card-desc';
-      description.textContent = product.description;
-      article.appendChild(description);
-
-      var foot = document.createElement('div');
-      foot.className = 'cos-card-foot';
-
-      var price = document.createElement('span');
-      price.className = 'cos-price';
-      price.textContent = money(product.amountSatang);
-      foot.appendChild(price);
-      foot.appendChild(buyButton(product));
-      article.appendChild(foot);
-
-      return article;
-    }
-
-    function render() {
-      grid.replaceChildren();
-      var shown = products.filter(function (product) {
-        return filter === 'all' || product.slot === filter;
-      });
-      if (!shown.length) {
-        var empty = document.createElement('p');
-        empty.className = 'cos-loading';
-        empty.textContent = 'No cosmetics in this category yet.';
-        grid.appendChild(empty);
-        return;
-      }
-      shown.forEach(function (product) {
-        grid.appendChild(card(product));
-      });
-      if (window.FerI18n && typeof window.FerI18n.refresh === 'function') window.FerI18n.refresh();
-    }
-
-    function openDialog(product) {
-      current = product;
-      dialogPreview.textContent = product.preview || SLOTS[product.slot].icon;
-      dialogTitle.textContent = product.name;
-      dialogMeta.textContent = (SLOTS[product.slot] ? SLOTS[product.slot].label : product.slot) + ' · ' + money(product.amountSatang);
-      dialogCredit.textContent = 'Your credit: ' + money(account.creditSatang) + ' · after purchase: ' + money(Math.max(0, account.creditSatang - product.amountSatang));
-      dialogError.hidden = true;
-      dialogError.textContent = '';
-      confirmButton.disabled = false;
-      confirmLabel.textContent = 'Pay ' + money(product.amountSatang) + ' with credit';
-      try {
-        var saved = window.localStorage.getItem('fernode.mcname');
-        if (saved) usernameInput.value = saved;
-      } catch (error) {
-        /* private mode */
-      }
-      if (typeof dialog.showModal === 'function') dialog.showModal();
-      else dialog.setAttribute('open', '');
-      usernameInput.focus();
-    }
-
-    function closeDialog() {
-      if (typeof dialog.close === 'function') dialog.close();
-      else dialog.removeAttribute('open');
-      current = null;
-    }
-
-    function errorMessage(body, status) {
-      var code = body && body.error && body.error.code;
-      if (code === 'INVALID_USERNAME') return 'That username is not valid. Use 3–16 letters, digits or underscores; Bedrock names may start with a dot.';
-      if (code === 'INSUFFICIENT_CREDIT') return 'Not enough credit. Top up on your account page, then try again.';
-      if (code === 'UNKNOWN_GAME_PRODUCT') return 'This cosmetic is no longer sold. Refresh the page.';
-      if (code === 'GAME_DELIVERY_DISABLED') return 'In-game delivery is being configured. Please ask in Discord.';
-      if (code === 'RATE_LIMITED') return 'Too many attempts. Wait a minute and try again.';
-      if (status === 401) return 'Your session expired. Sign in again on the account page.';
-      if (body && body.error && body.error.message) return body.error.message;
-      return 'Purchase failed (' + status + '). Please try again.';
-    }
-
-    function purchase() {
-      if (!current || !account) return;
-      var username = usernameInput.value.trim();
-      if (!/^\.?[A-Za-z0-9_]{3,16}$/.test(username)) {
-        dialogError.textContent = 'Enter a valid Minecraft username. Bedrock names start with a dot.';
-        dialogError.hidden = false;
-        usernameInput.focus();
-        return;
-      }
-
-      confirmButton.disabled = true;
-      confirmLabel.textContent = 'Buying…';
-      dialogError.hidden = true;
-
-      fetch(API + '/api/account/game/purchase', {
-        method: 'POST',
-        credentials: 'include',
-        headers: {
-          accept: 'application/json',
-          'content-type': 'application/json',
-          'idempotency-key': idempotencyKey()
-        },
-        body: JSON.stringify({ product: current.code, username: username })
-      })
-        .then(function (response) {
-          return response.json().catch(function () { return {}; }).then(function (body) {
-            if (!response.ok) throw { body: body, status: response.status };
-            return body;
-          });
-        })
-        .then(function (result) {
-          var boughtName = current ? current.name : 'Your cosmetic';
-          account.creditSatang = Number(result.creditSatang) || 0;
-          try { window.localStorage.setItem('fernode.mcname', username); } catch (error) { /* private mode */ }
-          renderBalance();
-          render();
-          closeDialog();
-          setStatus('Bought! ' + boughtName + ' is queued for ' + username + '. It arrives in-game within about 30 seconds — run /cosmetics to equip it.', false);
-          statusBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        })
-        .catch(function (error) {
-          dialogError.textContent = errorMessage(error.body, error.status);
-          dialogError.hidden = false;
-          confirmButton.disabled = false;
-          confirmLabel.textContent = 'Pay ' + money(current ? current.amountSatang : 0) + ' with credit';
-        });
-    }
-
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
-      if (event.submitter && event.submitter.value === 'cancel') {
-        closeDialog();
-        return;
-      }
-      purchase();
-    });
-
-    filters.forEach(function (button) {
-      button.addEventListener('click', function () {
-        filter = button.getAttribute('data-filter') || 'all';
-        filters.forEach(function (other) {
-          other.classList.toggle('is-active', other === button);
-        });
-        render();
-      });
-    });
-
-    dialog.addEventListener('click', function (event) {
-      if (event.target === dialog) closeDialog();
-    });
-
-    if (!API) {
-      setStatus('Online buying is offline right now. You can still buy cosmetics in-game with /cosmetics.', true);
-      renderBalance();
-      render();
-      return;
-    }
-
-    Promise.all([
-      fetch(API + '/api/game/products', { credentials: 'include' }).then(function (response) {
-        return response.json().then(function (body) {
-          if (!response.ok) throw new Error('catalogue');
-          return body;
-        });
-      }),
-      fetch(API + '/api/auth/me', { credentials: 'include' })
-        .then(function (response) { return response.json(); })
-        .catch(function () { return { account: null }; })
-    ])
-      .then(function (results) {
-        var catalogue = results[0] || {};
-        account = results[1] ? results[1].account : null;
-        products = Array.isArray(catalogue.products) ? catalogue.products : [];
-        renderBalance();
-        if (catalogue.delivery === 'disabled') {
-          setStatus('In-game delivery is being configured. Please check back soon or ask in Discord.', true);
-        }
-        render();
-      })
-      .catch(function () {
-        setStatus('Could not load the cosmetics catalogue. Check your connection and refresh.', true);
-        renderBalance();
-        grid.replaceChildren();
-      });
-
-    document.addEventListener('fernode:langchange', function () {
-      renderBalance();
-      render();
-    });
-  }());
-</script>
+<script src="cosmetics.js?v=1.0.0"></script>
 </body>
 </html>
