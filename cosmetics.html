@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cosmetics â€” FerNode Minecraft SMP</title>
+<title>Cosmetics — FerNode Minecraft SMP</title>
 <meta name="description" content="Hats, particle trails, chat prefixes and join messages for the FerNode Minecraft SMP. Buy with credit and the item arrives in-game automatically, on Java and Bedrock.">
 <meta name="theme-color" content="#07051b">
 <meta name="google-adsense-account" content="ca-pub-1821900542837424">
 <link rel="canonical" href="https://fernode.online/cosmetics.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
-<meta property="og:title" content="Cosmetics â€” FerNode Minecraft SMP">
+<meta property="og:title" content="Cosmetics — FerNode Minecraft SMP">
 <meta property="og:description" content="Hats, trails, chat prefixes and join messages. Buy with credit and wear them in-game on Java and Bedrock.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fernode.online/cosmetics.html">
 <meta property="og:image" content="https://fernode.online/assets/hero-wide.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cosmetics â€” FerNode Minecraft SMP">
+<meta name="twitter:title" content="Cosmetics — FerNode Minecraft SMP">
 <meta name="twitter:description" content="Hats, trails, chat prefixes and join messages. Buy with credit and wear them in-game.">
 <meta name="twitter:image" content="https://fernode.online/assets/hero-wide.webp">
 
@@ -89,9 +89,9 @@
     <div class="ranks-hero-glow" aria-hidden="true"></div>
     <div class="ranks-wrap ranks-hero-grid">
       <div class="ranks-hero-copy">
-        <span class="ranks-eyebrow"><i></i> FERNODE SMP Â· COSMETICS</span>
+        <span class="ranks-eyebrow"><i></i> FERNODE SMP · COSMETICS</span>
         <h1 id="cos-title">Wear it in every world. <em>Seen by Java and Bedrock.</em></h1>
-        <p>Hats, particle trails, chat prefixes and join messages. Buy with account credit and the item arrives in-game on its own â€” usually within 30 seconds, even while you are offline.</p>
+        <p>Hats, particle trails, chat prefixes and join messages. Buy with account credit and the item arrives in-game on its own — usually within 30 seconds, even while you are offline.</p>
         <div class="ranks-hero-actions">
           <a class="ranks-btn ranks-btn-primary" href="#cosmetics">Browse cosmetics <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a>
           <a class="ranks-btn ranks-btn-ghost" href="account.html">Top up credit</a>
@@ -104,10 +104,10 @@
       </div>
 
       <div class="cos-hero-art" aria-hidden="true">
-        <span class="cos-float cos-float-hat">ðŸ’€</span>
-        <span class="cos-float cos-float-trail">ðŸŒ¸</span>
-        <span class="cos-float cos-float-prefix">ðŸ‘‘</span>
-        <span class="cos-float cos-float-join">ðŸ”¥</span>
+        <span class="cos-float cos-float-hat">💀</span>
+        <span class="cos-float cos-float-trail">🌸</span>
+        <span class="cos-float cos-float-prefix">👑</span>
+        <span class="cos-float cos-float-join">🔥</span>
         <div class="cos-hero-ring"></div>
       </div>
     </div>
@@ -134,7 +134,7 @@
 
       <p class="cos-status" id="cos-status" role="status" aria-live="polite" hidden></p>
       <div class="cos-grid" id="cos-grid" aria-live="polite">
-        <p class="cos-loading">Loading cosmeticsâ€¦</p>
+        <p class="cos-loading">Loading cosmetics…</p>
       </div>
       <noscript><p class="cos-status is-warn">This store needs JavaScript to load the catalogue. You can still buy in-game with <strong>/cosmetics</strong>.</p></noscript>
     </div>
@@ -269,15 +269,15 @@
     <button class="cos-dialog-close" type="submit" value="cancel" aria-label="Close">
       <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>
     </button>
-    <span class="cos-dialog-preview" id="cos-dialog-preview" aria-hidden="true">ðŸŒ¸</span>
+    <span class="cos-dialog-preview" id="cos-dialog-preview" aria-hidden="true">🌸</span>
     <h2 id="cos-dialog-title">Buy cosmetic</h2>
-    <p class="cos-dialog-meta" id="cos-dialog-meta">â€”</p>
+    <p class="cos-dialog-meta" id="cos-dialog-meta">—</p>
 
     <label class="cos-field-label" for="cos-username">Minecraft username</label>
     <input class="cos-field" id="cos-username" name="username" type="text" autocomplete="off" spellcheck="false" maxlength="17" placeholder="FerKunGsXD or .FerKun" required>
     <p class="cos-field-help">Exactly as it appears in-game. Bedrock names through Geyser start with a dot.</p>
 
-    <p class="cos-dialog-credit" id="cos-dialog-credit">â€”</p>
+    <p class="cos-dialog-credit" id="cos-dialog-credit">—</p>
     <p class="cos-dialog-error" id="cos-dialog-error" role="alert" hidden></p>
 
     <button class="ranks-btn ranks-btn-primary cos-dialog-buy" id="cos-confirm" type="submit" value="buy">
@@ -318,10 +318,10 @@
     var current = null;
 
     var SLOTS = {
-      hat: { label: 'Hat', icon: 'ðŸŽ©' },
-      trail: { label: 'Trail', icon: 'âœ¨' },
-      prefix: { label: 'Chat prefix', icon: 'ðŸ’¬' },
-      join: { label: 'Join message', icon: 'ðŸšª' }
+      hat: { label: 'Hat', icon: '🎩' },
+      trail: { label: 'Trail', icon: '✨' },
+      prefix: { label: 'Chat prefix', icon: '💬' },
+      join: { label: 'Join message', icon: '🚪' }
     };
 
     function lang() {
@@ -335,7 +335,7 @@
           style: 'currency', currency: 'THB'
         }).format(amount);
       } catch (error) {
-        return 'à¸¿' + amount.toFixed(2);
+        return '฿' + amount.toFixed(2);
       }
     }
 
@@ -456,8 +456,8 @@
       current = product;
       dialogPreview.textContent = product.preview || SLOTS[product.slot].icon;
       dialogTitle.textContent = product.name;
-      dialogMeta.textContent = (SLOTS[product.slot] ? SLOTS[product.slot].label : product.slot) + ' Â· ' + money(product.amountSatang);
-      dialogCredit.textContent = 'Your credit: ' + money(account.creditSatang) + ' Â· after purchase: ' + money(Math.max(0, account.creditSatang - product.amountSatang));
+      dialogMeta.textContent = (SLOTS[product.slot] ? SLOTS[product.slot].label : product.slot) + ' · ' + money(product.amountSatang);
+      dialogCredit.textContent = 'Your credit: ' + money(account.creditSatang) + ' · after purchase: ' + money(Math.max(0, account.creditSatang - product.amountSatang));
       dialogError.hidden = true;
       dialogError.textContent = '';
       confirmButton.disabled = false;
@@ -481,7 +481,7 @@
 
     function errorMessage(body, status) {
       var code = body && body.error && body.error.code;
-      if (code === 'INVALID_USERNAME') return 'That username is not valid. Use 3â€“16 letters, digits or underscores; Bedrock names may start with a dot.';
+      if (code === 'INVALID_USERNAME') return 'That username is not valid. Use 3–16 letters, digits or underscores; Bedrock names may start with a dot.';
       if (code === 'INSUFFICIENT_CREDIT') return 'Not enough credit. Top up on your account page, then try again.';
       if (code === 'UNKNOWN_GAME_PRODUCT') return 'This cosmetic is no longer sold. Refresh the page.';
       if (code === 'GAME_DELIVERY_DISABLED') return 'In-game delivery is being configured. Please ask in Discord.';
@@ -502,7 +502,7 @@
       }
 
       confirmButton.disabled = true;
-      confirmLabel.textContent = 'Buyingâ€¦';
+      confirmLabel.textContent = 'Buying…';
       dialogError.hidden = true;
 
       fetch(API + '/api/account/game/purchase', {
@@ -528,7 +528,7 @@
           renderBalance();
           render();
           closeDialog();
-          setStatus('Bought! ' + boughtName + ' is queued for ' + username + '. It arrives in-game within about 30 seconds â€” run /cosmetics to equip it.', false);
+          setStatus('Bought! ' + boughtName + ' is queued for ' + username + '. It arrives in-game within about 30 seconds — run /cosmetics to equip it.', false);
           statusBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
         })
         .catch(function (error) {
