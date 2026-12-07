@@ -1,485 +1,485 @@
 /* ============================================================
-   FerNode — account chip, coin balance and language switch
-   Loaded after shop.css on every page. All selectors are prefixed
-   with `st-` so they never collide with the storefront theme.
-   ============================================================ */
+ FerNode — account chip, coin balance and language switch
+ Loaded after shop.css on every page. All selectors are prefixed
+ with `st-` so they never collide with the storefront theme.
+ ============================================================ */
 
 .st-account {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+ position: relative;
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
 }
 
 /* ------------------------------------------------------------ trigger */
 
 .st-account-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 38px;
-  padding: 0 10px 0 4px;
-  border: 1px solid rgba(242, 244, 255, .14);
-  border-radius: 999px;
-  background: rgba(242, 244, 255, .05);
-  color: #f2f4ff;
-  font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+ display: inline-flex;
+ align-items: center;
+ gap: 8px;
+ height: 38px;
+ padding: 0 10px 0 4px;
+ border: 1px solid rgba(241, 242, 244, .14);
+ border-radius: 999px;
+ background: rgba(241, 242, 244, .05);
+ color: #f1f2f4;
+ font-family: inherit;
+ font-size: 12.5px;
+ font-weight: 600;
+ cursor: pointer;
+ transition: border-color .18s ease, background .18s ease, transform .18s ease;
 }
 
 .st-account-btn:hover {
-  border-color: rgba(139, 92, 246, .55);
-  background: rgba(139, 92, 246, .14);
+ border-color: rgba(91, 140, 255, .55);
+ background: rgba(91, 140, 255, .14);
 }
 
 .st-account-btn[aria-expanded="true"] {
-  border-color: rgba(139, 92, 246, .7);
-  background: rgba(139, 92, 246, .18);
+ border-color: rgba(91, 140, 255, .7);
+ background: rgba(91, 140, 255, .18);
 }
 
 .st-avatar {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: linear-gradient(140deg, #8b5cf6, #6d3be0);
-  color: #fff;
-  font-family: var(--font-display, inherit);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
-  text-transform: uppercase;
-  flex: none;
+ display: grid;
+ place-items: center;
+ width: 30px;
+ height: 30px;
+ border-radius: 50%;
+ background: linear-gradient(140deg, #5b8cff, #5b8cff);
+ color: #fff;
+ font-family: var(--font-display, inherit);
+ font-size: 12px;
+ font-weight: 700;
+ line-height: 1;
+ text-transform: uppercase;
+ flex: none;
 }
 
 .st-account-name {
-  max-width: 108px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+ max-width: 108px;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ white-space: nowrap;
 }
 
 /* ------------------------------------------------------------ coin pill */
 
 .st-coin {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 24px;
-  padding: 0 9px 0 7px;
-  border: 1px solid rgba(110, 231, 168, .3);
-  border-radius: 999px;
-  background: rgba(110, 231, 168, .12);
-  color: #8cf0bd;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: .01em;
-  white-space: nowrap;
-  flex: none;
+ display: inline-flex;
+ align-items: center;
+ gap: 5px;
+ height: 24px;
+ padding: 0 9px 0 7px;
+ border: 1px solid rgba(99, 210, 154, .3);
+ border-radius: 999px;
+ background: rgba(99, 210, 154, .12);
+ color: #8cf0bd;
+ font-family: var(--font-mono, ui-monospace, monospace);
+ font-size: 11.5px;
+ font-weight: 500;
+ letter-spacing: .01em;
+ white-space: nowrap;
+ flex: none;
 }
 
 .st-coin svg {
-  width: 12px;
-  height: 12px;
-  flex: none;
+ width: 12px;
+ height: 12px;
+ flex: none;
 }
 
 .st-coin.is-low {
-  border-color: rgba(255, 196, 110, .34);
-  background: rgba(255, 196, 110, .12);
-  color: #ffd48a;
+ border-color: rgba(255, 196, 110, .34);
+ background: rgba(255, 196, 110, .12);
+ color: #ffd48a;
 }
 
 .st-chevron {
-  width: 12px;
-  height: 12px;
-  opacity: .55;
-  flex: none;
-  transition: transform .18s ease;
+ width: 12px;
+ height: 12px;
+ opacity: .55;
+ flex: none;
+ transition: transform .18s ease;
 }
 
 .st-account-btn[aria-expanded="true"] .st-chevron {
-  transform: rotate(180deg);
+ transform: rotate(180deg);
 }
 
 /* ------------------------------------------------------------ dropdown */
 
 .st-menu {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  z-index: 60;
-  width: 248px;
-  padding: 6px;
-  border: 1px solid rgba(242, 244, 255, .14);
-  border-radius: 16px;
-  background: #15132d;
-  box-shadow: 0 24px 60px rgba(3, 2, 12, .6), 0 2px 8px rgba(3, 2, 12, .4);
+ position: absolute;
+ top: calc(100% + 8px);
+ right: 0;
+ z-index: 60;
+ width: 248px;
+ padding: 6px;
+ border: 1px solid rgba(241, 242, 244, .14);
+ border-radius: 16px;
+ background: #1a1c1f;
+ box-shadow: 0 24px 60px rgba(6, 7, 9, .6), 0 2px 8px rgba(6, 7, 9, .4);
 }
 
 .st-menu[hidden] {
-  display: none;
+ display: none;
 }
 
 .st-menu-head {
-  padding: 10px 12px 12px;
-  border-bottom: 1px solid rgba(242, 244, 255, .08);
-  margin-bottom: 6px;
+ padding: 10px 12px 12px;
+ border-bottom: 1px solid rgba(241, 242, 244, .08);
+ margin-bottom: 6px;
 }
 
 .st-menu-head strong {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: #f2f4ff;
-  font-size: 13px;
-  font-weight: 600;
+ display: block;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ white-space: nowrap;
+ color: #f1f2f4;
+ font-size: 13px;
+ font-weight: 600;
 }
 
 .st-menu-head span {
-  display: block;
-  margin-top: 3px;
-  color: #a5a3c2;
-  font-size: 11.5px;
+ display: block;
+ margin-top: 3px;
+ color: #9a9ea7;
+ font-size: 11.5px;
 }
 
 .st-menu-balance {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 10px;
-  padding: 9px 11px;
-  border: 1px solid rgba(110, 231, 168, .22);
-  border-radius: 11px;
-  background: rgba(110, 231, 168, .08);
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+ margin-top: 10px;
+ padding: 9px 11px;
+ border: 1px solid rgba(99, 210, 154, .22);
+ border-radius: 11px;
+ background: rgba(99, 210, 154, .08);
 }
 
 .st-menu-balance b {
-  color: #8cf0bd;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 13px;
-  font-weight: 600;
+ color: #8cf0bd;
+ font-family: var(--font-mono, ui-monospace, monospace);
+ font-size: 13px;
+ font-weight: 600;
 }
 
 .st-menu-balance small {
-  color: #a5a3c2;
-  font-size: 11px;
+ color: #9a9ea7;
+ font-size: 11px;
 }
 
 .st-menu a,
 .st-menu button {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  width: 100%;
-  padding: 9px 11px;
-  border: 0;
-  border-radius: 10px;
-  background: none;
-  color: #d9d7ec;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background .15s ease, color .15s ease;
+ display: flex;
+ align-items: center;
+ gap: 9px;
+ width: 100%;
+ padding: 9px 11px;
+ border: 0;
+ border-radius: 10px;
+ background: none;
+ color: #d9d7ec;
+ font-family: inherit;
+ font-size: 13px;
+ font-weight: 500;
+ text-align: left;
+ text-decoration: none;
+ cursor: pointer;
+ transition: background .15s ease, color .15s ease;
 }
 
 .st-menu a:hover,
 .st-menu button:hover {
-  background: rgba(139, 92, 246, .16);
-  color: #fff;
+ background: rgba(91, 140, 255, .16);
+ color: #fff;
 }
 
 .st-menu a svg,
 .st-menu button svg {
-  width: 15px;
-  height: 15px;
-  opacity: .7;
-  flex: none;
+ width: 15px;
+ height: 15px;
+ opacity: .7;
+ flex: none;
 }
 
 .st-menu .st-menu-signout {
-  color: #ff9d9d;
+ color: #ff9d9d;
 }
 
 .st-menu .st-menu-signout:hover {
-  background: rgba(255, 120, 120, .14);
-  color: #ffb8b8;
+ background: rgba(255, 120, 120, .14);
+ color: #ffb8b8;
 }
 
 .st-menu-sep {
-  height: 1px;
-  margin: 6px 4px;
-  background: rgba(242, 244, 255, .08);
+ height: 1px;
+ margin: 6px 4px;
+ background: rgba(241, 242, 244, .08);
 }
 
 /* ------------------------------------------------------------ discord */
 
 .st-discord {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border: 1px solid rgba(242, 244, 255, .14);
-  border-radius: 50%;
-  background: rgba(242, 244, 255, .04);
-  color: #c4b5fd;
-  text-decoration: none;
-  flex: none;
-  transition: border-color .18s ease, background .18s ease, color .18s ease, transform .18s ease;
+ display: grid;
+ place-items: center;
+ width: 38px;
+ height: 38px;
+ border: 1px solid rgba(241, 242, 244, .14);
+ border-radius: 50%;
+ background: rgba(241, 242, 244, .04);
+ color: #9db9ff;
+ text-decoration: none;
+ flex: none;
+ transition: border-color .18s ease, background .18s ease, color .18s ease, transform .18s ease;
 }
 
 .st-discord:hover {
-  border-color: rgba(88, 101, 242, .62);
-  background: rgba(88, 101, 242, .2);
-  color: #fff;
-  transform: translateY(-1px);
+ border-color: rgba(88, 101, 242, .62);
+ background: rgba(88, 101, 242, .2);
+ color: #fff;
+ transform: translateY(-1px);
 }
 
 .st-discord svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
+ width: 18px;
+ height: 18px;
+ flex: none;
 }
 
 .st-mobile-discord {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 4px;
-  padding: 12px 14px;
-  border-radius: 11px;
-  color: #c4b5fd;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ margin-top: 4px;
+ padding: 12px 14px;
+ border-radius: 11px;
+ color: #9db9ff;
+ font-size: 14px;
+ font-weight: 600;
+ text-decoration: none;
 }
 
 .st-mobile-discord svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
+ width: 18px;
+ height: 18px;
+ flex: none;
 }
 
 .st-mobile-discord:hover {
-  background: rgba(88, 101, 242, .16);
-  color: #fff;
+ background: rgba(88, 101, 242, .16);
+ color: #fff;
 }
 
 /* ------------------------------------------------------------ language switch */
 
 .st-lang {
-  display: inline-flex;
-  align-items: center;
-  height: 30px;
-  padding: 0;
-  border: 1px solid rgba(242, 244, 255, .14);
-  border-radius: 999px;
-  background: rgba(242, 244, 255, .04);
-  overflow: hidden;
-  flex: none;
+ display: inline-flex;
+ align-items: center;
+ height: 30px;
+ padding: 0;
+ border: 1px solid rgba(241, 242, 244, .14);
+ border-radius: 999px;
+ background: rgba(241, 242, 244, .04);
+ overflow: hidden;
+ flex: none;
 }
 
 .st-lang button {
-  height: 100%;
-  padding: 0 9px;
-  border: 0;
-  background: none;
-  color: #a5a3c2;
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .04em;
-  cursor: pointer;
-  transition: background .15s ease, color .15s ease;
+ height: 100%;
+ padding: 0 9px;
+ border: 0;
+ background: none;
+ color: #9a9ea7;
+ font-family: inherit;
+ font-size: 11px;
+ font-weight: 700;
+ letter-spacing: .04em;
+ cursor: pointer;
+ transition: background .15s ease, color .15s ease;
 }
 
 .st-lang button:hover {
-  color: #fff;
+ color: #fff;
 }
 
 .st-lang button[aria-pressed="true"] {
-  background: rgba(139, 92, 246, .32);
-  color: #fff;
+ background: rgba(91, 140, 255, .32);
+ color: #fff;
 }
 
 /* ------------------------------------------------------------ mobile nav extras */
 
 .st-mobile-account {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 6px 0 2px;
-  padding: 11px 12px;
-  border: 1px solid rgba(242, 244, 255, .1);
-  border-radius: 13px;
-  background: rgba(242, 244, 255, .04);
-  color: #f2f4ff;
-  text-decoration: none;
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ margin: 6px 0 2px;
+ padding: 11px 12px;
+ border: 1px solid rgba(241, 242, 244, .1);
+ border-radius: 13px;
+ background: rgba(241, 242, 244, .04);
+ color: #f1f2f4;
+ text-decoration: none;
 }
 
 .st-mobile-account .st-avatar {
-  width: 34px;
-  height: 34px;
+ width: 34px;
+ height: 34px;
 }
 
 .st-mobile-account-text {
-  min-width: 0;
-  flex: 1;
+ min-width: 0;
+ flex: 1;
 }
 
 .st-mobile-account-text strong {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 13px;
+ display: block;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ white-space: nowrap;
+ font-size: 13px;
 }
 
 .st-mobile-account-text span {
-  display: block;
-  margin-top: 2px;
-  color: #a5a3c2;
-  font-size: 11.5px;
+ display: block;
+ margin-top: 2px;
+ color: #9a9ea7;
+ font-size: 11.5px;
 }
 
 /* ------------------------------------------------------------ small screens */
 
 @media (max-width: 900px) {
-  .st-account-name {
-    display: none;
-  }
+ .st-account-name {
+ display: none;
+ }
 
-  .st-account-btn {
-    padding: 0 8px 0 4px;
-  }
+ .st-account-btn {
+ padding: 0 8px 0 4px;
+ }
 }
 
 @media (max-width: 720px) {
-  .st-discord {
-    display: none;
-  }
+ .st-discord {
+ display: none;
+ }
 }
 
 @media (max-width: 640px) {
-  .st-lang {
-    display: none;
-  }
+ .st-lang {
+ display: none;
+ }
 
-  .st-menu {
-    position: fixed;
-    top: auto;
-    right: 12px;
-    left: 12px;
-    bottom: 12px;
-    width: auto;
-  }
+ .st-menu {
+ position: fixed;
+ top: auto;
+ right: 12px;
+ left: 12px;
+ bottom: 12px;
+ width: auto;
+ }
 }
 
 /* Thai copy runs slightly wider than English at the same size. */
 html[lang="th"] .st-account-name {
-  max-width: 132px;
-  font-size: 12px;
+ max-width: 132px;
+ font-size: 12px;
 }
 
 /* ------------------------------------------------------------ Thai type */
 
 /* Manrope has no Thai glyphs, so Thai copy falls back to the system font.
-   Noto Sans Thai keeps the two languages visually consistent. */
+ Noto Sans Thai keeps the two languages visually consistent. */
 html[lang="th"] body,
 html[lang="th"] button,
 html[lang="th"] input,
 html[lang="th"] select,
 html[lang="th"] textarea {
-  font-family: 'Noto Sans Thai', 'Manrope', system-ui, sans-serif;
+ font-family: 'Noto Sans Thai', 'Manrope', system-ui, sans-serif;
 }
 
 /* Thai does not use the wide tracking the English labels rely on, and its
-   stacked vowels need more line height than Latin text. */
+ stacked vowels need more line height than Latin text. */
 html[lang="th"] :is(h1, h2, h3, h4, h5, h6, p, li, a, button, span, strong,
-    small, label, legend, dt, dd, figcaption, td, th, code, kbd) {
-  letter-spacing: normal;
+ small, label, legend, dt, dd, figcaption, td, th, code, kbd) {
+ letter-spacing: normal;
 }
 
 html[lang="th"] p,
 html[lang="th"] li,
 html[lang="th"] dd {
-  line-height: 1.85;
+ line-height: 1.85;
 }
 
 html[lang="th"] h1,
 html[lang="th"] h2,
 html[lang="th"] h3 {
-  line-height: 1.35;
+ line-height: 1.35;
 }
 
 /* The display headings are sized for tight English copy with a 0.91 line
-   height. Thai stacks vowels above and below the baseline, so those sizes
-   overflow and the lines collide. Scale them down and open them up. */
+ height. Thai stacks vowels above and below the baseline, so those sizes
+ overflow and the lines collide. Scale them down and open them up. */
 html[lang="th"] .hero h1 {
-  font-size: clamp(34px, 4.2vw, 62px);
-  line-height: 1.28;
+ font-size: clamp(34px, 4.2vw, 62px);
+ line-height: 1.28;
 }
 
 html[lang="th"] :is(.tool-copy h2, .faq-heading h2, .principles-intro h2) {
-  font-size: clamp(28px, 3.2vw, 46px);
-  line-height: 1.32;
+ font-size: clamp(28px, 3.2vw, 46px);
+ line-height: 1.32;
 }
 
 html[lang="th"] :is(.pro-hero h1) {
-  font-size: clamp(30px, 3.8vw, 54px);
-  line-height: 1.3;
+ font-size: clamp(30px, 3.8vw, 54px);
+ line-height: 1.3;
 }
 
 html[lang="th"] :is(.trial-copy h2, .buy-card h2) {
-  font-size: clamp(26px, 3vw, 44px);
-  line-height: 1.32;
+ font-size: clamp(26px, 3vw, 44px);
+ line-height: 1.32;
 }
 
 html[lang="th"] :is(.legal-main h1) {
-  font-size: clamp(28px, 3.6vw, 44px);
-  line-height: 1.3;
+ font-size: clamp(28px, 3.6vw, 44px);
+ line-height: 1.3;
 }
 
 html[lang="th"] :is(.principle-card h3) {
-  font-size: clamp(19px, 2vw, 28px);
-  line-height: 1.4;
+ font-size: clamp(19px, 2vw, 28px);
+ line-height: 1.4;
 }
 
 html[lang="th"] :is(.server-strip strong) {
-  font-size: clamp(19px, 2.2vw, 30px);
-  line-height: 1.35;
+ font-size: clamp(19px, 2.2vw, 30px);
+ line-height: 1.35;
 }
 
 /* Price figures keep their impact but need a little more room. */
 html[lang="th"] :is(.price-line strong, .buy-price) {
-  font-size: clamp(38px, 4.6vw, 58px);
-  line-height: 1.15;
+ font-size: clamp(38px, 4.6vw, 58px);
+ line-height: 1.15;
 }
 
 /* Thai has no word spaces, so long words must be allowed to break. */
 html[lang="th"] :is(h1, h2, h3, h4, p, li, dd, figcaption) {
-  overflow-wrap: break-word;
+ overflow-wrap: break-word;
 }
 
 /* ------------------------------------------------------------ anchors */
 
 /* The top bar is sticky, so in-page links need room above the heading. */
 [id] {
-  scroll-margin-top: 96px;
+ scroll-margin-top: 96px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+ html {
+ scroll-behavior: smooth;
+ }
 }

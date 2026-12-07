@@ -1,0 +1,981 @@
+/* ============================================================
+   FerNode — one theme for every page.
+
+   Loaded last, after style.css, shop.css, site.css, pro.css,
+   ranks.css and cosmetics.css. Those files were written one page
+   at a time and drifted into four different looks: violet shop,
+   gold rank store, lavender cosmetics, blue landing. This file
+   pulls them back onto one system.
+
+   Rules this file enforces:
+     - one neutral ground, no purple tint
+     - one accent colour, used sparingly
+     - no gradient buttons, no gradient text, no glow shadows
+     - no frosted glass (backdrop-filter)
+     - one radius scale: 10px cards, 8px controls
+     - one display face: Manrope, with Noto Sans Thai for Thai
+     - no decorative orbit rings, floating emoji or marquees
+   ============================================================ */
+
+/* ------------------------------------------------------------ tokens */
+
+.shop-page,
+.ranks-page,
+.cosmetics-page {
+  --bg: #0a0b0d;
+  --panel: #101216;
+  --panel-2: #15181d;
+  --panel-3: #1b1f26;
+  --text: #f1f2f4;
+  --muted: #9a9ea7;
+  --muted-strong: #c3c7cf;
+  --line: rgba(255, 255, 255, .09);
+  --line-strong: rgba(255, 255, 255, .16);
+  --accent: #5b8cff;
+  --accent-soft: rgba(91, 140, 255, .13);
+  --green: #63d29a;
+  --warn-ink: #f2c078;
+  --warn-line: rgba(242, 192, 120, .3);
+  --warn-bg: rgba(242, 192, 120, .09);
+
+  --shop-bg: var(--bg);
+  --shop-card: var(--panel);
+  --shop-card-2: var(--panel-2);
+  --shop-ink: var(--text);
+  --shop-muted: var(--muted);
+  --shop-accent: var(--accent);
+  --shop-accent-bright: #7ba4ff;
+  --shop-accent-soft: var(--accent-soft);
+  --shop-radius: 10px;
+
+  --site-card: var(--panel);
+  --site-card-2: var(--panel-2);
+  --site-purple: var(--accent);
+  --site-violet: var(--accent);
+  --site-lilac: #9db9ff;
+  --site-glow: transparent;
+
+  --rank-bg: var(--bg);
+  --rank-panel: var(--panel);
+  --rank-line: var(--line);
+  --rank-muted: var(--muted);
+  --rank-text: var(--text);
+  --rank-gold: #e0b155;
+  --rank-green: var(--green);
+  --rank-blue: var(--accent);
+  --rank-orange: #e28a63;
+
+  --cos-panel: var(--panel);
+  --cos-line: var(--line);
+  --cos-accent: var(--accent);
+  --cos-accent-soft: var(--accent-soft);
+
+  --font-display: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Thai needs a face that actually has the glyphs; Manrope does not. The
+   language toggle writes lang="th" onto <html>, so target that. */
+html[lang='th'] .shop-page,
+html[lang='th'] .ranks-page,
+html[lang='th'] .cosmetics-page,
+body.lang-th {
+  --font-display: 'Noto Sans Thai', 'Manrope', system-ui, sans-serif;
+  --font-sans: 'Noto Sans Thai', 'Manrope', system-ui, sans-serif;
+}
+
+/* ------------------------------------------------------------ ground */
+
+.shop-page,
+.ranks-page,
+.cosmetics-page {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.shop-page .site-shell,
+.ranks-page .site-shell,
+.cosmetics-page .site-shell,
+.shop-page .site-shell::before,
+.shop-page .site-shell::after {
+  background: none;
+}
+
+/* The old pages each painted a radial violet bloom behind the content. */
+.ranks-hero-glow,
+.cos-hero-ring,
+.hero-orbit,
+.hero-particle,
+.cos-float,
+.shop-marquee {
+  display: none !important;
+}
+
+/* Decorative blueprint grid, purple bloom and gold wash behind the hero. */
+.ranks-hero::before,
+.ranks-hero::after,
+.cosmetics-page .ranks-hero::before,
+.cosmetics-page .ranks-hero::after {
+  display: none !important;
+}
+
+.ranks-hero,
+.cosmetics-page .ranks-hero,
+.ranks-page .ranks-hero {
+  background: none;
+}
+
+.shop-page .site-shell::before,
+.shop-page .site-shell::after {
+  background: none;
+  display: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ------------------------------------------------------------ type */
+
+.shop-page h1,
+.shop-page h2,
+.shop-page h3,
+.shop-page h4,
+.shop-page .brand,
+.shop-page .shop-brand-text strong,
+.ranks-page h1,
+.ranks-page h2,
+.ranks-page h3,
+.cosmetics-page h1,
+.cosmetics-page h2,
+.cosmetics-page h3 {
+  font-family: var(--font-display);
+  letter-spacing: -.022em;
+  font-weight: 700;
+}
+
+/* Gradient text was the loudest "made by a generator" signal on the
+   landing page and the rank hero. Solid ink instead. */
+.shop-page [class*='gradient'],
+.shop-page h1 em,
+.shop-page .hero-copy h1 span,
+.ranks-page h1 em,
+.cosmetics-page h1 em {
+  background: none !important;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: var(--accent);
+}
+
+/* Keep headings inside a readable measure and stop the 4-line wraps. */
+.shop-page h1,
+.ranks-page h1,
+.cosmetics-page h1 {
+  font-size: clamp(2.1rem, 4.2vw, 3.5rem);
+  line-height: 1.06;
+  max-width: 20ch;
+}
+
+.ranks-page h1,
+.cosmetics-page h1 {
+  max-width: 24ch;
+}
+
+/* ------------------------------------------------------------ surfaces */
+
+.shop-page .shop-card,
+.shop-page .site-card,
+.shop-page .cos-card,
+.shop-page .shop-product,
+.ranks-page .rank-card,
+.cosmetics-page .cos-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+/* Frosted glass reads as a template default; use flat panels. */
+.shop-page [class*='glass'],
+.shop-page .shop-topbar,
+.ranks-page .ranks-card,
+.cosmetics-page .cos-card {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ------------------------------------------------------------ controls */
+
+.shop-page .primary-cta,
+.shop-page .shop-btn,
+.shop-page .shop-btn-primary,
+.shop-page .cos-buy,
+.shop-page .cos-dialog-buy,
+.ranks-page .ranks-btn-primary,
+.cosmetics-page .ranks-btn-primary {
+  background: var(--accent);
+  background-image: none;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  box-shadow: none;
+  color: #fff;
+  font-weight: 700;
+}
+
+.shop-page .primary-cta:hover,
+.shop-page .shop-btn-primary:hover,
+.shop-page .cos-buy:hover,
+.shop-page .cos-dialog-buy:hover,
+.ranks-page .ranks-btn-primary:hover,
+.cosmetics-page .ranks-btn-primary:hover {
+  background: #7ba4ff;
+  border-color: #7ba4ff;
+}
+
+.shop-page .text-cta,
+.shop-page .shop-btn-ghost,
+.shop-page .cos-dialog-close,
+.ranks-page .ranks-btn-ghost,
+.cosmetics-page .ranks-btn-ghost {
+  background: transparent;
+  background-image: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  box-shadow: none;
+  color: var(--text);
+}
+
+.shop-page .text-cta:hover,
+.shop-page .shop-btn-ghost:hover,
+.ranks-page .ranks-btn-ghost:hover,
+.cosmetics-page .ranks-btn-ghost:hover {
+  background: var(--panel-2);
+  border-color: var(--muted);
+}
+
+/* Pills everywhere was another template tell. Keep them only for
+   short status badges, square off everything that is a button. */
+.shop-page button:not(.cos-filter),
+.shop-page .primary-cta,
+.shop-page .text-cta,
+.shop-page .shop-btn,
+.shop-page .shop-signin-btn,
+.ranks-page .ranks-btn,
+.cosmetics-page .ranks-btn {
+  border-radius: 8px;
+}
+
+/* ------------------------------------------------------------ radius */
+
+.shop-page .shop-brand-avatar,
+.shop-page .shop-cart-btn,
+.shop-page .shop-search-btn,
+.shop-page .shop-menu-btn {
+  border-radius: 8px;
+}
+
+.shop-page .cos-card,
+.shop-page .cos-slot,
+.shop-page .shop-product-art {
+  border-radius: 10px;
+}
+
+/* ------------------------------------------------------------ nav */
+
+.shop-page .shop-topbar,
+.ranks-page .shop-topbar,
+.cosmetics-page .shop-topbar {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.shop-page .shop-nav a,
+.ranks-page .shop-nav a,
+.cosmetics-page .shop-nav a {
+  border-radius: 6px;
+}
+
+.shop-page .shop-nav a[aria-current='page'],
+.ranks-page .shop-nav a[aria-current='page'],
+.cosmetics-page .shop-nav a[aria-current='page'] {
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.shop-page .shop-signin-btn {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: #fff;
+  border-radius: 8px;
+}
+
+.shop-page .shop-signin-btn:hover {
+  background: #7ba4ff;
+}
+
+/* ------------------------------------------------------------ hero */
+
+/* The rank and cosmetics heroes had a decorative right column: orbit
+   rings, floating emoji, a glow. None of it carried information, so
+   the hero is now one column of type. */
+.ranks-page .ranks-hero-grid,
+.cosmetics-page .ranks-hero-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 0;
+}
+
+.ranks-page .ranks-hero-art,
+.cosmetics-page .cos-hero-art {
+  display: none !important;
+}
+
+.ranks-page .ranks-hero,
+.cosmetics-page .ranks-hero {
+  padding-block: clamp(72px, 12vh, 148px) clamp(56px, 9vh, 110px);
+  border-bottom: 1px solid var(--line);
+}
+
+.ranks-page .ranks-hero-copy,
+.cosmetics-page .ranks-hero-copy {
+  max-width: 46rem;
+}
+
+.ranks-page .ranks-hero-copy p,
+.cosmetics-page .ranks-hero-copy p {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.15vw, 1.12rem);
+  max-width: 46ch;
+}
+
+/* ------------------------------------------------------------ motion */
+
+/* Every section used to fade up as it scrolled into view. That reads as a
+   template default, and it means a page with broken JS shows nothing at
+   all. Content is simply present; hover is the only motion. */
+.js .reveal,
+.js .reveal.is-visible,
+.ranks-page .reveal,
+.ranks-page .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* Hover still answers the pointer, which is the part that helps. */
+.shop-page .plugin-card:hover,
+.shop-page .cos-card:hover,
+.shop-page .shop-product:hover,
+.ranks-page .rank-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.shop-page .eyebrow,
+.ranks-page .ranks-eyebrow,
+.cosmetics-page .ranks-eyebrow {
+  color: var(--muted);
+  letter-spacing: .14em;
+}
+
+.shop-page .eyebrow span,
+.ranks-page .ranks-eyebrow i {
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.shop-page .site-footer,
+.ranks-page .site-footer,
+.cosmetics-page .site-footer {
+  border-top: 1px solid var(--line);
+}
+
+.shop-page .brand-mark,
+.ranks-page .brand-mark,
+.cosmetics-page .brand-mark {
+  background: var(--accent);
+  background-image: none;
+  box-shadow: none;
+  border-radius: 8px;
+}
+
+/* ------------------------------------------------------------ leftover panels */
+
+/* A few boxes still stack an accent bloom over a tinted gradient. They are
+   informational panels, not heroes, so they get the same flat surface as
+   everything else. */
+.home-page .tool-section,
+.home-page .server-strip,
+.home-page .thai-pack,
+.pro-page .price-card,
+.pro-page .buy-card,
+.pro-page .plan-card.is-featured,
+.pro-page .download-card,
+.legal-page .legal-content {
+  background: var(--panel);
+  background-image: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.home-page .tool-section,
+.home-page .server-strip {
+  padding: clamp(22px, 3vw, 34px);
+}
+
+.home-page .gallery-meta {
+  background: linear-gradient(0deg, var(--bg) 0%, rgba(10, 11, 13, .1) 100%);
+}
+
+/* The hero photo sits behind a dark scrim; keep it neutral instead of blue. */
+.home-page .hero-art::after {
+  background:
+    linear-gradient(90deg, rgba(10, 11, 13, .96) 0%, rgba(10, 11, 13, .82) 32%, rgba(10, 11, 13, .3) 62%, rgba(10, 11, 13, .12) 100%),
+    linear-gradient(0deg, rgba(10, 11, 13, .7), transparent 54%);
+}
+
+.shop-page .site-shell,
+.home-page .site-shell {
+  background: var(--bg);
+}
+
+/* ------------------------------------------------------------ ranks page fixes */
+
+/* style.css gives .faq-section a two-column landing layout. The ranks page
+   already nests its own two-column .faq-grid inside that section, so the
+   inner grid was placed in a .7fr column and collapsed to ~460px. */
+.ranks-page .faq-section {
+  display: block;
+  gap: 0;
+}
+
+.ranks-page .faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.ranks-page .faq-list details {
+  background: var(--panel);
+  border-color: var(--line);
+  border-radius: 10px;
+}
+
+.ranks-page .faq-list details[open] {
+  background: var(--panel-2);
+  border-color: var(--line-strong);
+}
+
+.ranks-page .faq-list summary::after {
+  color: var(--muted);
+}
+
+/* The closing CTA was a gold bloom on a purple gradient. */
+.ranks-page .ranks-cta-inner {
+  background: var(--panel);
+  background-image: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  .ranks-page .faq-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+/* ------------------------------------------------------------ no glow */
+
+/* Coloured drop shadows under buttons and glowing dots were the other
+   leftover tell. Ink and border do the work instead. */
+.shop-page .shop-signin-btn,
+.shop-page .primary-cta,
+.shop-page .shop-btn,
+.shop-page .shop-btn-primary,
+.shop-page .download-button,
+.shop-page .cos-buy,
+.ranks-page .ranks-btn,
+.ranks-page .ranks-btn-primary,
+.cosmetics-page .ranks-btn,
+.cosmetics-page .ranks-btn-primary,
+.shop-page .brand-mark,
+.ranks-page .brand-mark,
+.cosmetics-page .brand-mark,
+.shop-page .eyebrow span,
+.ranks-page .ranks-eyebrow i,
+.cosmetics-page .ranks-eyebrow i,
+.ranks-page .rank-badge,
+.ranks-page .rank-card .rank-icon {
+  box-shadow: none;
+}
+
+.ranks-page .ranks-eyebrow i,
+.cosmetics-page .ranks-eyebrow i,
+.shop-page .eyebrow span {
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* ------------------------------------------------------------ pro page */
+
+/* The Pro hero painted two large blue blooms behind the copy. */
+.pro-page .pro-hero::before,
+.pro-page .pro-hero::after {
+  display: none;
+}
+
+/* And its headline used a white-to-blue gradient fill. */
+.pro-page .pro-hero h1 span,
+.pro-page .price-card h2 span,
+.pro-page h1 span,
+.pro-page h2 span {
+  background: none;
+  background-image: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: var(--accent);
+}
+
+.pro-page .price-card,
+.pro-page .buy-card,
+.pro-page .download-card,
+.pro-page .plan-card,
+.pro-page .plan-card.is-featured,
+.pro-page .compare-table,
+.pro-page .trial-card {
+  background: var(--panel);
+  background-image: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.pro-page .price-card {
+  border-color: var(--line-strong);
+}
+
+/* Price figures were set in a rounded display face at 4rem; keep them
+   plain and let the number carry the weight. */
+.pro-page .price-amount,
+.pro-page .price-card .price {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -.03em;
+}
+
+/* ------------------------------------------------------------ cosmetics */
+
+/* Gold gradient buy buttons, a lavender gradient on the active filter and a
+   violet bloom on each card. All of it becomes one accent and one surface. */
+.cos-card,
+.cos-card-preview,
+.cos-slot,
+.cos-balance,
+.cos-status,
+.cos-dialog,
+.cos-dialog-preview,
+.cos-field {
+  background: var(--panel);
+  background-image: none;
+  border-color: var(--line);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.cos-card-preview,
+.cos-dialog-preview,
+.cos-field {
+  background: var(--panel-2);
+}
+
+.cos-filter {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.cos-filter:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.cos-filter.is-active {
+  background: var(--accent);
+  background-image: none;
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.cos-buy,
+.cos-dialog-buy {
+  background: var(--accent);
+  background-image: none;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.cos-buy:hover,
+.cos-dialog-buy:hover {
+  background: #7ba4ff;
+  border-color: #7ba4ff;
+}
+
+.cos-buy.is-short,
+.cos-buy:disabled {
+  background: var(--panel-2);
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.cos-slot {
+  border-radius: 6px;
+  font-size: .64rem;
+  letter-spacing: .1em;
+}
+
+.cos-slot-hat { color: #e0b155; background: rgba(224, 177, 85, .12); }
+.cos-slot-trail { color: #63d29a; background: rgba(99, 210, 154, .12); }
+.cos-slot-aura { color: #7ba4ff; background: rgba(123, 164, 255, .13); }
+.cos-slot-prefix { color: #9db9ff; background: rgba(157, 185, 255, .12); }
+.cos-slot-join { color: #e28a63; background: rgba(226, 138, 99, .12); }
+
+.cos-dialog {
+  border-radius: 12px;
+}
+
+.cos-dialog::backdrop {
+  background: rgba(6, 7, 9, .74);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* The ranks "pay" band is reused on the cosmetics page for the how-it-works
+   steps; strip the gold bloom so it reads as one continuous page. */
+.pay-section {
+  background: var(--bg);
+  background-image: none;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Step numbers were gold rings with a glow. */
+.pay-steps li::before,
+.pay-step-number,
+.pay-step span {
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------ strips */
+
+/* The bundle and Pro strips ended in white pill buttons, which read as a
+   different product from everything around them. */
+.home-page .bundle-download {
+  background: var(--panel-2);
+  background-image: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  box-shadow: none;
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.home-page .bundle-download:hover {
+  background: var(--panel-3);
+  border-color: var(--muted);
+  color: #fff;
+}
+
+.home-page .server-strip,
+.home-page .pro-strip {
+  background: var(--panel);
+  background-image: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+/* Decorative outline numerals in the principle cards. */
+.home-page .principle-card .principle-index,
+.home-page .principle-card [class*='index'] {
+  color: var(--line-strong);
+}
+
+/* ------------------------------------------------------------ rank cards */
+
+/* The Elite card carried a rotated diagonal ribbon that clipped across the
+   card content on narrow widths. A plain badge above the emblem says the
+   same thing without the collision. */
+.ranks-page .rank-popular {
+  position: static;
+  order: -1;
+  align-self: flex-start;
+  width: auto;
+  margin: 0 0 16px;
+  padding: 4px 9px;
+  transform: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--panel-2);
+  background-image: none;
+  color: var(--text);
+  font-family: var(--font-mono, monospace);
+  font-size: .62rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* Cards had a 3px colour bar across the top and a hover glow; keep the bar,
+   drop the glow. */
+.ranks-page .rank-card {
+  background: var(--panel);
+  background-image: none;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.ranks-page .rank-card:hover {
+  box-shadow: none;
+  border-color: var(--line-strong);
+}
+
+.ranks-page .rank-card::before {
+  height: 2px;
+}
+
+/* Price figures and buy buttons inherited the rank colour as a filled pill. */
+.ranks-page .rank-buy {
+  border-radius: 8px;
+  box-shadow: none;
+  font-weight: 700;
+}
+
+.ranks-page .rank-card h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+
+/* Rank emblem tiles were large rounded squares with a tinted glow. */
+.ranks-page .rank-emblem {
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------ ranks: gold */
+
+/* The rank store was built on a warm gold accent, which fought the blue used
+   everywhere else. Gold stays only as the Legend rank colour; chrome is
+   neutral. */
+.ranks-page .pay-step-number {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: var(--muted);
+}
+
+.ranks-page .pay-steps li:not(:last-child)::before {
+  background: var(--line);
+}
+
+.ranks-page .pay-card {
+  background: var(--panel);
+  background-image: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.ranks-page .copy-pay {
+  background: var(--panel-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  color: var(--text);
+}
+
+.ranks-page .copy-pay:hover {
+  background: var(--panel-3);
+  border-color: var(--muted);
+}
+
+.ranks-page .pay-card .promptpay-number,
+.ranks-page .pay-card [class*='number'] {
+  color: var(--text);
+}
+
+.ranks-page .copy-toast {
+  background: var(--panel-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  color: var(--text);
+  box-shadow: none;
+}
+
+/* Section dividers inside the store. */
+.ranks-page .ranks-section,
+.ranks-page .pay-section,
+.ranks-page .faq-section,
+.ranks-page .ranks-cta {
+  background: var(--bg);
+  background-image: none;
+  border-color: var(--line);
+}
+
+/* The badge sits in a reserved strip at the top of every card, so the three
+   cards keep their emblems on one line whether or not they carry a label. */
+.ranks-page .rank-card {
+  padding-top: 54px;
+}
+
+.ranks-page .rank-popular {
+  position: absolute;
+  top: 18px;
+  left: 26px;
+  /* ranks.css anchors the old ribbon with right: -34px, which stretched this
+     badge across the whole card once it stopped being rotated. */
+  right: auto;
+  order: 0;
+  margin: 0;
+  text-align: left;
+}
+
+@media (max-width: 620px) {
+  .ranks-page .rank-card {
+    padding-top: 48px;
+  }
+
+  .ranks-page .rank-popular {
+    top: 15px;
+    left: 20px;
+  }
+}
+
+/* ------------------------------------------------------------ collections */
+
+/* Four collection cards in a three-column grid left an orphan on row two.
+   Two rows of two reads as a deliberate set. */
+.shop-page .shop-collection-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.shop-page .shop-collection-card {
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.shop-page .shop-collection-card:hover {
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+
+.shop-page .shop-collection-arrow {
+  border-radius: 8px;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgba(10, 11, 13, .68);
+}
+
+.shop-page .shop-collection-copy small {
+  color: var(--muted);
+}
+
+.shop-page .shop-collection-copy span {
+  color: var(--muted-strong);
+}
+
+@media (max-width: 640px) {
+  .shop-page .shop-collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+}
+
+/* ------------------------------------------------------------ last glows */
+
+/* A 3px accent ring around a 32px avatar is a halo, not a border. */
+.shop-page .shop-brand-avatar {
+  border: 1px solid var(--line-strong);
+  box-shadow: none;
+}
+
+.shop-page .site-footer .brand-mark,
+.shop-page .brand-mark {
+  box-shadow: none;
+}
+
+/* Small floating labels sat on frosted glass. Flat tint instead. */
+.shop-page .plugin-number,
+.shop-page .plugin-state,
+.shop-page .plugin-media-icon,
+.shop-page .plugin-demo-label,
+.shop-page .shop-badge,
+.shop-page .shop-card-quick,
+.shop-page .shop-media-label {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.shop-page .shop-badge {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--muted-strong);
+}
+
+.shop-page .shop-card-quick {
+  background: rgba(10, 11, 13, .72);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.shop-page .shop-search-dialog::backdrop {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgba(6, 7, 9, .72);
+}
+
+/* The live-status dot keeps its colour but loses the halo. */
+.home-page .plugin-state.is-online::before,
+.home-page .plugin-state .dot,
+.shop-page .plugin-state::before {
+  box-shadow: none;
+}
+
+/* The compatibility dot is a status light, not a decoration. */
+.home-page .plugin-state i {
+  box-shadow: none;
+  background: var(--green);
+}
+
+/* The demo console header dot. Same treatment as every other status light. */
+.home-page .console > strong i {
+  box-shadow: none;
+  background: var(--green);
+}
