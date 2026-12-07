@@ -332,6 +332,16 @@
  height: 34px;
 }
 
+/* icon() builds an SVG with a viewBox but no width or height, so without a
+   rule here the chevron falls back to its intrinsic 300x150 and stretches the
+   whole row into a panel. Size it like every other nav glyph. */
+.st-mobile-account svg {
+ width: 16px;
+ height: 16px;
+ flex: none;
+ opacity: .55;
+}
+
 .st-mobile-account-text {
  min-width: 0;
  flex: 1;
