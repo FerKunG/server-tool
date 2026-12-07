@@ -979,3 +979,10 @@ body.lang-th {
   box-shadow: none;
   background: var(--green);
 }
+
+/* Article pages painted a blue bloom behind the masthead. The page ground is
+   one flat colour everywhere else, so it is here too. */
+.guide-page {
+  background: var(--bg);
+  background-image: none;
+}
