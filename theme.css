@@ -663,6 +663,7 @@ body.lang-th {
 .cos-slot-aura { color: #7ba4ff; background: rgba(123, 164, 255, .13); }
 .cos-slot-prefix { color: #9db9ff; background: rgba(157, 185, 255, .12); }
 .cos-slot-join { color: #e28a63; background: rgba(226, 138, 99, .12); }
+.cos-slot-key { color: #c8b273; background: rgba(200, 178, 115, .12); }
 
 .cos-dialog {
   border-radius: 12px;
@@ -879,10 +880,9 @@ body.lang-th {
 
 /* ------------------------------------------------------------ collections */
 
-/* Four collection cards in a three-column grid left an orphan on row two.
-   Two rows of two reads as a deliberate set. */
+/* Six collection cards: three across, two rows, so no card is orphaned. */
 .shop-page .shop-collection-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -909,6 +909,12 @@ body.lang-th {
 
 .shop-page .shop-collection-copy span {
   color: var(--muted-strong);
+}
+
+@media (max-width: 920px) {
+  .shop-page .shop-collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 640px) {
@@ -985,4 +991,26 @@ body.lang-th {
 .guide-page {
   background: var(--bg);
   background-image: none;
+}
+
+/* ------------------------------------------------------------ topbar width */
+
+/* The shop nav grew to eight links. Between 1080px and 1440px the default
+   13px link padding no longer seats brand, nav and actions, so the links
+   tighten a little before the nav collapses to the menu button. */
+@media (max-width: 1439px) and (min-width: 1081px) {
+  .shop-page .shop-nav a {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+}
+
+@media (max-width: 1299px) {
+  .shop-page .shop-nav {
+    display: none;
+  }
+
+  .shop-page .shop-menu-btn {
+    display: grid;
+  }
 }

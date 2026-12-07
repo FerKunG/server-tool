@@ -1,15 +1,20 @@
 /* ============================================================
-   FerNode SMP cosmetics — shared storefront module
+   FerNode SMP store grid — shared storefront module
    ------------------------------------------------------------------
-   One implementation, mounted by two pages:
+   One implementation, mounted by three views:
 
      cosmetics.html   the cosmetics landing page
-     products.html    the same grid inside the main shop, at
+     products.html    the cosmetics grid inside the main shop, at
                       products.html?collection=cosmetics
+     products.html    the crate-key grid, at
+                      products.html?collection=keys
 
    Markup contract (all inside a [data-cos] block):
 
-     [data-cos-filters]  buttons with data-filter="all|hat|trail|prefix|join"
+     data-cos-kind       COSMETIC (default) or CRATE_KEY
+     [data-cos-filters]  buttons with data-filter="all|hat|trail|aura|
+                         prefix|join" for cosmetics, "all|mystery|legend"
+                         for keys
      [data-cos-balance]  the credit pill
      [data-cos-status]   the success / warning banner
      [data-cos-grid]     where the cards go
@@ -28,15 +33,24 @@
   var API = (window.FERNODE_PAYMENTS_API || '').replace(/\/+$/, '');
 
   var SLOTS = {
-    hat: { label: 'Hat', icon: '🎩' },
-    trail: { label: 'Trail', icon: '✨' },
-    aura: { label: 'Aura', icon: '🌀' },
-    prefix: { label: 'Chat prefix', icon: '💬' },
-    join: { label: 'Join message', icon: '🚪' }
+    hat: { en: 'Hat', th: 'หมวก', icon: '🎩' },
+    trail: { en: 'Trail', th: 'เทรล', icon: '✨' },
+    aura: { en: 'Aura', th: 'ออร่า', icon: '🌀' },
+    prefix: { en: 'Chat prefix', th: 'คำนำหน้าแชท', icon: '💬' },
+    join: { en: 'Join message', th: 'ข้อความเข้า', icon: '🚪' }
+  };
+
+  var CRATES = {
+    mystery: { en: 'Mystery crate', th: 'กล่องสุ่ม FerNode', icon: '🎁' },
+    legend: { en: 'Legend crate', th: 'กล่องตำนาน', icon: '🏆' }
   };
 
   function lang() {
     return window.FerI18n && window.FerI18n.lang() === 'th' ? 'th' : 'en';
+  }
+
+  function pick(en, th) {
+    return lang() === 'th' ? th : en;
   }
 
   function money(satang) {
@@ -64,16 +78,48 @@
     return 'game-' + Date.now() + '-' + Math.random().toString(16).slice(2) + Math.random().toString(16).slice(2);
   }
 
+  /** Human label for a product: its cosmetic slot or its crate. */
+  function group(product) {
+    if (product.kind === 'CRATE_KEY') {
+      return CRATES[product.crate] || { en: 'Crate key', th: 'กุญแจกล่อง', icon: '🗝️' };
+    }
+    return SLOTS[product.slot] || { en: product.slot, th: product.slot, icon: '✦' };
+  }
+
   function errorMessage(body, status) {
     var code = body && body.error && body.error.code;
-    if (code === 'INVALID_USERNAME') return 'That username is not valid. Use 3–16 letters, digits or underscores; Bedrock names may start with a dot.';
-    if (code === 'INSUFFICIENT_CREDIT') return 'Not enough credit. Top up on your account page, then try again.';
-    if (code === 'UNKNOWN_GAME_PRODUCT') return 'This cosmetic is no longer sold. Refresh the page.';
-    if (code === 'GAME_DELIVERY_DISABLED') return 'In-game delivery is being configured. Please ask in Discord.';
-    if (code === 'RATE_LIMITED') return 'Too many attempts. Wait a minute and try again.';
-    if (status === 401) return 'Your session expired. Sign in again on the account page.';
+    if (code === 'INVALID_USERNAME') {
+      return pick(
+        'That username is not valid. Use 3–16 letters, digits or underscores; Bedrock names may start with a dot.',
+        'ชื่อผู้ใช้ไม่ถูกต้อง ใช้ตัวอักษร ตัวเลข หรือ _ ยาว 3–16 ตัว และชื่อ Bedrock อาจมีจุดนำหน้าได้'
+      );
+    }
+    if (code === 'INSUFFICIENT_CREDIT') {
+      return pick(
+        'Not enough credit. Top up on your account page, then try again.',
+        'เครดิตไม่พอ เติมเครดิตในหน้าบัญชีแล้วลองใหม่'
+      );
+    }
+    if (code === 'UNKNOWN_GAME_PRODUCT') {
+      return pick('This item is no longer sold. Refresh the page.', 'สินค้านี้เลิกขายแล้ว กรุณารีเฟรชหน้า');
+    }
+    if (code === 'GAME_DELIVERY_DISABLED') {
+      return pick(
+        'In-game delivery is being configured. Please ask in Discord.',
+        'กำลังตั้งค่าระบบส่งของเข้าเกม กรุณาสอบถามใน Discord'
+      );
+    }
+    if (code === 'RATE_LIMITED') {
+      return pick('Too many attempts. Wait a minute and try again.', 'พยายามหลายครั้งเกินไป รอสักครู่แล้วลองใหม่');
+    }
+    if (status === 401) {
+      return pick(
+        'Your session expired. Sign in again on the account page.',
+        'เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่ในหน้าบัญชี'
+      );
+    }
     if (body && body.error && body.error.message) return body.error.message;
-    return 'Purchase failed (' + status + '). Please try again.';
+    return pick('Purchase failed. Please try again.', 'ซื้อไม่สำเร็จ กรุณาลองใหม่') + ' (' + status + ')';
   }
 
   /**
@@ -84,6 +130,9 @@
     if (!block) return false;
     if (block.getAttribute('data-cos-mounted') === '1') return false;
     block.setAttribute('data-cos-mounted', '1');
+
+    var kind = block.getAttribute('data-cos-kind') || 'COSMETIC';
+    var isKeys = kind === 'CRATE_KEY';
 
     var grid = block.querySelector('[data-cos-grid]');
     var statusBox = block.querySelector('[data-cos-status]');
@@ -119,14 +168,14 @@
     function renderBalance() {
       if (!balanceBox) return;
       if (!API) {
-        balanceBox.textContent = 'Store offline';
+        balanceBox.textContent = pick('Store offline', 'ร้านออฟไลน์');
         return;
       }
       if (!account) {
-        balanceBox.textContent = 'Sign in to buy';
+        balanceBox.textContent = pick('Sign in to buy', 'เข้าสู่ระบบเพื่อซื้อ');
         return;
       }
-      balanceBox.textContent = 'Credit ' + money(account.creditSatang);
+      balanceBox.textContent = pick('Credit ', 'เครดิต ') + money(account.creditSatang);
     }
 
     function buyButton(product) {
@@ -134,11 +183,11 @@
       button.type = 'button';
       if (!API) {
         button.disabled = true;
-        button.textContent = 'Store offline';
+        button.textContent = pick('Store offline', 'ร้านออฟไลน์');
         return button;
       }
       if (!account) {
-        button.textContent = 'Sign in to buy';
+        button.textContent = pick('Sign in to buy', 'เข้าสู่ระบบเพื่อซื้อ');
         button.addEventListener('click', function () {
           window.location.href = 'account.html';
         });
@@ -146,8 +195,8 @@
       }
       var affordable = Number(account.creditSatang) >= product.amountSatang;
       button.textContent = affordable
-        ? 'Buy ' + money(product.amountSatang)
-        : 'Need ' + money(product.amountSatang - account.creditSatang) + ' more';
+        ? pick('Buy ', 'ซื้อ ') + money(product.amountSatang)
+        : pick('Need ', 'ต้องใช้ ') + money(product.amountSatang - account.creditSatang) + pick(' more', ' เพิ่ม');
       if (!affordable) {
         button.classList.add('is-short');
         button.addEventListener('click', function () {
@@ -164,12 +213,13 @@
     function card(product) {
       var article = el('article', 'cos-card');
 
-      var preview = el('span', 'cos-card-preview', product.preview || (SLOTS[product.slot] || {}).icon || '✦');
+      var groupInfo = group(product);
+      var preview = el('span', 'cos-card-preview', product.preview || groupInfo.icon || '✦');
       preview.setAttribute('aria-hidden', 'true');
       article.appendChild(preview);
 
-      var slot = el('span', 'cos-slot cos-slot-' + product.slot, (SLOTS[product.slot] || {}).label || product.slot);
-      article.appendChild(slot);
+      var chip = el('span', 'cos-slot ' + (isKeys ? 'cos-slot-key' : 'cos-slot-' + product.slot), pick(groupInfo.en, groupInfo.th));
+      article.appendChild(chip);
 
       article.appendChild(el('h3', null, product.name));
       article.appendChild(el('p', 'cos-card-desc', product.description));
@@ -182,14 +232,18 @@
       return article;
     }
 
+    function matchesFilter(product) {
+      if (filter === 'all') return true;
+      if (isKeys) return product.crate === filter;
+      return product.slot === filter;
+    }
+
     function render() {
       if (!grid) return;
       grid.replaceChildren();
-      var shown = products.filter(function (product) {
-        return filter === 'all' || product.slot === filter;
-      });
+      var shown = products.filter(matchesFilter);
       if (!shown.length) {
-        grid.appendChild(el('p', 'cos-loading', 'No cosmetics in this category yet.'));
+        grid.appendChild(el('p', 'cos-loading', pick('No items in this category yet.', 'ยังไม่มีสินค้าในหมวดนี้')));
       } else {
         shown.forEach(function (product) {
           grid.appendChild(card(product));
@@ -201,21 +255,23 @@
     function openDialog(product) {
       if (!dialog) return;
       current = product;
-      var slot = SLOTS[product.slot] || { label: product.slot, icon: '✦' };
-      if (dialogPreview) dialogPreview.textContent = product.preview || slot.icon;
+      var groupInfo = group(product);
+      if (dialogPreview) dialogPreview.textContent = product.preview || groupInfo.icon;
       if (dialogTitle) dialogTitle.textContent = product.name;
-      if (dialogMeta) dialogMeta.textContent = slot.label + ' · ' + money(product.amountSatang);
+      if (dialogMeta) dialogMeta.textContent = pick(groupInfo.en, groupInfo.th) + ' · ' + money(product.amountSatang);
       if (dialogCredit) {
         dialogCredit.textContent =
-          'Your credit: ' + money(account.creditSatang) +
-          ' · after purchase: ' + money(Math.max(0, account.creditSatang - product.amountSatang));
+          pick('Your credit: ', 'เครดิตของคุณ: ') + money(account.creditSatang) +
+          pick(' · after purchase: ', ' · หลังซื้อ: ') + money(Math.max(0, account.creditSatang - product.amountSatang));
       }
       if (dialogError) {
         dialogError.hidden = true;
         dialogError.textContent = '';
       }
       if (confirmButton) confirmButton.disabled = false;
-      if (confirmLabel) confirmLabel.textContent = 'Pay ' + money(product.amountSatang) + ' with credit';
+      if (confirmLabel) {
+        confirmLabel.textContent = pick('Pay ', 'จ่าย ') + money(product.amountSatang) + pick(' with credit', ' ด้วยเครดิต');
+      }
       if (usernameInput) {
         try {
           var saved = window.localStorage.getItem('fernode.mcname');
@@ -236,12 +292,32 @@
       current = null;
     }
 
+    function successMessage(product, username) {
+      if (product.kind === 'CRATE_KEY') {
+        return pick(
+          'Bought! ' + product.name + ' is queued for ' + username +
+            '. The keys arrive in-game within about 30 seconds — open them with /crate.',
+          'ซื้อแล้ว! ' + product.name + ' ของ ' + username +
+            ' กำลังเข้าคิว ส่งเข้าเกมภายในประมาณ 30 วินาที เปิดด้วย /crate'
+        );
+      }
+      return pick(
+        'Bought! ' + product.name + ' is queued for ' + username +
+          '. It arrives in-game within about 30 seconds — run /cosmetics to equip it.',
+        'ซื้อแล้ว! ' + product.name + ' ของ ' + username +
+          ' กำลังเข้าคิว ส่งเข้าเกมภายในประมาณ 30 วินาที สวมใส่ด้วย /cosmetics'
+      );
+    }
+
     function purchase() {
       if (!current || !account || !usernameInput) return;
       var username = usernameInput.value.trim();
       if (!/^\.?[A-Za-z0-9_]{3,16}$/.test(username)) {
         if (dialogError) {
-          dialogError.textContent = 'Enter a valid Minecraft username. Bedrock names start with a dot.';
+          dialogError.textContent = pick(
+            'Enter a valid Minecraft username. Bedrock names start with a dot.',
+            'กรอกชื่อ Minecraft ให้ถูกต้อง ชื่อ Bedrock จะมีจุดนำหน้า'
+          );
           dialogError.hidden = false;
         }
         usernameInput.focus();
@@ -250,7 +326,7 @@
 
       var bought = current;
       if (confirmButton) confirmButton.disabled = true;
-      if (confirmLabel) confirmLabel.textContent = 'Buying…';
+      if (confirmLabel) confirmLabel.textContent = pick('Buying…', 'กำลังซื้อ…');
       if (dialogError) dialogError.hidden = true;
 
       fetch(API + '/api/account/game/purchase', {
@@ -275,11 +351,7 @@
           renderBalance();
           render();
           closeDialog();
-          setStatus(
-            'Bought! ' + bought.name + ' is queued for ' + username +
-            '. It arrives in-game within about 30 seconds — run /cosmetics to equip it.',
-            false
-          );
+          setStatus(successMessage(bought, username), false);
           if (statusBox && statusBox.scrollIntoView) {
             statusBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
@@ -290,7 +362,9 @@
             dialogError.hidden = false;
           }
           if (confirmButton) confirmButton.disabled = false;
-          if (confirmLabel) confirmLabel.textContent = 'Pay ' + money(bought.amountSatang) + ' with credit';
+          if (confirmLabel) {
+            confirmLabel.textContent = pick('Pay ', 'จ่าย ') + money(bought.amountSatang) + pick(' with credit', ' ด้วยเครดิต');
+          }
         });
     }
 
@@ -327,7 +401,18 @@
     });
 
     if (!API) {
-      setStatus('Online buying is offline right now. You can still buy cosmetics in-game with /cosmetics.', true);
+      setStatus(
+        isKeys
+          ? pick(
+              'Online buying is offline right now. You can still buy keys in-game with /crate buy.',
+              'ระบบซื้อออนไลน์ปิดอยู่ชั่วคราว คุณยังซื้อกุญแจในเกมด้วย /crate buy ได้'
+            )
+          : pick(
+              'Online buying is offline right now. You can still buy cosmetics in-game with /cosmetics.',
+              'ระบบซื้อออนไลน์ปิดอยู่ชั่วคราว คุณยังซื้อคอสเมติกในเกมด้วย /cosmetics ได้'
+            ),
+        true
+      );
       renderBalance();
       render();
       return true;
@@ -347,15 +432,35 @@
       .then(function (results) {
         var catalogue = results[0] || {};
         account = results[1] ? results[1].account : null;
-        products = Array.isArray(catalogue.products) ? catalogue.products : [];
+        var all = Array.isArray(catalogue.products) ? catalogue.products : [];
+        products = all.filter(function (product) {
+          return (product.kind || 'COSMETIC') === kind;
+        });
         renderBalance();
         if (catalogue.delivery === 'disabled') {
-          setStatus('In-game delivery is being configured. Please check back soon or ask in Discord.', true);
+          setStatus(
+            pick(
+              'In-game delivery is being configured. Please check back soon or ask in Discord.',
+              'กำลังตั้งค่าระบบส่งของเข้าเกม กรุณากลับมาใหม่ภายหลังหรือสอบถามใน Discord'
+            ),
+            true
+          );
         }
         render();
       })
       .catch(function () {
-        setStatus('Could not load the cosmetics catalogue. Check your connection and refresh.', true);
+        setStatus(
+          isKeys
+            ? pick(
+                'Could not load the keys catalogue. Check your connection and refresh.',
+                'โหลดรายการกุญแจไม่ได้ กรุณาตรวจการเชื่อมต่อแล้วรีเฟรช'
+              )
+            : pick(
+                'Could not load the cosmetics catalogue. Check your connection and refresh.',
+                'โหลดรายการคอสเมติกไม่ได้ กรุณาตรวจการเชื่อมต่อแล้วรีเฟรช'
+              ),
+          true
+        );
         renderBalance();
         if (grid) grid.replaceChildren();
       });
@@ -365,7 +470,7 @@
 
   /**
    * Mounts every visible [data-cos] block on the page. A block that a page
-   * reveals later (products.html?collection=cosmetics) is mounted by that page
+   * reveals later (products.html?collection=...) is mounted by that page
    * instead, so nothing is fetched for a grid the visitor never opens.
    */
   function autoMount() {

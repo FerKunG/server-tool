@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="site.css?v=1.1.0">
 <link rel="stylesheet" href="nav.css?v=1.1.0">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=1.0.0">
+<link rel="stylesheet" href="theme.css?v=1.1.0">
 </head>
 <body class="shop-page">
 
@@ -71,6 +71,7 @@
     <a href="products.html?collection=licences">Licences</a>
     <a href="pro.html">Pro</a>
     <a href="ranks.html">SMP ranks</a>
+    <a href="products.html?collection=keys">Crate keys</a>
     <a href="cosmetics.html">Cosmetics</a>
     <a href="index.html#plugins">Plugins</a>
     <a href="guides/index.html">Guides</a>
@@ -97,6 +98,7 @@
   <nav class="shop-mobile-nav" id="mobile-nav" aria-label="Shop mobile navigation" hidden>
     <a href="products.html">Shop all</a>
     <a href="products.html?collection=licences">Pro licences</a>
+    <a href="products.html?collection=keys">Crate keys</a>
     <a href="pro.html">Server Tool Pro</a>
     <a href="ranks.html">SMP ranks</a>
     <a href="cosmetics.html">SMP cosmetics</a>
@@ -181,7 +183,7 @@
           <span class="shop-eyebrow">Collections</span>
           <h2 id="collections-title">Start where you need.</h2>
         </div>
-        <p>Everything here is digital: a licence key in your browser, a cosmetic for the SMP, a guide for the app, or an order to track.</p>
+        <p>Everything here is digital: a licence key in your browser, a cosmetic or crate key for the SMP, a guide for the app, or an order to track.</p>
       </div>
 
       <div class="shop-collection-grid">
@@ -203,20 +205,38 @@
             <span>Hats, trails, auras · in-game</span>
           </span>
         </a>
+        <a class="shop-collection-card" href="products.html?collection=keys">
+          <img class="shop-collection-img" src="assets/gallery/cherry-grove.svg" alt="" width="1200" height="800" loading="lazy" decoding="async">
+          <span class="shop-collection-arrow"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></span>
+          <span class="shop-collection-copy">
+            <small>03 · Crate keys</small>
+            <strong>Mystery keys</strong>
+            <span>Single keys and bundles · in-game</span>
+          </span>
+        </a>
+        <a class="shop-collection-card" href="ranks.html">
+          <img class="shop-collection-img" src="assets/gallery/castle-dusk.svg" alt="" width="1200" height="800" loading="lazy" decoding="async">
+          <span class="shop-collection-arrow"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></span>
+          <span class="shop-collection-copy">
+            <small>04 · SMP ranks</small>
+            <strong>Rank upgrades</strong>
+            <span>VIP, Elite, Legend · in-game</span>
+          </span>
+        </a>
         <a class="shop-collection-card" href="guides/index.html">
           <img class="shop-collection-img" src="assets/gallery/village-night.svg" alt="" width="1200" height="800" loading="lazy" decoding="async">
           <span class="shop-collection-arrow"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></span>
           <span class="shop-collection-copy">
-            <small>03 · Guides</small>
+            <small>05 · Guides</small>
             <strong>Set it up</strong>
             <span>Servers, plugins, licence help</span>
           </span>
         </a>
         <a class="shop-collection-card" href="track.html">
-          <img class="shop-collection-img" src="assets/gallery/castle-dusk.svg" alt="" width="1200" height="800" loading="lazy" decoding="async">
+          <img class="shop-collection-img" src="assets/gallery/mountain-lake.svg" alt="" width="1200" height="800" loading="lazy" decoding="async">
           <span class="shop-collection-arrow"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></span>
           <span class="shop-collection-copy">
-            <small>04 · Orders</small>
+            <small>06 · Orders</small>
             <strong>Track an order</strong>
             <span>Order id + private token</span>
           </span>
@@ -291,6 +311,35 @@
         </p>
       </section>
 
+      <section class="shop-cosmetics" id="shop-keys" aria-label="Crate keys" hidden>
+        <div class="cos-block" data-cos data-cos-kind="CRATE_KEY">
+          <div class="cos-toolbar">
+            <div class="cos-filters" data-cos-filters role="group" aria-label="Filter crate keys">
+              <button class="cos-filter is-active" type="button" data-filter="all">All</button>
+              <button class="cos-filter" type="button" data-filter="mystery">Mystery crate</button>
+              <button class="cos-filter" type="button" data-filter="legend">Legend crate</button>
+            </div>
+            <p class="cos-balance" data-cos-balance>Sign in to buy</p>
+          </div>
+
+          <p class="cos-status" data-cos-status role="status" aria-live="polite" hidden></p>
+          <div class="cos-grid" data-cos-grid aria-live="polite">
+            <p class="cos-loading">Loading keys…</p>
+          </div>
+        </div>
+        <noscript>
+          <div class="shop-empty">
+            <h2>Crate keys need JavaScript</h2>
+            <p>You can still buy keys in-game with <strong>/crate buy</strong>.</p>
+          </div>
+        </noscript>
+        <p class="cos-note" style="margin-top:22px">
+          <span>Keys are delivered to your Minecraft name automatically, usually within 30 seconds.</span>
+          <span>Open them in-game with /crate. Bundles of five cost less per key.</span>
+          <a href="ranks.html">Ranks are sold on their own page.</a>
+        </p>
+      </section>
+
       <div class="shop-status" id="shop-notice" hidden></div>
     </section>
 
@@ -318,6 +367,7 @@
       <a href="https://github.com/FerKunG/server-tool/issues" target="_blank" rel="noopener noreferrer">Support</a>
       <a href="https://discord.gg/eEAHQgSZgK" target="_blank" rel="noopener noreferrer">Discord</a>
       <a href="ranks.html">SMP ranks</a>
+      <a href="products.html?collection=keys">Crate keys</a>
     </nav>
   </div>
   <span class="footer-legal">&copy; 2026 FerNode by FerKunGsXD. Not affiliated with Mojang or Microsoft.</span>
@@ -351,12 +401,12 @@
   </form>
 </dialog>
 
-<script src="i18n-th.js?v=1.1.9"></script>
+<script src="i18n-th.js?v=1.2.0"></script>
 <script src="script.js?v=1.3.1"></script>
 <script src="config.js"></script>
 <script src="nav.js?v=1.1.1"></script>
 <script src="shop.js?v=2.1.2"></script>
-<script src="cosmetics.js?v=1.0.1"></script>
+<script src="cosmetics.js?v=1.1.0"></script>
 <script>
   (function () {
     var shop = window.FerShop;
@@ -377,8 +427,9 @@
     }
 
     /* products.html?collection=cosmetics swaps the licence grid for the SMP
-       cosmetics grid: one shop, two collections, and the licence cart and
-       checkout are left exactly as they were. */
+       cosmetics grid; ?collection=keys swaps it for the crate-key grid. One
+       shop, three collections, and the licence cart and checkout are left
+       exactly as they were. */
     var cosmeticsSection = document.getElementById('shop-cosmetics');
     if (requested === 'cosmetics' && cosmeticsSection) {
       var heading = document.getElementById('catalog-title');
@@ -397,6 +448,28 @@
       cosmeticsSection.hidden = false;
       if (window.FerCosmetics) {
         window.FerCosmetics.mount(cosmeticsSection.querySelector('[data-cos]'), document.querySelector('[data-cos-dialog]'));
+      }
+      return;
+    }
+
+    var keysSection = document.getElementById('shop-keys');
+    if (requested === 'keys' && keysSection) {
+      var keysHeading = document.getElementById('catalog-title');
+      if (keysHeading) keysHeading.textContent = 'Keys for the mystery crates.';
+      var keysBlurb = document.querySelector('#catalog .shop-section-head p');
+      if (keysBlurb) {
+        keysBlurb.textContent =
+          'Bought with account credit and delivered to your Minecraft name automatically, usually within 30 seconds.';
+      }
+      var keysToolbar = document.querySelector('.shop-toolbar');
+      if (keysToolbar) keysToolbar.hidden = true;
+      var keysSearch = document.querySelector('[data-search-open]');
+      if (keysSearch) keysSearch.hidden = true;
+      grid.hidden = true;
+      none.hidden = true;
+      keysSection.hidden = false;
+      if (window.FerCosmetics) {
+        window.FerCosmetics.mount(keysSection.querySelector('[data-cos]'), document.querySelector('[data-cos-dialog]'));
       }
       return;
     }
