@@ -71,7 +71,7 @@
       art: 'assets/gallery/mountain-lake.svg',
       planned: true,
       summary:
-        'Monthly access to every Pro feature, renewed by card. Not on sale yet: it switches on when a real recurring price exists.',
+        'Every Pro feature, billed monthly. Not on sale until a real recurring price exists.',
       highlights: [
         'Every Pro feature while the subscription is active',
         'Cancel at the end of the billing period',

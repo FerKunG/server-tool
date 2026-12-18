@@ -22,7 +22,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/hero-wide.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="style.css?v=1.4.0-dark">
 <link rel="stylesheet" href="guides.css?v=1.1">
@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="site.css?v=1.1.0">
 <link rel="stylesheet" href="nav.css?v=1.2.0">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=1.1.0">
+<link rel="stylesheet" href="theme.css?v=2.1.0">
 </head>
 <body class="shop-page home-page">
 
@@ -113,18 +113,28 @@
 <main id="main">
 
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="hero-art" aria-hidden="true">
-      <img src="assets/hero-wide.webp" alt="" width="1800" height="675" fetchpriority="high" decoding="async">
-    </div>
-    <div class="hero-copy">
-      <div class="eyebrow"><span></span> Server app + plugins by FerKunGsXD</div>
-      <h1 id="hero-title">Less managing.<br><span>More Minecraft.</span></h1>
-      <p class="hero-description">One focused Windows app for launching, monitoring and maintaining your Minecraft servers — Java Edition today, Bedrock Edition with Pro — plus a small library of lightweight Paper and Spigot plugins.</p>
-      <div class="hero-actions">
-        <a class="primary-cta" href="#server-tool">Download FerNode <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a>
-        <a class="text-cta" href="#plugins">Explore plugins <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron"></use></svg></a>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> Server app + plugins by FerKunGsXD</div>
+        <h1 id="hero-title">Less managing.<br><span>More Minecraft.</span></h1>
+        <p class="hero-description">One focused Windows app for launching, monitoring and maintaining your Minecraft servers — Java Edition today, Bedrock Edition with Pro — plus a small library of lightweight Paper and Spigot plugins.</p>
+        <div class="hero-actions">
+          <a class="primary-cta" href="#server-tool">Download FerNode <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a>
+          <a class="text-cta" href="#plugins">Explore plugins <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron"></use></svg></a>
+        </div>
+        <div class="hero-note">FREE DOWNLOAD · WINDOWS 10/11 · NO ACCOUNT REQUIRED</div>
       </div>
-      <div class="hero-note">FREE DOWNLOAD · WINDOWS 10/11 · NO ACCOUNT REQUIRED</div>
+
+      <div class="hero-visual">
+        <figure class="hero-frame">
+          <img src="assets/hero-wide.webp" alt="" width="1800" height="675" fetchpriority="high" decoding="async">
+          <figcaption class="hero-frame-caption">
+            <span>FerNode SMP · Season 1</span>
+            <small>Java + Bedrock · ranked survival</small>
+          </figcaption>
+        </figure>
+        <span class="hero-figure-label" aria-hidden="true">FIG. 01 / FERNODE SMP</span>
+      </div>
     </div>
   </section>
 
@@ -417,10 +427,47 @@
     <a class="bundle-download" href="pro.html">See what Pro adds <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a>
   </section>
 
+  <section class="smp-teaser" id="smp" aria-labelledby="smp-title">
+    <div class="section-heading reveal">
+      <div>
+        <span class="section-index">04 / FerNode SMP</span>
+        <h2 id="smp-title">Play the SMP.<br>Look the part.</h2>
+      </div>
+      <p>Season 1 is live on Java and Bedrock. Buy a rank, a cosmetic or a crate key, and staff deliver it to your username in-game.</p>
+    </div>
+
+    <div class="smp-grid reveal">
+      <a class="smp-card" href="ranks.html">
+        <img src="assets/gallery/castle-dusk.svg" alt="" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="smp-card-copy">
+          <small>01 · Ranks</small>
+          <strong>VIP · Elite · Legend</strong>
+          <span>Claims, homes and daily coins <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></span>
+        </span>
+      </a>
+      <a class="smp-card" href="cosmetics.html">
+        <img src="assets/shop/avatar.webp?v=2.0.0" alt="" width="560" height="560" loading="lazy" decoding="async">
+        <span class="smp-card-copy">
+          <small>02 · Cosmetics</small>
+          <strong>Hats · trails · auras</strong>
+          <span>Delivered in-game automatically <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></span>
+        </span>
+      </a>
+      <a class="smp-card" href="products.html?collection=keys">
+        <img src="assets/gallery/village-night.svg" alt="" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="smp-card-copy">
+          <small>03 · Crate keys</small>
+          <strong>Mystery keys</strong>
+          <span>Single keys and bundles <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></span>
+        </span>
+      </a>
+    </div>
+  </section>
+
   <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
     <div class="section-heading reveal">
       <div>
-        <span class="section-index">04 / From the community</span>
+        <span class="section-index">05 / From the community</span>
         <h2 id="gallery-title">Worlds worth<br>showing off.</h2>
       </div>
       <p>A little inspiration for your next world. Open a card to explore more Minecraft builds on Pinterest. <a href="https://www.pinterest.com/search/pins/?q=minecraft%20builds" target="_blank" rel="noopener noreferrer">More inspiration</a>.</p>
@@ -454,7 +501,7 @@
   <section class="guides-section reveal" id="guides" aria-labelledby="guides-title">
     <div class="section-heading">
       <div>
-        <span class="section-index">05 / Guides</span>
+        <span class="section-index">06 / Guides</span>
         <h2 id="guides-title">Set it up<br>the right way.</h2>
       </div>
       <p>Practical notes for installing plugins, running a Paper server, tuning each FerNode build and keeping a world safe — written from the actual plugin defaults. <a href="guides/index.html">Browse all ten guides</a>.</p>
@@ -502,7 +549,7 @@
 
   <section class="faq-section" id="faq" aria-labelledby="faq-title">
     <div class="faq-heading reveal">
-      <span class="section-index">06 / Good to know</span>
+      <span class="section-index">07 / Good to know</span>
       <h2 id="faq-title">Questions,<br>answered.</h2>
       <div class="faq-cta">
         <a class="faq-discord" href="https://discord.gg/eEAHQgSZgK" target="_blank" rel="noopener noreferrer">
@@ -601,10 +648,10 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="i18n-th.js?v=1.2.0"></script>
+<script src="i18n-th.js?v=1.3.0"></script>
 <script src="script.js?v=1.3.1"></script>
 <script src="config.js"></script>
 <script src="nav.js?v=1.1.1"></script>
-<script src="shop.js?v=2.1.2"></script>
+<script src="shop.js?v=2.1.3"></script>
 </body>
 </html>

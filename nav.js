@@ -354,6 +354,8 @@
     if (oldMobile) oldMobile.remove();
     var oldMobileDiscord = mobileNav && mobileNav.querySelector('.st-mobile-discord');
     if (oldMobileDiscord) oldMobileDiscord.remove();
+    var oldMobileLang = mobileNav && mobileNav.querySelector('.st-mobile-lang');
+    if (oldMobileLang) oldMobileLang.remove();
 
     var authLinks = document.querySelectorAll('[data-auth-link]');
     Array.prototype.forEach.call(authLinks, function (link) {
@@ -393,6 +395,9 @@
 
     if (mobileNav) {
       mobileNav.appendChild(buildMobileDiscord());
+      var mobileLang = buildLang();
+      mobileLang.classList.add('st-mobile-lang');
+      mobileNav.appendChild(mobileLang);
     }
   }
 
