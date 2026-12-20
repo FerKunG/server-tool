@@ -70,7 +70,7 @@
 
 .guide-page {
  background:
- radial-gradient(circle at 82% 0%, rgba(91, 140, 255, .11), transparent 34rem),
+ radial-gradient(circle at 82% 0%, rgba(53, 208, 127, .11), transparent 34rem),
  var(--bg);
 }
 
@@ -277,14 +277,14 @@
 }
 
 .article-content a:hover {
- color: #b8ceff;
+ color: #a9efca;
 }
 
 .article-content code {
  padding: 1px 5px;
  border-radius: 4px;
  background: rgba(255, 255, 255, .07);
- color: #c7d7ff;
+ color: #c8f4dd;
  font-family: var(--font-mono);
  font-size: .92em;
 }
@@ -296,7 +296,7 @@
  overflow-x: auto;
  border: 1px solid var(--line);
  border-radius: 12px;
- background: #0c0c0f;
+ background: #0d110f;
 }
 
 .article-content pre code {

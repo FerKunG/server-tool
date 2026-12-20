@@ -4,14 +4,14 @@
  ============================================================ */
 
 .ranks-page {
- --rank-bg: #0a0b0d;
+ --rank-bg: #0a0c0b;
  --rank-panel: rgba(16, 18, 22, .78);
  --rank-line: rgba(255, 255, 255, .09);
- --rank-muted: #9a9ea7;
- --rank-text: #f1f2f4;
+ --rank-muted: #96a39c;
+ --rank-text: #f2f6f3;
  --rank-gold: #e0b155;
  --rank-green: #63d29a;
- --rank-blue: #5b8cff;
+ --rank-blue: #35d07f;
  --rank-orange: #e28a63;
  background: var(--rank-bg);
  color: var(--rank-text);
@@ -95,9 +95,9 @@
  padding: 92px 0 104px;
  isolation: isolate;
  background:
- radial-gradient(900px 520px at 10% -10%, rgba(91, 140, 255, .12), transparent 65%),
+ radial-gradient(900px 520px at 10% -10%, rgba(53, 208, 127, .12), transparent 65%),
  radial-gradient(760px 500px at 92% 8%, rgba(255, 200, 87, .1), transparent 62%),
- linear-gradient(180deg, #0a0b0d, #0a0b0d 76%);
+ linear-gradient(180deg, #0a0c0b, #0a0c0b 76%);
 }
 
 .ranks-hero::before {
@@ -121,7 +121,7 @@
  height: 540px;
  transform: translateX(-50%);
  border-radius: 50%;
- background: radial-gradient(circle, rgba(91, 140, 255, .18), transparent 68%);
+ background: radial-gradient(circle, rgba(53, 208, 127, .18), transparent 68%);
  filter: blur(20px);
 }
 
@@ -280,7 +280,7 @@
 .hero-rank-elite {
  right: 0;
  top: 140px;
- border-color: rgba(91, 140, 255, .42);
+ border-color: rgba(53, 208, 127, .42);
  color: var(--rank-blue);
  animation-delay: -2s;
 }
@@ -304,7 +304,7 @@
 }
 
 .p1 { left: 18%; top: 18%; }
-.p2 { right: 16%; top: 34%; animation-delay: -1s; background: var(--rank-blue); box-shadow: 0 0 18px 4px rgba(91, 140, 255, .32); }
+.p2 { right: 16%; top: 34%; animation-delay: -1s; background: var(--rank-blue); box-shadow: 0 0 18px 4px rgba(53, 208, 127, .32); }
 .p3 { left: 28%; bottom: 18%; animation-delay: -2s; background: var(--rank-green); box-shadow: 0 0 18px 4px rgba(99, 210, 154, .32); }
 .p4 { right: 24%; bottom: 10%; animation-delay: -2.6s; }
 
@@ -313,7 +313,7 @@
 .ranks-section {
  position: relative;
  padding: 96px 0 78px;
- background: linear-gradient(180deg, #0a0b0d, #0b0c0f 60%, #0a0b0d);
+ background: linear-gradient(180deg, #0a0c0b, #0b0c0f 60%, #0a0c0b);
 }
 
 .ranks-section-head {
@@ -386,7 +386,7 @@
 
 .rank-elite {
  --rank-color: var(--rank-blue);
- --rank-tint: rgba(91, 140, 255, .14);
+ --rank-tint: rgba(53, 208, 127, .14);
 }
 
 .rank-legend {
@@ -530,8 +530,8 @@
  width: 160px;
  padding: 5px 0;
  transform: rotate(38deg);
- background: linear-gradient(90deg, #9fd0ff, var(--rank-blue));
- color: #121416;
+ background: linear-gradient(90deg, #9bf0c4, var(--rank-blue));
+ color: #141917;
  font-family: var(--font-mono, monospace);
  font-size: .62rem;
  font-weight: 500;
@@ -543,13 +543,13 @@
 .rank-footnote {
  max-width: 880px;
  margin: 28px 0 0;
- color: #948aa9;
+ color: #8b9a92;
  font-size: .86rem;
  line-height: 1.7;
 }
 
 .rank-footnote strong {
- color: #ece5fa;
+ color: #e9f2ec;
 }
 
 /* --------------------------------------------------------- payment */
@@ -632,7 +632,7 @@
 }
 
 .pay-steps strong {
- color: #f0eafb;
+ color: #f0f6f2;
 }
 
 .pay-safety {
@@ -732,7 +732,7 @@
 
 .pay-row code,
 .pay-row strong {
- color: #f2ecff;
+ color: #eff6f1;
  font-size: 1rem;
  font-weight: 600;
  letter-spacing: .02em;
@@ -775,7 +775,7 @@
 .pay-hint,
 .pay-note {
  margin: 12px 0 0;
- color: #948aa9;
+ color: #8b9a92;
  font-size: .76rem;
  line-height: 1.55;
 }
@@ -815,7 +815,7 @@
 
 .faq-section {
  padding: 94px 0;
- background: #0a0b0d;
+ background: #0a0c0b;
 }
 
 .faq-grid {
@@ -850,7 +850,7 @@
 .faq-list summary {
  position: relative;
  padding: 18px 48px 18px 20px;
- color: #ece5fa;
+ color: #e9f2ec;
  font-weight: 600;
  font-size: .95rem;
  cursor: pointer;
@@ -886,14 +886,14 @@
 }
 
 .faq-list strong {
- color: #f0eafb;
+ color: #f0f6f2;
 }
 
 /* ------------------------------------------------------------- cta */
 
 .ranks-cta {
  padding: 36px 0 96px;
- background: #0a0b0d;
+ background: #0a0c0b;
 }
 
 .ranks-cta-inner {

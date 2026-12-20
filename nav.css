@@ -22,7 +22,7 @@
  border: 1px solid rgba(241, 242, 244, .14);
  border-radius: 999px;
  background: rgba(241, 242, 244, .05);
- color: #f1f2f4;
+ color: #f2f6f3;
  font-family: inherit;
  font-size: 12.5px;
  font-weight: 600;
@@ -31,13 +31,13 @@
 }
 
 .st-account-btn:hover {
- border-color: rgba(91, 140, 255, .55);
- background: rgba(91, 140, 255, .14);
+ border-color: rgba(53, 208, 127, .55);
+ background: rgba(53, 208, 127, .14);
 }
 
 .st-account-btn[aria-expanded="true"] {
- border-color: rgba(91, 140, 255, .7);
- background: rgba(91, 140, 255, .18);
+ border-color: rgba(53, 208, 127, .7);
+ background: rgba(53, 208, 127, .18);
 }
 
 .st-avatar {
@@ -46,7 +46,7 @@
  width: 30px;
  height: 30px;
  border-radius: 50%;
- background: linear-gradient(140deg, #5b8cff, #5b8cff);
+ background: linear-gradient(140deg, #35d07f, #35d07f);
  color: #fff;
  font-family: var(--font-display, inherit);
  font-size: 12px;
@@ -118,7 +118,7 @@
  padding: 6px;
  border: 1px solid rgba(241, 242, 244, .14);
  border-radius: 16px;
- background: #1a1c1f;
+ background: #1b221e;
  box-shadow: 0 24px 60px rgba(6, 7, 9, .6), 0 2px 8px rgba(6, 7, 9, .4);
 }
 
@@ -137,7 +137,7 @@
  overflow: hidden;
  text-overflow: ellipsis;
  white-space: nowrap;
- color: #f1f2f4;
+ color: #f2f6f3;
  font-size: 13px;
  font-weight: 600;
 }
@@ -145,7 +145,7 @@
 .st-menu-head span {
  display: block;
  margin-top: 3px;
- color: #9a9ea7;
+ color: #96a39c;
  font-size: 11.5px;
 }
 
@@ -169,7 +169,7 @@
 }
 
 .st-menu-balance small {
- color: #9a9ea7;
+ color: #96a39c;
  font-size: 11px;
 }
 
@@ -183,7 +183,7 @@
  border: 0;
  border-radius: 10px;
  background: none;
- color: #d9d7ec;
+ color: #d2e0d8;
  font-family: inherit;
  font-size: 13px;
  font-weight: 500;
@@ -195,7 +195,7 @@
 
 .st-menu a:hover,
 .st-menu button:hover {
- background: rgba(91, 140, 255, .16);
+ background: rgba(53, 208, 127, .16);
  color: #fff;
 }
 
@@ -232,7 +232,7 @@
  border: 1px solid rgba(241, 242, 244, .14);
  border-radius: 50%;
  background: rgba(241, 242, 244, .04);
- color: #9db9ff;
+ color: #6ee7a8;
  text-decoration: none;
  flex: none;
  transition: border-color .18s ease, background .18s ease, color .18s ease, transform .18s ease;
@@ -258,7 +258,7 @@
  margin-top: 4px;
  padding: 12px 14px;
  border-radius: 11px;
- color: #9db9ff;
+ color: #6ee7a8;
  font-size: 14px;
  font-weight: 600;
  text-decoration: none;
@@ -294,7 +294,7 @@
  padding: 0 9px;
  border: 0;
  background: none;
- color: #9a9ea7;
+ color: #96a39c;
  font-family: inherit;
  font-size: 11px;
  font-weight: 700;
@@ -308,7 +308,7 @@
 }
 
 .st-lang button[aria-pressed="true"] {
- background: rgba(91, 140, 255, .32);
+ background: rgba(53, 208, 127, .32);
  color: #fff;
 }
 
@@ -323,7 +323,7 @@
  border: 1px solid rgba(241, 242, 244, .1);
  border-radius: 13px;
  background: rgba(241, 242, 244, .04);
- color: #f1f2f4;
+ color: #f2f6f3;
  text-decoration: none;
 }
 
@@ -358,7 +358,7 @@
 .st-mobile-account-text span {
  display: block;
  margin-top: 2px;
- color: #9a9ea7;
+ color: #96a39c;
  font-size: 11.5px;
 }
 

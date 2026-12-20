@@ -5,7 +5,7 @@
 
 :root {
  --bg: #09090a;
- --panel: #111113;
+ --panel: #111513;
  --panel-2: #17171a;
  --panel-3: #202024;
  --text: #f4f3ef;
@@ -14,7 +14,7 @@
  --line: rgba(255, 255, 255, .11);
  --line-strong: rgba(255, 255, 255, .2);
  --accent: #83a8ff;
- --accent-soft: rgba(91, 140, 255, .14);
+ --accent-soft: rgba(53, 208, 127, .14);
  --green: #9de4b2;
  --warn-bg: rgba(255, 196, 110, .12);
  --warn-ink: #ffd399;
@@ -540,7 +540,7 @@ section[id] {
 }
 
 .section-heading > p a:hover {
- color: #b8ceff;
+ color: #a9efca;
 }
 
 /* ---------- Plugin toolbar ---------- */
@@ -583,7 +583,7 @@ section[id] {
  padding: 0 14px;
  border: 1px solid var(--line);
  border-radius: 12px;
- background: #0d0d0f;
+ background: #0f1311;
  color: var(--text);
  font-size: 16px;
  line-height: 1.4;
@@ -639,7 +639,7 @@ section[id] {
 }
 
 .select-wrap select option {
- background: #111113;
+ background: #111513;
  color: var(--text);
 }
 
@@ -706,7 +706,7 @@ section[id] {
 }
 
 .bundle-link:hover {
- color: #b8ceff;
+ color: #a9efca;
 }
 
 .bundle-link .icon {
@@ -787,7 +787,7 @@ section[id] {
  overflow: hidden;
  border-radius: 16px;
  color: var(--text);
- background: radial-gradient(circle at 50% 60%, #3d4045, #131518 68%);
+ background: radial-gradient(circle at 50% 60%, #3d4045, #151a17 68%);
 }
 
 .plugin-media::after {
@@ -806,7 +806,7 @@ section[id] {
  height: 100%;
  display: block;
  object-fit: cover;
- background: #131518;
+ background: #151a17;
  transition: transform .5s cubic-bezier(.2, .8, .2, 1);
 }
 
@@ -1015,7 +1015,7 @@ section[id] {
  gap: 14px;
  border: 1px solid var(--line);
  border-radius: 28px;
- background: #0d0d0f;
+ background: #0f1311;
 }
 
 .principles-intro {
@@ -1100,7 +1100,7 @@ section[id] {
  position: absolute;
  right: 25px;
  top: 20px;
- color: rgba(91, 140, 255, .55);
+ color: rgba(53, 208, 127, .55);
  font-size: clamp(70px, 8vw, 120px);
  font-weight: 700;
  letter-spacing: -.08em;
@@ -1135,7 +1135,7 @@ section[id] {
  gap: 14px;
  border: 1px solid var(--line);
  border-radius: 28px;
- background: #0d0d0f;
+ background: #0f1311;
 }
 
 .tool-visual {
@@ -1144,7 +1144,7 @@ section[id] {
  align-items: center;
  overflow: hidden;
  border-radius: 20px;
- background: radial-gradient(circle at 30% 20%, #474b4f, #15171a 55%, #0b0c10);
+ background: radial-gradient(circle at 30% 20%, #474b4f, #15171a 55%, #0c100e);
 }
 
 .window {
@@ -1406,7 +1406,7 @@ section[id] {
  gap: 10px;
  border: 1px solid var(--line);
  border-radius: 10px;
- background: #0d0d0f;
+ background: #0f1311;
 }
 
 .hash-label {
@@ -1529,7 +1529,7 @@ section[id] {
  gap: 30px;
  border: 1px solid var(--line);
  border-radius: 22px;
- background: linear-gradient(100deg, #191b1e, #121214);
+ background: linear-gradient(100deg, #191b1e, #141815);
 }
 
 .server-strip > div {
@@ -1560,15 +1560,15 @@ section[id] {
 
 .pro-strip {
  margin-bottom: 0;
- border-color: rgba(91, 140, 255, .28);
+ border-color: rgba(53, 208, 127, .28);
  background:
- radial-gradient(circle at 0 50%, rgba(91, 140, 255, .14), transparent 45%),
- linear-gradient(100deg, #1d1f22, #121214);
+ radial-gradient(circle at 0 50%, rgba(53, 208, 127, .14), transparent 45%),
+ linear-gradient(100deg, #1d1f22, #141815);
 }
 
 .pro-strip .bundle-download {
- border-color: rgba(91, 140, 255, .32);
- background: rgba(91, 140, 255, .12);
+ border-color: rgba(53, 208, 127, .32);
+ background: rgba(53, 208, 127, .12);
 }
 
 .bundle-download {
@@ -1714,7 +1714,7 @@ section[id] {
  padding: 1px 4px;
  border-radius: 4px;
  background: rgba(255, 255, 255, .07);
- color: #c7d7ff;
+ color: #c8f4dd;
  font-family: var(--font-mono);
  font-size: .94em;
 }
@@ -1853,7 +1853,7 @@ section[id] {
 
 .legal-page {
  background:
- radial-gradient(circle at 82% 0%, rgba(91, 140, 255, .12), transparent 34rem),
+ radial-gradient(circle at 82% 0%, rgba(53, 208, 127, .12), transparent 34rem),
  var(--bg);
 }
 
@@ -1882,7 +1882,7 @@ section[id] {
 }
 
 .legal-back:hover {
- color: #b8ceff;
+ color: #a9efca;
  text-decoration: underline;
  text-underline-offset: 4px;
 }
@@ -1949,14 +1949,14 @@ section[id] {
 }
 
 .legal-content a:hover {
- color: #b8ceff;
+ color: #a9efca;
 }
 
 .legal-content code {
  padding: 1px 4px;
  border-radius: 4px;
  background: rgba(255, 255, 255, .07);
- color: #c7d7ff;
+ color: #c8f4dd;
  font-family: var(--font-mono);
  font-size: .94em;
 }
@@ -1986,7 +1986,7 @@ section[id] {
 }
 
 .legal-footer-inner a:hover {
- color: #b8ceff;
+ color: #a9efca;
  text-decoration: underline;
  text-underline-offset: 4px;
 }

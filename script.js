@@ -356,7 +356,9 @@ function wirePluginLibrary() {
       const label = $('.download-label', link);
 
       if (label) {
-        const original = label.textContent;
+        /* Use the English source label so restoring it after a Thai switch
+           doesn't write translated text back in as a new source string. */
+        const original = label.dataset.label || label.textContent;
         label.textContent = 'Starting…';
         link.classList.add('is-downloading');
         window.setTimeout(() => {
@@ -424,7 +426,7 @@ function wireMenu() {
   const nav = $('#mobile-nav');
   if (!toggle || !nav) return;
 
-  const query = window.matchMedia('(max-width: 700px)');
+  const query = window.matchMedia('(max-width: 1080px)');
 
   const setMenu = (open) => {
     nav.hidden = !open;
@@ -464,8 +466,19 @@ function wireFaq() {
 
   const setItem = (item, open) => {
     const button = $('button', item);
+    const answer = $('.faq-answer', item);
     item.classList.toggle('open', open);
     button?.setAttribute('aria-expanded', String(open));
+    if (answer) {
+      answer.setAttribute('aria-hidden', String(!open));
+      if (open) {
+        answer.removeAttribute('inert');
+        answer.inert = false;
+      } else {
+        answer.setAttribute('inert', '');
+        answer.inert = true;
+      }
+    }
   };
 
   items.forEach((item) => {
